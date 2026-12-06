@@ -1,0 +1,43 @@
+---
+title: The Wave Function
+---
+
+# The Schrödinger Equation
+
+Imagine a particle of mass $m$ whose movement is restricted to only be along the $x$ axis. With a known force $F(x, t)$ applied, we may relate $F(x, t)$ to the particle's position $x(t)$ by Newton's 2^nd^ law.
+
+$$
+F(x, t)=-\frac {\partial V}{\partial x}=m\frac {\mathrm d^2x}{\mathrm dt^2}
+$$
+
+The relation $F=-\frac {\partial V}{\partial x}$ is valid for *conservative* systems and relates the applied force to some potential energy function $V(x, t)$. Fortunately for us, all microscopic systems are conservative and we may relate forces to an abstract $V(x, t)$. With $x(t)$ known, we may compute all other quantities of interest: momentum, velocity, kinetic energy, etc.
+
+In quantum mechanics, the **wave function** is analogous to $x(t)$ from classical physics and is the primary quantity of interest. The wave function, denoted by $\Psi(x, t)$, contains information regarding the particle's position (among other properties) and is determined by solving the **Schrödinger equation**.
+
+$$
+i\hslash\frac {\partial\Psi}{\partial t}=-\frac {\hslash^2}{2m}\frac {\partial^2\Psi}{\partial x^2}+V\Psi
+$$ {#eq-schrodinger-equation}
+
+The $\hslash$ is called *Planck's reduced constant* and is defined as
+
+$$
+\hslash=\frac h{2\pi}=1.054573\times10^{-34}\;\mathrm{J\,s}
+$$ {#eq-planck-reduced-constant}
+
+::: {.callout-note title="Schrödinger's Equation"}
+
+With classical mechanics, Newton's 2^nd^ law could be solved for an expression for the particle's position $x(t)$ given a suitable set of initial conditions. In a similar manner, Schrödinger's equation can be solved to determine an expression for $\Psi(x, t)$, a complex-valued function *related* to the particle's position, given an initial condition. The two are analogous to one another.
+
+:::
+
+# Statistical Interpretation
+
+When solved, $\Psi(x, t)$ gives information related to the probability of finding the particle at point $x$ and time $t$ when integrated. Mathematically, we can compute the probability that a particle is within the region $x\in[a, b]$ at time $t$ by
+
+$$
+P(a\leq x\leq b, t)=\int_a^b|\Psi(x, t)|^2\,\mathrm dx
+$$ {#eq-borns-interpretation}
+
+This is known as **Born's statistical interpretation** and directly shows that the area under $|\Psi|^2$ gives a probability. As an example, if $|\Psi|^2$ is shown below, we are more likely to find the particle near point $A$, where $|\Psi|^2$ is large, than near point $B$, where it is much lower. Note that this does not mean it is *impossible* for the particle to be located at $B$, it's just *less* likely.
+
+![An arbitrary wave function in one spatial direction. The shaded area represents the probability of finding the particle between $a$ and $b$.](../assets/1-wave-function-example.png){.lightbox width=90%}

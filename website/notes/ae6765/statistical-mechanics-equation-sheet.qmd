@@ -1,0 +1,191 @@
+---
+title: AE 6765 - Statistical Mechanics Equation Sheet
+format:
+#   pdf:
+#     pdf-engine: xelatex
+#     documentclass: extarticle
+#     papersize: letter
+#     fontsize: 9pt
+#     geometry:
+#       - top=0.58in
+#       - bottom=0.58in
+#       - left=0.58in
+#       - right=0.58in
+#     colorlinks: true
+#     linkcolor: blue
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+# Fundamental Constants
+
+Planck's constant and reduced Planck's constant
+
+$$
+\begin{aligned}
+h & =6.62607015\times10^{-34}\text{ J s} \\
+\hslash\equiv\frac h{2\pi} & =1.05457182\times10^{-34}\text{ J s}
+\end{aligned}
+$$
+
+Boltzmann's constant
+
+$$
+k=1.380649\times10^{-23}\text{ J K}^{-1}
+$$
+
+Avogadro's number
+
+$$
+N_A=6.02214076\times10^{23}\text{ mol}^{-1}
+$$
+
+Universal gas constant
+
+$$
+\overline R=N_Ak=8.314462618\text{ J mol}^{-1}\text{ K}^{-1}
+$$
+
+Vacuum speed of light
+
+$$
+c=2.99792458\times10^8\text{ m s}^{-1}
+$$
+
+# Energy Modes
+
+Total energy is the sum of the individual contributions: $\varepsilon=\varepsilon_{\mathrm{tr}}+\varepsilon_{\mathrm{rot}}+\varepsilon_{\mathrm{vib}}+\varepsilon_{\mathrm{el}}$. Generally, assume energies are **independent** for a TPG.
+
+## Translation Mode
+
+Translational quantum numbers $(n_x, n_y, n_z)\geq1$. Translational energy for a given set of quantum numbers is
+
+$$
+\varepsilon=\frac 12m\left(v_x^2+v_y^2+v_z^2\right)=\frac {h^2}{8m}\left(\frac {n_x^2}{L_x^2}+\frac {n_y^2}{L_y^2}+\frac {n_z^2}{L_z^2}\right)
+$$
+
+No simple analytical expression for translational degeneracies. Generally, $g_i\gg N_i$ satisfied due to translational mode. Since $\theta_i\ll1$ is very small, translational energy level spacings are very small so many energy level spacings are filled even at low temperatures.
+
+### Partition Function
+
+$$
+Q_{\mathrm{tr}}\simeq\left(\frac {2\pi mkT}{h^2}\right)^{3/2}V=\frac V{\Lambda^3}
+$$
+
+where $\Lambda=\dfrac h{\sqrt{2\pi mkT}}$ is the thermal DeBroglie wavelength.
+
+## Rotational Mode
+
+Assume a **rigid rotor model**. Rotational quantum number is $J\geq0$ or magnetic quantum number is $-J\leq m_J\leq J$. Rotational energy for a given quantum number is
+
+$$
+\varepsilon_J=\frac {\hslash^2}{2I}J(J+1)=hcBJ(J+1)=k\theta_r J(J+1)
+$$
+
+where $B=\dfrac h{8\pi^2Ic}$ and $\theta_r=\dfrac {hcB}k$. Moment of inertia is computed from the reduced mass $\mu$.
+
+$$
+I=\mu r_e^2=\frac {m_1m_2}{m_1+m_2}r_e^2
+$$
+
+### Degeneracy
+
+$$
+g_J=2J+1
+$$
+
+Energy of a photon released or absorbed is
+
+$$
+\nu_{\mathrm{photon}}=\frac {\Delta\varepsilon}h=2cB(J+1)=\frac {2k\theta_r(J+1)}h
+$$
+
+### Rigid Rotor Model
+
+
+
+## Partition Function
+
+$$
+Q_{\mathrm{rot}}=\sum\limits_{J=0}^{\infty}(2J+1)e^{-\theta_rJ(J+1)/T}\simeq\frac T{\sigma\theta_r}\left[1+\frac {\theta_r}{3T}+\frac 1{15}\left(\frac {\theta_r}T\right)^2+\ldots\right]\simeq\frac T{\sigma\theta_r}
+$$
+
+For heteronuclear and homonuclear linear molecules, $\sigma=1$ and $\sigma=2$ respectively.
+
+## Fully-Excited Simplifications
+
+For **linear** molecules, capable of rotating about two axes. Since $E_{\mathrm{rot}}=\frac 12I\omega^2$ gives
+
+$$
+\begin{aligned}
+c_{v,\mathrm{rot}} & =R \\
+e_{\mathrm{rot}} & =RT \\
+s_{\mathrm{rot}} & =R\left[1+\ln\left(\frac T{\sigma\theta_r}\right)\right]
+\end{aligned}
+$$
+
+## Vibrational Mode
+
+Assume a 1D harmonic oscillator from classical physics. Oscillation frequency is $\nu_v=\dfrac 1{2\pi}\sqrt{\dfrac {\kappa}{\mu}}$ where $\kappa$ is the spring stiffness and $\mu=\dfrac {m_1m_2}{m_1+m_2}$ is the reduced mass. Vibrational quantum numbers, $v\geq0$
+
+$$
+\varepsilon_v=h\nu_v\left(v+\frac 12\right)=k\theta_v\left(v+\frac 12\right)
+$$
+
+### Degeneracy
+
+$$
+g_v=1
+$$
+
+### Partition Function
+
+Two formulas for $Q_{\mathrm{vib}}$ depending on the designation of zero energy. Last equation designates $v=0$ vibrational level as zero energy. Difference in energy designations is $\frac 12k\theta_v$.
+
+$$
+Q_{\mathrm{vib}}=\frac {e^{-\theta_v/(2T)}}{1-e^{-\theta_v/T}}=\frac 1{1-e^{-\theta_v/T}}
+$$
+
+No fully excited approximation for vibrational mode, the $Q_{\mathrm{vib}}$ equation above is valid across all temperatures.
+
+$$
+\begin{aligned}
+e_{\mathrm{vib}} & =R\theta_v\left(\frac 12+\frac 1{e^{\theta_v/T}-1}\right)=\frac {R\theta_v}{e^{\theta_v/T}-1} \\
+c_{v,\mathrm{vib}} & =\left(\frac {\theta_v}T\right)^2\frac {Re^{\theta_v/T}}{\left(e^{\theta_v/T}-1\right)^2}
+\end{aligned}
+$$
+
+# Enumeration of Microstates
+
+**Corrected Boltzmann:** Assume dilute limit, $g_i\gg N_i$.
+
+$$
+W_{\mathrm{CB}}=\prod\limits_i\frac {g_i^N}{N_i!}
+$$
+
+**Bose-Einstein:** Unlimited particles can occupy a quantum state
+
+$$
+W_{\mathrm{BE}}=\prod\limits_i\frac {(N_i+g_i-1)!}{N_i!(g_i-1)!}=\prod\limits_i\binom {N_i+g_i-1}{N_i}
+$$
+
+**Fermi-Dirac:** Maximum of one particle per quantum state, require $N_i\leq g_i$.
+
+$$
+W_{\mathrm{FD}}=\prod\limits_i\frac {g_i!}{N_i!(g_i-N_i)!}=\prod\limits_i\binom {g_i}{N_i}
+$$
+
+As we get closer to the dilute limit, $W_{\mathrm{BE}}$ and $W_{\mathrm{FD}}$ become approximations for $W_{\mathrm{CB}}$.
+
+$$
+W_{\mathrm{FD}}\lesssim W_{\mathrm{CB}}\lesssim W_{\mathrm{BE}}
+$$
+
+**Boltzmann Distribution:** If $g_i\gg N_i$
+
+$$
+f_i=\frac {N_i}N=\frac {g_ie^{-\theta_i/T}}Q
+$$
+
+where $Q=\sum\limits_{i=0}^{\infty}g_ie^{-\theta_i/T}$ is the partition function. Assuming a Boltzmann distribution for each energy mode means assuming the mode is in equilibrium. If for all energy modes there is a common $T$, then the system is in equilibrium.

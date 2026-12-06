@@ -1,0 +1,255 @@
+---
+title: Statistical Thermodynamics
+---
+
+# Quantum Theory and Wave Mechanics
+
+## Quantum Mechanics and Wave Theory
+
+### Solutions to the Schrödinger Equation for Molecular Motions
+
+Recall the governing equation for the evolution of the quantum wave function $\Psi$.
+
+$$
+-\frac {\hslash^2}{2m}\nabla^2\Psi(\mathbf x, t)+V(\mathbf x, t)\Psi(\mathbf x, t)=i\hslash\frac {\partial\Psi}{\partial t}(\mathbf x, t)
+$$ {#eq-schrodinger-equation}
+
+By separation of variables, we assume @eq-schrodinger-equation can be split into a spatial and temporal component, denoted by $\psi(\mathbf x)$ and $\phi(t)$ respectively. Substituting into @eq-schrodinger-equation gives a time-dependent solution
+
+$$
+\phi(t)=e^{-i\varepsilon t/\hslash}
+$$ {#eq-time-dependent-schrodinger-equation}
+
+and a time-independent solution. We will use the time-independent form of the Schrödinger equation for the rest of the chapter.
+
+$$
+\nabla^2\psi+\frac {2m}{\hslash}(\varepsilon-V)\psi=0
+$$ {#eq-time-independent-schrodinger-equation}
+
+#### Translational Energy Modes
+
+To begin our investigations into the molecular motions at the quantum level, we first consider the very simple case of a free particle or atom moving through 3D space. Since the particle is moving in free space, it clearly has a *translational energy mode* associated with it (i.e., it has kinetic energy).
+
+Assume the particle is not subjected to a potential field, so there are no external forces applied. Since $V=0$, @eq-time-independent-schrodinger-equation reduces to
+
+$$
+\nabla^2\psi+\frac {2m\varepsilon}{\hslash^2}\psi=0
+$$ {#eq-free-particle-schrodinger-equation}
+
+Similar to classical mechanics, we may restrict our investigation to a 3D region of space and define our system to be inside this rectangular region. Let this box be of length $L_x$, $L_y$, and $L_z$ in $x$, $y$, and $z$ directions. If we assume the translational energies are independent of one another, we may apply separation of variables to show that the solution to @eq-free-particle-schrodinger-equation is
+
+$$
+\boxed{\varepsilon_{i,n_i}=\frac {h^2}{8m}\frac {n_i^2}{L_i^2}}
+$$ {#eq-translational-energy-mode-direction}
+
+where $1\leq i\leq 3$ represents the three directions. For instance, the translational energy mode in the $x$ direction is represented by $i=1$. The total kinetic energy in 3D space is therefore, the sum of the $\varepsilon_i$.
+
+$$
+\boxed{\varepsilon_{\mathrm{tr}}(n_x, n_y, n_z)=\frac {h^2}{8m}\left(\frac {n_x^2}{L_x^2}+\frac {n_y^2}{L_y^2}+\frac {n_z^2}{L_z^2}\right)}
+$$ {#eq-translational-energy-mode}
+
+The variable $n_i$ represents the quantum state for that particular direction and comes from the fact that there are multiple eigenvalue solutions to the eigenfunction (see the derivation for more information). In practice, we restrict $n_i\in\mathbb Z^+$. Since $n_x$, $n_y$, and $n_z$ must take on discrete integers, we say the energies and velocities of the particle have been **quantized**.
+
+::: {.callout-note title="State Energies and Spacings"}
+
+Observe that $\varepsilon_{\mathrm{tr}}\propto n^2$ for a given translational mode direction. This means that as $n_i$ increases, the spacing between adjacent energy levels increases linearly. That is, each energy level actually gets *farther* away from its predecessor, as shown below.
+
+![Energy spacings between neighboring states increase with $n_i$](../assets/translational-energy-mode-spacing.png){.lightbox width=30%}
+
+On the other hand, $\varepsilon_{\mathrm{tr}}\propto L^{-2}$ means that if we increase the size of our system boundary $L_i$, the translational energy mode $\varepsilon_i$ will *decrease*. Graphically, the distances between neighboring energy levels become *compressed* and are closer to one another.
+
+:::
+
+#### Rotational Energy Mode
+
+#### Vibrational Energy Mode
+
+#### Electronic Energy Mode
+
+# Introduction to Statistical Mechanics
+
+We may now begin utilizing statistical mechanics in our work. The goal here is to be able to calculate and predict macroscopic thermodynamic properties based off molecular motions and microscopic properties. We will also see later that statistical thermodynamics will give a deeper insight into entropy and the meaning of the thermodynamic definition of temperature.
+
+The overall strategy here is to use quantum mechanics to characterize how microscopic properties of a system of interest behave and function. We may then apply statistical mechanics to connect the behavior observed at the macroscopic level with that of its microscopic level.
+
+::: {.callout-important title="Applicability of Statistical Thermodynamics"}
+
+In order to be able to predict a system's behavior on the macroscopic level, we must first make an important assumption that slightly limits the applicability of our work. Recall in classical thermodynamics that for a temperature to be well-defined, the entire system must be in thermal equilibrium. The same set of reasoning holds in statistical thermodynamics, but is applied at the molecular this time. We will see later where this assumption falls into place.
+
+:::
+
+There are many ways of approaching this problem. For this course, we will use the **Maxwell-Boltzmann method**, which assumes an isolated system of particles that are independent. Depending on the type of particle distribution, properties of the particle, etc. this type of approach may be applied for the following.
+
+1. Ideal gases
+
+2. Electron gases
+
+3. Crystal solids
+
+4. Radiation
+
+A general requirement from statistics is a large sample size. Here, this means we require a large number of particles. This assumption in general is easily satisfied except for cases where few particles exist relative to the volume they occupy, such as rarified gases.
+
+## Gibbs Ensemble Method
+
+For completeness, we introduce the Gibbs method as one of the two approaches used for characterizing how a group of particles wil behave on the macroscopic level. This is the more general approach out of the two and can be applied to both real and ideal systems. Though the Gibbs ensemble method is more powerful, it is more abstract and will not be covered in depth.
+
+We define an **ensemble** to be a theoretical collection of a large number of systems that each replicate a specific macroscopic thermodynamic system of interest. Moreover, we assume the entire ensemble to be isolated so it's behavior is not influenced by other local ensembles.
+
+For example, consider a system consisting of $N$ particles that occupy a volume $V$. There is a total energy associated with this system, call this total energy $E$. This system is called a **microcannonical ensemble**. For a possible "solution" to this system, requires there to be $N$ particles overall that occupy the volume $V$, and for the total energy of all the particles to sum to $E$. There is an almost infinite number of combinations of particle position and momentum that satisfy these requirements. Each combination that satisfies the $N$, $E$, and $V$ requirements is an *element* of the ensemble, and we compute the time-averaged thermodynamic properties based off the set of valid ensembles.
+
+::: {.callout-note title="Other Canonical Ensembles"}
+
+For a closed, isothermal system where number of particles $N$, system volume $V$, and temperature $T$ are known, we call that system a **cannonical system**. For an open, isothermal system where the chemical potential $\mu$, system volume $V$, and temperature $T$ are known, we call it a **grand cannonical system**.
+
+:::
+
+## Maxwell-Boltzmann Method
+
+The Maxwell-Boltzmann method will be the one we use more frequently. Compared to Gibbs Ensemble, it is less abstract and simpler, but there are certain limitations in its range of applicability. The method was originally developed for an isolated macroscopic system with a specified number of particles, macroscopic volume, and total energy.
+
+Our first goal is to describe the system at a microscopic level (i.e., at a particle level). Each particle must have a well-defined **quantum state**. For Maxwell-Boltzmann, we assume the particles are independent of one another so their quantum states are not impacted by molecular interactions.
+
+We have seen previously that a set of quantum numbers defines a unique quantum state with an associated energy level.
+
+::: {.callout-note title="Quantum States for Each Energy Mode" collapse=true}
+
+As a reminder, the quantum states for each of the energy modes are defined based off a quantum number for that mode. For translation, the quantum state is defined based off the three translationa quantum numbers $(n_x, n_y, n_z)$. The energy purely due to translation is
+
+$$
+\varepsilon_{\mathrm{tr}}(n_x, n_y, n_z)=\frac {h^2}{8m}\left(\frac {n_x^2}{L_x^2}+\frac {n_y^2}{L_y^2}+\frac {n_z^2}{L_z^2}\right)
+$$
+
+The vibrational energy mode's quantum state is based off the translational quantum number $v$. If $\nu$ is the frequency of the vibrational, calculated based off classical mechanics, then
+
+$$
+\varepsilon_{\mathrm{vib}}(v)=h\nu\left(v+\frac 12\right)
+$$
+
+where $\nu=\frac 1{2\pi}\sqrt{\frac k{\mu}}$ and $\mu=\frac {m_1m_2}{m_1+m_2}$ is the reduced mass of the particle. The quantum state for the rotational mode is determined from the rotational quantum number $J$.
+
+$$
+\varepsilon_{\mathrm{rot}}(J)=\frac {\hslash^2}{2I}J(J+1)
+$$
+
+The electronic energy mode *can* be broken down into a radial, magnetic, and azimuthal quantum number contributions, $(n, l, m)$, but this is not used. We will later see that there is no simple closed-form expression for the electronic energy like the others above. We will use a different function to approximate the electronic energy.
+
+:::
+
+For each energy mode, different quantum states that produce the same energy can be grouped into **energy levels**, denoted by $\varepsilon_i$. The *number* of quantum states that occupy the same energy level is called the **degeneracy** $g_i$. Each energy level may contain a certain number of particles $N_i$. The total energy is therefore
+
+$$
+E=\sum\limits_{i=0}^{\infty}N_i\varepsilon_i
+$$ {#eq-total-energy-constraint}
+
+The goal is to determine the distribution of the $N$ particles amongst each energy level $\varepsilon_i$ such that it satisfies the total energy constraint $E$ for a given volume $V$. We use probability and statistics to draw a distribution curve and from there, determine the most *likely* configuration.
+
+## Enumeration of Microstates
+
+The goal here is to *count* the number of microstates that satisfy a given macrostate. This problem may be reduced down to counting the possible number of arrangements of binning $N_i$ balls (particles) amongst $M$ large boxes (energy levels), with each large box containing $g_i$ small boxes (degeneracies). Let $W(N_i)$ be the total number of microstates for a given particle distribution (macrostate).
+
+### Corrected Boltzmann Statistics {#sec-corrected-boltzmann-statistics}
+
+Now, consider the case where particles are **indistinguishable**. These particles are identical to one another and there is no "ordered labeling" we can apply when binning them into quantum states. The total number of microstates for a given macrostate with $M$ energy levels is
+
+$$
+W_{\mathrm{CB}}(N_i)=\prod\limits_{i=1}^M\frac {g_i^{N_i}}{N_i!}
+$$ {#eq-corrected-boltzmann-statistics}
+
+We are still overcounting. But this isn't a problem if we assume the *chance* of overcounting is negligible compared to the sheer number of possible arrangements (i.e., number of microstates). Therefore, a requirement of @eq-corrected-boltzmann-statistics is that the number of available quantum states is *much larger* than the number of particles for each energy level.
+
+$$
+g_i\gg N_i
+$$ {#eq-dilute-limit}
+
+This is called the **dilute limit** or **Boltzmann limit**.
+
+### Bose-Einstein Statistics {#sec-bose-einstein-statistics}
+
+Previously, @sec-corrected-boltzmann-statistics assumed that the number of quantum states far exceeded the number of particles in a given energy level. If we drop the dilute limit assumption and assume that cases where $N_i>g_i$ can occur, we get the Bose-Einstein statistic. Particles that may share quantum states in each energy level are called **Bosons** and this is one of the scenarios that occur in reality.
+
+$$
+W_{\mathrm{BE}}(N_i)=\prod\limits_{i=1}^M\frac {(N_i+g_i-1)!}{N_i!(g_i-1)!}=\prod\limits_{i=1}^M\binom {N_i+g_i-1}{N_i}
+$$ {#eq-bose-einstein-statistics}
+
+### Fermi-Dirac Statistics {#sec-fermi-dirac-statistics}
+
+We now consider the "opposite" to @sec-bose-einstein-statistics, where only *one* particle may occupy a quantum state. That is, if an energy level has degeneracy of $g_i=7$, then there can be a maximum of $N_i=7$ particles in that energy level. In such cases, particles are called **Fermions** and occur with electron spins (think Pauli's exclusion principle).
+
+$$
+W_{\mathrm{FD}}(N_i)=\prod\limits_{i=1}^M\frac {g_i!}{N_i!(g_i-N_i)!}=\prod\limits_{i=1}^M\binom {g_i}{N_i}
+$$ {#eq-fermi-dirac-statistics}
+
+::: {.callout-important title="Fermi-Dirac Statistics Requirement"}
+
+Note that because we limit each quantum state to an occupancy of one, we **must** have $N_i\leq g_i$ or else it is certain that a given quantum state has multiple particles, by the Pigeonhole principle. In other words, there is a *maximum $N_i$ restriction* for @eq-fermi-dirac-statistics.
+
+:::
+
+### Boltzmann Limit
+
+Recall that @eq-dilute-limit is required for @eq-corrected-boltzmann-statistics to hold. This means the probability of two or more particles occupying the same quantum state is low to negligibly small. We can show that at the dilute limit, both @eq-bose-einstein-statistics and @eq-fermi-dirac-statistics reduce down to @eq-corrected-boltzmann-statistics. Moreover, we can also conclude that
+
+$$
+W_{\mathrm{FD}}\leq W_{\mathrm{CB}}\leq W_{\mathrm{BE}}
+$$ {#eq-counting-statistics-magnitudes}
+
+regardless if we are at the dilute limit.
+
+::: {.callout-important title="Boltzmann Limit on Bose-Einstein and Fermi-Dirac"}
+
+At the dilute limit, there is no practical difference between Bose-Einstein and Fermi-Dirac statistics. Both equations, @eq-bose-einstein-statistics and @eq-fermi-dirac-statistics, reduce down to @eq-corrected-boltzmann-statistics as $g_i\gg N_i$.
+
+:::
+
+### Computing Most Probable Macrostate
+
+Recall that $\Omega$ is the total number of microstates for a given macrostate (or distribution of particles amongst the energy levels). Mathematically, this is computed as
+
+$$
+\Omega=\sum\limits_{i=0}^{\infty} W(N_i)
+$$
+
+This equation cannot be simplified (or easily calculated for that matter). However, we may simplify it by observing that for very large values of $N$, then
+
+$$
+\ln\Omega\cong\ln W_{\mathrm{max}}
+$$ {#eq-most-probable-macrostate}
+
+where $W_{\mathrm{max}}$ is the macrostate with the *most* amount of microstates. This way, instead of computing each $W(N_i)$ for every possible macrostate and summing up nearly infinitely many configurations, we may approximate $\ln\Omega$ by only considering one macrostate whose number of possible microstates is the largest!
+
+::: {.callout-warning title="Relating $\Omega$ and $W_{\mathrm{max}}$"}
+
+It may be tempting to conclude from @eq-most-probable-macrostate that we may exponentiate both sides to conclude that $\Omega\cong W_{\mathrm{max}}$. This is **not true**. When making the approximation in @eq-most-probable-macrostate, we are **not** concluding that $\Omega=W_{\mathrm{max}}$, only that their values when applying the natural log is essentially the same. The true values for $\Omega$ and $W_{\mathrm{max}}$ are likely orders of magnitude different from one another, but because $\ln x$ begins to "asymptote" as $x\to\infty$, $\ln\Omega$ and $\ln W_{\mathrm{max}}$ are close.
+
+:::
+
+The most probable macrostate is important as this is the state a collection of particles will be in most of the time at equilibrium. Because this macrostate contains *nearly* all the possible microstates of a quantum system, if a measurement were made and the individual particle distributions and energies sampled, this is the distribution we would find $\geq99.99\%$ of the time.
+
+## Boltzmann Distribution
+
+With the most probably macrostate found, the next goal is to determine what set of $N_i$ produces $W_{\mathrm{max}}$. That is, @eq-most-probable-macrostate gives us the most likely macrostate to be observed in nature, the next goal is to determine the number of particles at each energy level $N_i$ subject to the $N$ and $E$ constraints.
+
+To analytically solve this, we use @eq-corrected-boltzmann-statistics and take the natural log of both sides. Note that in doing so, we assume that the dilute limit, @eq-dilute-limit, holds. The form of the equation differs if @eq-bose-einstein-statistics or @eq-fermi-dirac-statistics is used instead.
+
+$$
+\frac {N_i}N=\frac {g_ie^{-\theta_i/T}}Q
+$$ {#eq-boltzmann-distribution}
+
+where $Q$ is the partition function.
+
+$$
+Q=\sum\limits_{i=0}^{\infty}g_ie^{-\theta_i/T}
+$$ {#eq-partition-function}
+
+For Bose-Einstein or Fermi-Dirac, we have that
+
+$$
+\begin{aligned}
+N_{i,\mathrm{BE}} & =\frac {g_ie^{-\alpha-\beta\varepsilon_i}}{1-e^{-\alpha-\beta\varepsilon_i}} \\
+N_{i,\mathrm{FD}} & =\frac {g_ie^{-\alpha-\beta\varepsilon_i}}{1+e^{-\alpha-\beta\varepsilon_i}}
+\end{aligned}
+$$ {#eq-bose-einstein-fermi-dirac-distribution}
+
+# Thermodynamic Relations
+

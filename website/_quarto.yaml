@@ -21,6 +21,8 @@ website:
             href: knowledge-base/engineering/index.qmd
           - text: Mathematics
             href: knowledge-base/math/index.qmd
+          - text: Physics
+            href: knowledge-base/physics/index.qmd
           - text: Software
             href: knowledge-base/software/index.qmd
       - text: Class Notes
@@ -65,6 +67,16 @@ website:
           contents:
             - text: Bayesian Inference Derivations
               href: knowledge-base/math/statistics/bayesian-inference-derivations.qmd
+    - id: physics
+      style: floating
+      collapse-level: 1
+      contents:
+        - section: Quantum Mechanics
+          contents:
+            - section: Introduction to Quantum Mechanics
+              contents:
+                - text: Chapter 1. The Wave Function
+                  href: knowledge-base/physics/introduction-quantum-mechanics/1-wave-function.qmd
     - id: software
       style: floating
       collapse-level: 1
@@ -86,8 +98,14 @@ website:
         - section: AE 6765
           href: notes/ae6765/index.qmd
           contents:
+            - text: Equation Sheet - Statistical Mechanics
+              href: notes/ae6765/statistical-mechanics-equation-sheet.qmd
             - text: Classical Thermodynamics
               href: notes/ae6765/lectures/classical-thermodynamics.qmd
+            - text: Statistical Mechanics
+              href: notes/ae6765/lectures/quantum-theory-wave-mechanics.qmd
+            - text: Gas Kinetic Theory
+              href: notes/ae6765/lectures/gas-kinetic-theory.qmd
         - section: MATH 6640
           href: notes/math6640/index.qmd
           contents:
