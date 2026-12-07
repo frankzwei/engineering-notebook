@@ -276,3 +276,217 @@ $$ {#eq-average-squared-speed-relation}
 Observe that @eq-energy-temperature-relation is only a function of $T$ and does *not* depend on mass. Moreover, in @eq-average-squared-speed-relation, we see that $\overline{C^2}\propto m^{-1}$. For a fixed temperature, the total translational energy is constant for a group of molecules. However, heavier molecules like $\mathrm{Xe}$ at fixed $T$ will have a smaller $\overline{C^2}$ and therefore, a smaller $\overline C$, than lighter molecules like $\mathrm{H_2}$.
 
 :::
+
+## Transport Properties
+
+The concept of random motion is key to explaining how diffusion occurs. Under the presence of a gradient, diffusion will transport matter or a property across the gradient until complete redistribution occurs. We generally model diffusion as being directly proportional to the gradient of some macroscopic property. The property $a$ can be any property: energy, momentum, mass, concentration, etc. If we imagine a gradient in $a$ in the $x_2$ direction, then we have the following models for transport.
+
+$$
+\begin{aligned}
+q_2 & =-k\frac {\mathrm dT}{\mathrm dx_2} \\
+\tau_{12} & =\mu\frac {\mathrm du_1}{\mathrm dx_2} \\
+j_{A,2} & =-D_{AB}\frac {\mathrm d\rho_A}{\mathrm dx_2}
+\end{aligned}
+$$ {#eq-transport-diffusion-models}
+
+Each proportionality constant has a special name: $k$ is the **thermal conductivity**, $\mu$ is the **dynamic viscosity**, and $D_{AB}$ is the **mass diffusivity** of species $A$ in $B$. Each diffusion model relates to the flux of some property. Here, those properties are energy, momentum, and mass respectively. Because there is a gradient present, we know our system cannot be in thermodynamic equilibrium.
+
+::: {.callout-warning title="Equilibrium Condition with Gradients"}
+
+There is a careful distinction when we declare a system must be in non-equilibrium due to the presence of a gradient. Consider the flow of an incompressible single-species fluid through a pipe. Assuming steady state and isothermal conditions, the fluid is in thermal, chemical, and electrostatic equilibrium. From a momentum balance, we can show that the axial momentum reduces down to
+
+$$
+-\frac {\mathrm dp}{\mathrm dx}+\frac {\mu}r\frac {\mathrm d}{\mathrm dr}\left(r\frac {\mathrm du}{\mathrm dr}\right)=0
+$$
+
+That is, pressure forces balance viscous forces everywhere in the control volume. We can therefore say that the mechanical force balance is zero. But this system is still **not** in mechanical equilibrium and therefore, cannot be in thermodynamic equilibrium.
+
+The reason why is even though pressure forces and viscous forces balance out in the steady state condition, there is still continuous dissipative shear deformation occurring owing to the velocity gradient near the boundaries. From classical thermodynamics, the thermodynamic condition for mechanical equilibrium occurs when pressure is uniformly distributed between two interacting subsystems.
+
+With our pipe flow example, pressure varies axially, meaning we do not satisfy the stricter thermodynamic condition for mechanical equilibrium. Therefore, this system cannot be in mechanical and thermodynamic equilibrium.
+
+:::
+
+### Source of Diffusion
+
+The principle of diffusion can be explained at a molecular level. A molecule traveling through 3D space carries its properties with it. Regardless of the group velocity of a system of particles, if there is a spatial gradient of $a$ across the system, then molecules with higher $a$ will naturally *diffuse* to the side of lower $a$ by random motion.
+
+::: {.callout-caution title="Transport of Macroscopic Properties via Diffusion"}
+
+The diffusion of $a$ above is *not* due to a difference in molecular fluxes. That is, the mechanism occuring is not because more molecules overall are traveling to regions of low $a$. This would result in a mass imbalance.
+
+Instead, it is important to point out that **equal flux of molecules does not necessarily mean an equal flux of molecular property occurs**. If we consider an isolated system subdivided into high $a$ on the left and low $a$ on the right. Furthermore, assume the same number of molecules cross the midplane of the system in both directions (every molecule traveling to the right is compensated by a molecule traveling to the left).
+
+Because the left side has higher $a$, we know that for each molecule traveling to the right (from random motion), it is compensated by a molecule traveling to the left with (usually) a comparatively smaller $a$. The "usually" clarifier is important, as it is possible for a molecule to travel across this midplane barrier to the right, then travel back to the left as the motion is random. But at a macroscopic scale, we see more molecules of high $a$ traveling to the right overall.
+
+Over long periods of time, we now have a more balanced distribution of $a$ even though the molecular fluxes between the two regions were the same.
+
+:::
+
+Another mechanism that promotes diffusion are collisions. As these molecules of high $a$ are diffusing, they will inevitably bump into other molecules. When this occurs, momentum and energy are transferred between molecules, and the property being transferred by the original molecule is stopped. In doing so, we can conclude that **rate** of diffusion should be determined by:
+
+1. How far each molecule can move before colliding. The farther a molecule of high $a$ can travel before bumping into a low $a$ molecule, the faster diffusion will occur. This is represented by the **mean free path**.
+
+2. How often collisions occur. The more frequent a collision occurs, even if the mean free path is unchanged, the harder it is for the high $a$ side to diffuse into the low $a$ side. This is represented by the **collision frequency**.
+
+For closed-form solutions, we will use the rigid sphere model.
+
+### Collision Estimation Model (Simplified)
+
+Consider a gas molecule, represented by a hard sphere of diameter $d$. Moreover, assume a pure gas is present so all molecules have the same diameter. The spherical region surrounding each molecule where collisions are inevitable is called the **sphere of influence**.
+
+![Sphere of influence for two molecules colliding using the rigid sphere model](../assets/hard-sphere-model-sphere-of-influence.png){#fig-sphere-of-influence width=40% .lightbox}
+
+As shown in @fig-sphere-of-influence, the farthest center-to-center distance with a neighboring molecule where a collision can still occur is $d$. Therefore, the *radius* of the sphere of influence is simply $d$.
+
+We can determine the collision frequency by looking at the path swept out by our molecule. Any molecule whose center lies a radial distance $d$ from our molecule will collide. The number of collisions, $N_{\mathrm{coll}}$, depends on the number of molecules within this path. The volume is a simple cylinder with a cross-sectional area of $\sigma=\pi d^2$, where $\sigma$ is the collision cross-section. Note that this is *different* than the Lennard-Jones diameter in @eq-lj-12-6 and @eq-lj-9-6.
+
+$$
+N_{\mathrm{coll}}=V_{\mathrm{cylinder}}n=\sigma Ln=\sigma\overline C\Delta tn
+$$ {#eq-collision-frequency-derivation-number-collisions}
+
+We assume our molecule moves at the average molecular speed. We can therefore see that the collision frequency is the total number of collisions within a time interval $\Delta t$.
+
+$$
+\theta=\frac {N_{\mathrm{coll}}}{\Delta t}=n\sigma\overline C
+$$ {#eq-collision-frequency-wrong}
+
+The units of $\theta$ are $\mathrm{s^{-1}}$. From @eq-collision-frequency-wrong, $\theta$ is a function of the number density, mean molecular speed, and the collision cross-section. Conceptually, increasing any of those quantities increases the rate of collisions as expected.
+
+### Mean Free Path
+
+The mean free path is simply the *average* distance a molecule will travel before colliding with another molecule. This is the average time passed between collisions multiplied by the molecule's average speed $\overline C$. Using @eq-collision-frequency-wrong, we see that
+
+$$
+\lambda=\frac {\overline C}{\theta}=\frac 1{n\sigma}
+$$
+
+There is, however, a significant issue with our $\lambda$ and $\theta$ equations derived above stemming from two of our asumptions. We assumed that all molecules were identical in size in our system, which may be a reasonable or possible assumption depending on most circumstances, and that all molecules were not moving. The last assumption is significant, because molecules moving with a random velocity component could either move *out* of the cylindrical path, which would decrease the collision frequency, or move *into* our molecule, which would promote collisions. We will see eventually that a more realistic model for $\theta$ is related to the **mean relative speed** between molecules, $\overline g$.
+
+$$
+\boxed{\theta=n\sigma\overline g}
+$$ {#eq-collision-frequency}
+
+For identical molecules, we will show that
+
+$$
+\boxed{\overline g=\overline C\sqrt2}
+$$ {#eq-mean-relative-speed-identical-molecules}
+
+The correct mean free path is now
+
+$$
+\boxed{\lambda=\frac 1{n\sigma\sqrt2}}
+$$ {#eq-mean-free-path}
+
+### Temperature and Pressure Scaling
+
+Changing temperature and pressure will not appreciably change our molecule's size; therefore, $\sigma$ is constant. For a thermally perfect gas, $n=\frac {pV}{kT}$ so
+
+$$
+\lambda\propto\frac 1n\propto\frac Tp
+$$
+
+Therefore, mean free path *increases* as $T$ *increases* or $p$ and $\rho$ *decrease*. For collision frequency, @eq-collision-frequency is dependent on both the number density of molecules and their mean thermal speeds. Since $\overline C\propto\sqrt T$ as shown in @eq-average-squared-speed-relation, we have
+
+$$
+\theta\propto n\overline C\propto\frac p{\sqrt T}
+$$
+
+We see that pressure has a stronger effect on $\theta$ than temperature. More frequent collisions occur at high $p$ or low $T$ if we let density vary. If we **fix** density, however, then $\theta\propto\sqrt T$ and more frequent collisions occur at high temperatures.
+
+## Heuristic Diffusion Model
+
+::: {.list-table .closed-table header-rows=1 aligns="c,c,c,c,c"}
+
+- - Property
+  - $\mathrm da$
+  - Net Flux
+  - Expression
+  - Diffusivities
+
+- - Mass
+  - $\mathrm dY_A$
+  - $\displaystyle-\frac 12\rho\overline C_A\lambda\frac{\mathrm dY_A}{\mathrm dx}$
+  - $\displaystyle-\rho D_{AA}\frac{\mathrm dY_A}{\mathrm dx}$
+  - $\displaystyle D_{AA}\approx\frac 12\overline C_A\lambda$
+
+- - Momentum
+  - $\mathrm du$
+  - $\displaystyle-\frac 12\rho\overline C\lambda\frac{\mathrm du}{\mathrm dx}$
+  - $\displaystyle-\mu\frac{\mathrm du}{\mathrm dx}$
+  - $\nu=\displaystyle\frac{\mu}{\rho}\approx\frac 12\overline C\lambda$
+
+- - Energy
+  - $\mathrm de=c_v\,\mathrm dT$
+  - $\displaystyle-\frac 12\rho\overline C\lambda\frac{\mathrm dT}{\mathrm dx}$
+  - $\displaystyle-k\frac{\mathrm dT}{\mathrm dx}$
+  - $\alpha=\displaystyle\frac{k}{\rho c_v}\approx\frac 12\overline C\lambda$
+
+:::
+
+All diffusivities scale as
+
+$$
+\overline C\lambda=\theta\lambda^2\propto\frac {\overline C}{n\sigma}\propto\frac {T^{3/2}}p
+$$
+
+As mentioned before, since diffusivity depends on how far molecules can travel unimpeded and how often they collide with neighboring molecules, larger $\lambda$ and lower $\theta$ promote diffusivity. From the proportionality above, we see that increasing $T$ or decreasing $p$ tends to promote diffusion. Let's consider each case separately.
+
+*Increasing $T$ at constant pressure:* Molecular thermal velocities increase as $T$ increases since $\overline C\propto\sqrt T$. Since $n\propto\frac 1T$ for a thermally perfect gas, $\lambda\propto\frac 1T$ increases from @eq-mean-free-path. However, decreasing number density $n$ also means $\theta$ decreases as there are less molecules to collide with. This competing effect, however, is dominated by the increase in $\lambda$ since @eq-collision-frequency shows that $\theta\propto\frac 1{\sqrt T}$. Thus, the overall effect is
+
+$$
+\overline C\lambda\propto T^{3/2}
+$$
+
+*Decreasing $p$ at constant temperature:* At constant temperature, thermal velocity remains constant since $\overline C\propto\sqrt T$. The number density decreases though as $n\propto p$, so $\lambda\propto\frac 1p$ increases. We once again have a competing effect from increased $\lambda$ and decreased $\theta$ owing to the fact that less molecules are present. From @eq-collision-frequency and @eq-mean-relative-speed-identical-molecules, $\overline g$ is constant during this state change and $\theta\propto p$. The overall effect is
+
+$$
+\overline C\lambda\propto\frac 1p
+$$
+
+meaning the decrease in collision frequency is dominated by the increase in mean free path.
+
+::: {.callout-important title="Assumptions in Diffusivity Models"}
+
+The derivation above assumed that the gradients at $x_{20}$ and $x_{20}\pm\lambda$ were nearly the same. Physically speaking, this corresponds to the assumption that **weak gradients** are present. In doing so, we are assuming that the gas is *nearly* in equilibrium if the gradient is not too strong. In other words, the results derived above for $D_{AB}$, $\nu$, and $\alpha$ do not hold for strong gradients, an example being in a shock.
+
+:::
+
+We can also see that for gases, their diffusivities are all roughly on the same order of magnitude. The ratio between any two diffusivities for gases is $\mathcal O(1)$.
+
+# Equilibrium Kinetic Theory
+
+We now begin looking at deriving equilibrium gas properties using kinetic theory. We have previously noted that velocities for a group of molecules follow a certain distribution. Each molecule almost certainly does not have the same thermal velocity. Using statistics, we can derive an equation to model the distribution of velocities for a system of particles.
+
+## Velocity Distribution Function
+
+To begin, we first define the velocity distribution function to be
+
+$$
+f(\bm c)=f(c_1, c_2, c_3)=f(c_i)
+$$
+
+This distribution function is a *probability* density function (PDF). Broadly speaking, a PDF describes how probability is distributed across a continuous random variable. For a continuous and independent random variable $x$ with PDF $f(x)$, the likelihood of observing a value of $x\in[a, b]$ is given by computing the area under $f(x)$ within those bounds.
+
+$$
+P(a\leq x\leq b)=\int_a^bf(x)\,\mathrm dx
+$$ {#eq-probability-of-pdf}
+
+At a single point, @eq-probability-of-pdf becomes zero, so the chance of observing a value of $x$ *exactly* equal to a single value is impossible. A PDF is normalized such $P(-\infty<x<\infty)=1$ as the random variable $x$ must assume some physical value.
+
+Since probability is dimensionless, dimensional analysis of @eq-probability-of-pdf shows that $f(x)$ must have units equal to the inverse of the units of $x$. If $x$ has units of $\mathrm m$, then $f(x)$ must have units of $\mathrm{m^{-1}}$ such that the integrand is dimensionless.
+
+With our velocity distribution function, the likelihood of observing a particle with a velocity in the interval $[c_i, c_i+\mathrm dc_i]$ is
+
+$$
+\frac {\mathrm dN_{c_i}}N=f(c_i)\,\mathrm dc_1\,\mathrm dc_2\,\mathrm dc_3=f(c_i)\,\mathrm dV_c
+$$
+
+We integrate $f(c_i)$ across velocity space and require that the indefinite integral evaluate to one, as all molecules must have some velocity component.
+
+$$
+\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(c_i)\,\mathrm dV_c=1
+$$ {#eq-velocity-distribution-function-normalization-requirement}
+
+From @eq-velocity-distribution-function-normalization-requirement, $f(c_i)$ has units of $\mathrm{s^3m^{-3}}$.
