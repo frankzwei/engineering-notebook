@@ -353,7 +353,7 @@ $$ {#eq-collision-frequency-wrong}
 
 The units of $\theta$ are $\mathrm{s^{-1}}$. From @eq-collision-frequency-wrong, $\theta$ is a function of the number density, mean molecular speed, and the collision cross-section. Conceptually, increasing any of those quantities increases the rate of collisions as expected.
 
-### Mean Free Path
+### Mean Free Path {#sec-mean-free-path}
 
 The mean free path is simply the *average* distance a molecule will travel before colliding with another molecule. This is the average time passed between collisions multiplied by the molecule's average speed $\overline C$. Using @eq-collision-frequency-wrong, we see that
 
@@ -467,26 +467,248 @@ $$
 f(\bm c)=f(c_1, c_2, c_3)=f(c_i)
 $$
 
-This distribution function is a *probability* density function (PDF). Broadly speaking, a PDF describes how probability is distributed across a continuous random variable. For a continuous and independent random variable $x$ with PDF $f(x)$, the likelihood of observing a value of $x\in[a, b]$ is given by computing the area under $f(x)$ within those bounds.
+This distribution function is a *probability* density function (PDF).
+
+::: {.callout-note title="Recap of PDFs and Their Properties" collapse=true}
+
+Broadly speaking, a PDF describes how probability is distributed across a continuous random variable. For a continuous and independent random variable $x$ with PDF $f(x)$, the likelihood of observing a value of $x\in[a, b]$ is given by computing the area under $f(x)$ within those bounds.
 
 $$
 P(a\leq x\leq b)=\int_a^bf(x)\,\mathrm dx
 $$ {#eq-probability-of-pdf}
 
-At a single point, @eq-probability-of-pdf becomes zero, so the chance of observing a value of $x$ *exactly* equal to a single value is impossible. A PDF is normalized such $P(-\infty<x<\infty)=1$ as the random variable $x$ must assume some physical value.
+At a single point, @eq-probability-of-pdf becomes zero as the bounds of @eq-probability-of-pdf become the same number. This means the probability of observing a random variable $x$ whose value is *exactly* a single value is impossible. We also require @eq-probability-of-pdf to be normalized such that $P(-\infty<x<\infty)=1$ as any random variable $x$ must take on a value.
 
-Since probability is dimensionless, dimensional analysis of @eq-probability-of-pdf shows that $f(x)$ must have units equal to the inverse of the units of $x$. If $x$ has units of $\mathrm m$, then $f(x)$ must have units of $\mathrm{m^{-1}}$ such that the integrand is dimensionless.
+Since probability is dimensionless, dimensional analysis of @eq-probability-of-pdf shows that $f(x)$ must have units equal to the inverse of the units of $x$. If $x$ has units of $\mathrm m$, then $f(x)$ must have units of $\mathrm{m^{-1}}$ such that the integrand (a probability) is dimensionless.
 
-With our velocity distribution function, the likelihood of observing a particle with a velocity in the interval $[c_i, c_i+\mathrm dc_i]$ is
+:::
+
+From the definition of a PDF, the likelihood of observing a particle with a velocity in the interval $[c_i, c_i+\mathrm dc_i]$ is
 
 $$
 \frac {\mathrm dN_{c_i}}N=f(c_i)\,\mathrm dc_1\,\mathrm dc_2\,\mathrm dc_3=f(c_i)\,\mathrm dV_c
 $$
 
-We integrate $f(c_i)$ across velocity space and require that the indefinite integral evaluate to one, as all molecules must have some velocity component.
+We integrate $f(c_i)$ across all velocity components and require that the indefinite integral evaluate to one per the normalization requirement. This requirement is a result of the fact that all molecules in a given system must have velocity components.
 
 $$
 \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(c_i)\,\mathrm dV_c=1
 $$ {#eq-velocity-distribution-function-normalization-requirement}
 
-From @eq-velocity-distribution-function-normalization-requirement, $f(c_i)$ has units of $\mathrm{s^3m^{-3}}$.
+From @eq-velocity-distribution-function-normalization-requirement, we see that $f(c_i)$ has units of $\mathrm{s^3m^{-3}}$. To evaluate molecular fluxes like we've done in @sec-mean-free-path, we consider an imaginary surface of differential area $\mathrm dS$ that *moves with the flow*. This last part is important, as it cancels out the bulk motion of the fluid. Any velocity deviation from the bulk velocity is purely due to random, thermal motion. Therefore, the only random component $C_i$ is relevant.
+
+We begin by looking at molecules of class $C_i\,\mathrm dV_C$. These are defined as molecules whose velocity components lie within the differential interval $C_i\in[C_i,C_i+\mathrm dC_i]$. Similar to the molecular number flux derived before, we can compute a *differential* number flux. This is the number of molecules, with velocity components inside our velocity class interval, that cross our surface per unit area per unit time.
+
+Let's assume our plane normal is parallel to $x_2$. The random velocity component that determines whether a molecule will pass this plane of area $\mathrm dS$ is $C_2$. For an arbitrary molecule with velocity components $C_i$, it will pass through the imaginary surface within a differential time interval $\mathrm dt$ if it lies within the slanted cylinder of base area $\mathrm dS$ and perpendicular height $C_2\,\mathrm dt$. Call the number density of molecules within our velocity class $\mathrm dn_C$. The differential number flux is
+
+$$
+d\mathrm J_N=nC_2f(C_i)\,\mathrm dV_C
+$$ {#eq-differential-number-flux}
+
+This represents the number of molecules in our velocity class that cross our surface per unit area and time. Its units are $\mathrm{m^{-2}s^{-1}}$.
+
+::: {.callout-note title="Derivation of Differential Number Flux" collapse=true}
+
+From the definition of a PDF, recall that the percentage (or fraction) of molecules whose velocity components lie within the differential interval $[C_i,C_i+\mathrm dC_i]$ is given by
+
+$$
+\frac {\mathrm dN_{C_i}}N=f(C_i)\,\mathrm dV_C
+$$
+
+If we multiply by the number density, since $n=\frac NV$, this becomes the total number of molecules per unit volume within our velocity class.
+
+$$
+\mathrm dn_C=nf(C_i)\,\mathrm dV_C
+$$
+
+The number of molecules crossing our imaginary surface during $\mathrm dt$ can be calculated by multiplying the number density of molecules within our velocity class above by the volume of the cylinder carved out.
+
+$$
+N_{\mathrm{cross}}=V_{\mathrm{cyl}}\,\mathrm dn_C=(C_2\,\mathrm dt\,\mathrm dS)nf(C_i)\,\mathrm dV_C
+$$
+
+The units of $N_{\mathrm{cross}}$ is just $\mathrm{molecules}$. It is not a flux quantity. We can convert this into a flux by normalizing by $\mathrm dt$, to convert to a rate, and by $\mathrm dS$, to eliminate area dependence.
+
+$$
+\mathrm dJ_N=nC_2f(C_i)\,\mathrm dV_C
+$$
+
+This is the flux in the $C_2$ direction. We may construct one-way molecular fluxes in the $C_1$ and $C_3$ directions as well through the same process.
+
+:::
+
+From basic molecular theory, we showed that pressure, which is really a normal stress, is due to the normal momentum flux of molecules through a plane. With our imaginary surface, we can have an "incoming" and "outgoing" momentum flux; essentially, molecules may travel through the plane in both $\pm x_2$ directions. Therefore, the pressure is the sum of both flux contributions.
+
+::: {.callout-caution title="Integration Bounds for Normal Direction"}
+
+When we integrate for the normal momentum flux, we must be careful in the direction of the plane's orientation. Our derivation above, with the slanted cylinder and molecule fluxing through in the $C_2$ direction, we implicitly assumed $C_2>0$. With the orientation of the molecule drawn how it is, if $C_2<0$, then the molecule would be moving away from the plane (we have no momentum transport or it has already happened). Therefore, integrating $C_2$ should be from $0\leq C_2\leq\infty$ and $0\leq C_1,C_3\leq\infty$.
+
+:::
+
+The magnitude of the normal momentum per molecule is $m|C_2|$. The total momentum in one direction is the product of the per-molecule normal momentum and the flux (or number of molecules) traveling through $\mathrm dS$.
+
+$$
+\begin{aligned}
+p_2 & =\int_{-\infty}^{\infty}\int_0^{\infty}\int_{-\infty}^{\infty}m|C_2|n|C_2|f(C_i)\,\mathrm dC_1\,\mathrm dC_2\,\mathrm dC_3+\int_{-\infty}^{\infty}\int_{-\infty}^0\int_{-\infty}^{\infty}m|C_2|n|C_2|f(C_i)\,\mathrm dC_1\,\mathrm dC_2\,\mathrm dC_3 \\ & =mn\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}C_2^2f(C_i)\,\mathrm dC_1\,\mathrm dC_2\,\mathrm dC_3 \\ & =mn\overline{C_2^2}
+\end{aligned}
+$$
+
+This is the *net* momentum transport in the $x_2$ direction. We may repeat this process for the $x_1$ and $x_3$ directions, the forms are identical except with $\overline{C_1^2}$ and $\overline{C_3^2}$ instead. Next, define the **equilibrium pressure** to be the average of the momentum flux (or normal stress) in all $3$ directions.
+
+$$
+\boxed{p=\frac 13(p_1+p_2+p_3)=\frac 13mn\overline{C^2}}
+$$ {#eq-equilibrium-pressure-definition}
+
+Comparing to $p_2=mn\overline{C_2^2}$, we see that in equilibrium, $\overline{C^2}=3\overline{C_2^2}$. This implies that the pressure in all $3$ directions must be the same in translational equilibrium.
+
+$$
+p_1=p_2=p_3=p
+$$ {#eq-equilibrium-pressure-requirement}
+
+::: {.callout-caution title="Applicability of our Equilibrium Assumption"}
+
+The equilibrium requirement above is doing a lot of heavy lifting here. We have previously mentioned that if a gradient is present, then the system or flow *cannot* be in translational equilibrium. We may still apply @eq-equilibrium-pressure-requirement and @eq-equilibrium-pressure-definition in these cases provided the gradients are **weak**. Under these conditions, the flow may be *very close* to being in equilibrium such that they can be approximated as being in translational equilibrium.
+
+Our definition @eq-equilibrium-pressure-requirement is *one* definition of equilibrium pressure and is generally not valid for flows with strong gradients. An example is a strong shock, where steep gradients in pressure, temperature, etc. across a short distance imply strong unequilibrated conditions.
+
+:::
+
+::: {.callout-important title="Assumptions in Pressure and Velocity Distribution Definitions"}
+
+We did not make any specific assumptions about the molecular force model being used except that molecular forces are exerted over small distances. These distances must be $\ll\lambda$ in order molecules and their paths to be independent of one another. In other words, we implicitly made a **perfect gas assumption** where molecules are independent of one another. The equations derived above are true, however, for both elastic and inelastic spheres. 
+
+:::
+
+## Equilibrium Velocity Distribution Function
+
+Pressure and diffusion results were previously derived without knowing the exact form of the PDF $f(c_i)$. We just needed to know that a distribution existed and some expression for equilibrium pressure. The goal here is to determine the analytical expression of $f(c_i)$. For a simple, closed form solution, we once again enforce an equilibrium requirement. But note that these results may also be used in non-equilibrium conditions by asserting the perturbation *from* equilibrium is small to negligible. To do so, we must have a higher-fidelity model of molecular collisions.
+
+### Bimolecular Collisions
+
+We will limit our collision model to two molecules as bimolecular collisions are the most frequent collision that occurs. Even cases where 3+ molecules collide, the overall collision can be broken down into a series of bimolecular collisions that form intermediate or temporary molecules that eventually dissociate or re-collide to form the final product. In a way, investigating bimolecular collisions is enough for modeling even multi-body collisions.
+
+Consider two different molecules, one from species $A$ and the other from species $B$. The species $A$ molecule is moving with velocity class $c_i$ and collides with the species $B$ molecule moving with velocity class $z_i$. As the molecules are colliding, their electronic force fields interact that causes a momentum change and the molecules to deflect. Since momentum exchange is occurring, it is convenient to analyze the collision in the **center of mass** coordinate system. Let $w_i$ be the velocity of the center of mass. If the two molecules were identical (i.e., pure substance bimolecular collision), then $w_i=0$. The reduced mass is
+
+$$
+m_{AB}^*=\frac {m_Am_B}{m_A+m_B}
+$$ {#eq-reduced-mass-formula}
+
+From momentum conservation, the velocity of the center of mass is
+
+$$
+w_i=\frac {m_Ac_i}{m_A+m_B}+\frac {m_Bz_i}{m_A+m_B}=m_{AB}^*\left(\frac {c_i}{m_B}+\frac {z_i}{m_A}\right)
+$$ {#eq-center-of-mass-velocity}
+
+The velocity groups of $A$ and $B$ are in the absolute reference frame. We can convert into center of mass reference frame by subtracting off $w_i$. Let $\tilde c_i$ and $\tilde z_i$ be the velocity groups of $A$ and $B$ in the center of mass coordinate system.
+
+$$
+\begin{aligned}
+\tilde c_i & =c_i-w_i=\frac {m_{AB}^*}{m_A}(-g_i) \\
+\tilde z_i & =z_i-w_i=\frac {m_{AB}^*}{m_B}g_i
+\end{aligned}
+$$
+
+We arbitrarily define the relative velocity as $g_i\equiv z_i-c_i$. The exact choice of whether it is $z_i-c_i$ or $c_i-z_i$ is unimportant as the only difference between the two expressions is a sign change. We may draw the collision in the center of mass coordinate system as shown in @fig-collision-center-mass-coordinates. The prime notation denotes post-collision quantities.
+
+![Molecular motion in the plane of collision in center of mass coordinates](../assets/collision-center-mass-coordinates.png){#fig-collision-center-mass-coordinates width=50% .lightbox}
+
+In @fig-collision-center-mass-coordinates, $\chi$ is the **scattering angle** or **deflection angle** of the molecules. This is the angle relative to the incoming direction the molecules travel after their collision. If no deflection occurred, $\chi=0$, and the implication is that no collision occurred (even a head-on collision results in $\chi=180^{\circ}$). The impact parameter $b$ is the closest distance the occurs between the two molecules' centers if no trajectory change occurred. Intuitively, as $b$ increases, the likelihood that a large $\chi$ occurs decreases as there is greater separation between the molecules. For a large enough $b$, $\chi=0$ and no collision occurs.
+
+We can relate each pre-collision quantity to its post-collision quantity by considering the three conservation laws: momentum, energy, and angular momentum.
+
+**Momentum Conservation:** The total momentum in the center of mass coordinate system is zero.
+
+$$
+w_i=w_i'
+$$ {#eq-center-of-mass-velocity-collision-relation}
+
+The center of mass velocity is constant before and after the collision, assuming no external forces are present.
+
+**Energy Conservation for Elastic Collisions:** The kinetic energy is constant as there is no conversion of a molecule's internal energy into kinetic energy for elastic collisions. In doing so, we see that
+
+$$
+|g_i|=|g_i'|\equiv g
+$$ {#eq-relative-velocity-collision-relation}
+
+The relative speeds of the molecules is unchanged.
+
+**Angular Momentum Conservation:** Using one molecule as reference, the angular momentum is $L=|g_i|b$ before the collision. After the collision, we have $L'=|g_i'|b'$. Since relative speed is unchanged, we see that the impact parameter is unchanged for angular momentum to be conserved.
+
+$$
+b=b'
+$$ {#eq-impact-parameter-collision-relation}
+
+### Extension to 3D Space
+
+Unfortunately, not all molecular collisions occur in the same plane. To consider the effects in 3D space, where different collisions will scatter in different orientations, we turn to the solid angle $\Omega$ of the collision.
+
+$$
+\mathrm d\Omega=\sin\chi\,\mathrm d\chi\,\mathrm d\varphi
+$$
+
+Integrating $\mathrm d\Omega$ across all space, we have $0\leq\chi\leq\pi$ and $0\leq\varphi\leq2\pi$.
+
+$$
+\Omega=\int_0^{2\pi}\int_0^{\pi}\sin\chi\,\mathrm d\chi\,\mathrm d\varphi=4\pi
+$$
+
+There are $4\pi$ steradians in a sphere around a point.
+
+### Differential Bimolecular Collision Rate
+
+Whereas $\theta$ looked at the frequency of collisions occurring, another metric we might be interested in is the rate of collisions between molecules. We denote $\mathrm d\zeta_{AB}$ to be the differential collision rate of $A$ molecules, with velocity class $c_i$, colliding into $B$ molecules, with velocity class $z_i$, with a specific deflection angle $\chi$ per unit volume and per unit time. This collision rate should be influenced by
+
+1. The number density of $A$ molecules with velocity class $c_i$: $n_Af(c_i)\,\mathrm dV_c$
+
+2. The number density of $B$ molecules with velocity class $z_i$: $n_Bf(z_i)\,\mathrm dV_z$
+
+3. The relative speeds of each molecule approaching each other: $g$. For molecules moving slowly, the time spent colliding will be longer than a more energetic hit.
+
+4. The effective size of the molecule: $\sigma_{AB}$. The smaller $\sigma_{AB}$ is, the less likely a collision will occur unless $b$ is very small.
+
+Putting all of these factors together, we have
+
+$$
+\mathrm d\zeta_{AB}=\frac {n_An_B}{\delta_{AB}}f(c_i)f(z_i)g\sigma_{AB}(g,\chi)\,\mathrm dV_c\,\mathrm dV_z\,\mathrm d\Omega
+$$
+
+where $\delta_{AB}$ is a factor introduced to prevent overcounting in the case where two identical molecules collide. Instead of counting a collision for each $A$ and $B$ molecule, two identical molecules colliding would double count the collision. Hence, we require to divide by two in cases where an $A$ and $A$ molecule collide.
+
+$$
+\delta_{AB}=\begin{cases}
+2 & A=B \\
+1 & A\neq B
+\end{cases}
+$$
+
+We can define a **total collision cross-section** as
+
+$$
+\sigma_{AB}^T=\int_0^{4\pi}\sigma_{AB}(g,\chi)\,\mathrm d\Omega
+$$ {#eq-total-collision-cross-section}
+
+Since steradians are effectively unitless, $\sigma_{AB}^T$ has units of $\mathrm{m^2}$, just like $\sigma_{AB}$. The total bimolecular collision rate is determined by integrating across all scattering angles and velocity classes.
+
+$$
+\boxed{z_{AB}=\frac {n_An_B}{\delta_{AB}}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(c_i)f(z_i)g\sigma_{AB}^T(g)\,\mathrm dV_c\,\mathrm dV_z}
+$$ {#eq-bimolecular-collision-rate}
+
+### Collision Cross-Section: Elastic Sphere Model
+
+For the elastic or hard sphere model, we assume no $g$ dependence and specular reflection. The result is that
+
+$$
+\sigma_{AB}^T=\pi d_{AB}^2
+$$ {#eq-total-collision-cross-section-elastic-sphere-model}
+
+### Collision Cross-Section: Inverse Power Law
+
+::: {.callout-important title="Collision Cross-Section Physical Interpretation"}
+
+As noted previously, $\sigma_{AB}^T$ is a measure of the size of the molecule. In laboratory experiments, molecular collision rate models are tuned to their environmental conditions by tuning this $\sigma_{AB}^T$ variable to capture effects of molecular size, relative speeds, effects of non-electric potential fields, etc.
+
+Physically speaking, $\sigma_{AB}^T$ is the region over which intermolecular forces act and produce collisions. Any molecules whose centers are within another molecule's $\sigma_{AB}^T$ will experience intermolecular forces from the other molecule. Larger $\sigma_{AB}^T$ values can still result in collisions at high $b$ values.
+
+For **elastic sphere model**, $\sigma_{AB}^T=\pi d_{AB}^2$ represents the cross-sectional area of the cylinder swept out by two molecules. Collision only occurs if $b\leq d_{AB}$.
+
+:::
