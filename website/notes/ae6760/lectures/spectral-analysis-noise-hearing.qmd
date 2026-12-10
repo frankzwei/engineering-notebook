@@ -1,0 +1,217 @@
+---
+title: "Part H: Spectral Analysis, Noise, and Hearing"
+---
+
+# Analysis of Complex Acoustic Signals
+
+## Fourier Transform, Fast Fourier Transform, Spectrograms
+
+## Pressure and Intensity Spectrum Levels
+
+An alternative to Fourier transforms and spectrograms for representing complex sounds is to use a pressure or intensity spectrum. The time averaged acoustic intensity $I$ is
+
+$$
+\boxed{I=\int_{f_{\mathrm{min}}}^{f_{\mathrm{max}}} S_I(f)\,\mathrm df}
+$$ {#eq-time-average-acoustic-intensity-definition}
+
+where $S_I(f)$ is the intensity spectrum level. For a given frequency range $f\in[f_{\mathrm{min}}, f_{\mathrm{max}}]$, @eq-time-average-acoustic-intensity-definition gives the total amount of energy contained. From @eq-time-average-acoustic-intensity-definition, the frequency derivative of $I$ gives the intensity spectrum level.
+
+$$
+\boxed{S_I(f)=\frac {\mathrm dI}{\mathrm df}}
+$$ {#eq-intensity-spectrum-level-derivative-definition}
+
+When $I$ is expressed in decibels, we get the intensity spectrum level.
+
+$$
+\boxed{\operatorname{ISL}=10\log_{10}\left(\frac {S_I(f)\cdot1\text{ Hz}}{I_{\mathrm{ref}}}\right)}
+$$ {#eq-intensity-spectrum-level-definition}
+
+The reference intensity is $I_{\mathrm{ref}}=10^{-12}$ $\mathrm{Wm^{-2}}$ as usual. The units of $S_I(f)$ are $\mathrm{Wm^{-2}Hz^{-1}}$, necessitating the multiplied $1$ $\mathrm{Hz}$ factor for unit consistency with $I_{\mathrm{ref}}$. The intensity level $L_i$ is
+
+$$
+L_I=10\log_{10}\left(\frac I{I_{\mathrm{ref}}}\right)
+$$
+
+::: {.callout-important title="Computing $L_I$ for Complex Signals"}
+
+In practice for complex signals, we can compute $L_I$ by following the procedure below.
+
+1. Decompose the frequency range $[f_{\mathrm{min}}, f_{\mathrm{max}}]$ into small intervals, indexed as $i\in\mathbb Z^+$.
+
+2. Compute the value of $\mathrm{ISL}$ for each interval $i$ using @eq-intensity-spectrum-level-definition and convert to intensity $I_i$ using
+
+$$
+\boxed{I_i=\operatorname{ISL}_i+10\log_{10}\left(\frac {w_i}{1\text{ Hz}}\right)}
+$$ {#eq-intensity-intensity-spectrum-level-relation}
+
+   where $w_i=f_U^{(i)}-f_L^{(i)}$ is the band width of the $i$^th^ band.
+
+3. Calculate the intensity level $L_I$ by taking the logarithmic sum of each $I_i$ contribution.
+
+$$
+L_I=10\log_{10}\left(\frac 1{I_{\mathrm{ref}}}\sum\limits_{i=1}^N I_i\right)
+$$
+
+:::
+
+If we assume that $I_{\mathrm{ref}}\approx\frac {P_{\mathrm{ref}}^2}{\rho_0c}$ holds as an exact equality, then the intensity level is equal to the sound pressure level $\operatorname{SPL}$.
+
+$$
+L_I=\operatorname{SPL}
+$$
+
+Similar to @eq-intensity-intensity-spectrum-level-relation, we have an $\operatorname{SPL}$ and $\operatorname{PSL}$ counterpart, where $\operatorname{SPL}$ is the sound pressure level and $\operatorname{PSL}$ is the pressure spectrum level.
+
+$$
+\boxed{\operatorname{SPL}=\operatorname{PSL}+10\log_{10}\left(\frac w{1\text{ Hz}}\right)}
+$$ {#eq-sound-pressure-level-pressure-sound-level-relation}
+
+Together, $\operatorname{PSL}$ and $\operatorname{ISL}$ are called the *band level* and generally very closely approximate one another: $\operatorname{ISL}\simeq\operatorname{PSL}$.
+
+## Octave Bands
+
+In music, $f_2$ is defined as being $1$ octave above $f_1$ if $f_2=2f_1$. An **octave band** is defined as the frequency range between $f_L\leq f\leq f_U$ where $f_U=2f_L$. A frequency within one octave band will harmonize with the "same" frequency in a different octave band. The term "same" in this case refers to the two frequencies differing by a multiplicative integer. Often times, we will talk about the **center frequency** of an octave. This is defined as the geometric mean between $f_L$ and $f_U$.
+
+$$
+\boxed{f_c=\sqrt{f_Lf_U}=f_L\sqrt 2}
+$$ {#eq-center-frequency-definition}
+
+The last equation holds because $f_U=2f_L$ by definition. Octave bands are defined based off the range of frequencies humans can hear. The 1^st^ octave band typically has $f_c^1=16$ $\mathrm{Hz}$. Using @eq-center-frequency-definition, we can compute $f_L^{(1)}$ and $f_U^{(1)}$ for the 1^st^ octave band.
+
+$$
+\begin{aligned}
+f_L^{(1)} & =11.3\text{ Hz} \\
+f_U^{(1)} & =22.6\text{ Hz}
+\end{aligned}
+$$
+
+For humans, $f_L^{(1)}$ is the lowest frequency of hearing. If there was no overlap in octave bands, $f_c^{(2)}=32$ $\mathrm{Hz}$. However, in reality, $f_c^{(2)}=31.51$ $\mathrm{Hz}$.
+
+$$
+\begin{aligned}
+f_L^{(2)} & =22.3\text{ Hz} \\
+f_U^{(2)} & =44.5\text{ Hz}
+\end{aligned}
+$$
+
+Since octave bands can encompass a wide range of frequencies, sometimes it is helpful to look at a **fraction** of an octave band. Instead of looking at a linear scale, octave band fractions are perceived in a logarithmic scale. For example, a 3^rd^ of an octave band is the frequency range where $f_U=2^{1/3}f_L$. Half of an octave is $f_U=2^{1/2}f_L$.
+
+## White and Pink Noise
+
+Noise is defined as the *random* pressure fluctuations. For a given single, there may be background noise present that results in $p(t)$ oscillations around zero. If we performed a Fourier transform on $p(t)$, we would get a signal that showed all frequencies present with very small magnitude. The difference between whether a noise is "white" or "pink" is whether all frequencies are present.
+
+For **white noise**, the pressure spectrum level $\operatorname{PSL}$ is independent of frequency. This means all frequencies are equally represented. **Pink noise** on the other hand contains equal power within an equal fraction of an octave. The band level in octave $1$ is equal to the band level in octave $2$, and so on. As the octave level increases, the octave becomes wider. To see this, consider @eq-intensity-intensity-spectrum-level-relation for the 1^st^ octave band.
+
+$$
+L_{I_1}=\operatorname{ISL}_1+10\log_{10}\left(\frac {w_1}{1\text{ Hz}}\right)=\operatorname{ISL}_1+10\log_{10}\left(\frac {f_U^{(1)}-f_L^{(1)}}{1\text{ Hz}}\right)
+$$
+
+The 2^nd^ octave band is identical in form, except $w_2=2w_1$. As the octave band level increases, the width therefore increases as well and is double the width of the previous octave band. For all band levels to have the same $L_I$, their intensity spectrum level must decrease.
+
+$$
+\operatorname{ISL}_2=\operatorname{ISL}_1-10\log_{10}2\approx\operatorname{ISL}_1-3\text{ dB}
+$$
+
+The n^th^ octave band has an intensity spectrum level of
+
+$$
+\boxed{\operatorname{ISL}_n=\operatorname{ISL}_1-3(n-1)}
+$$ {#eq-pink-noise-intensity-spectrum-level}
+
+Low frequencies are therefore over-represented compared to white noise. In an $f-\operatorname{ISL}$ graph, white noise will have a constant $\operatorname{ISL}$ whereas pink noise will have a linearly decreasing $\operatorname{ISL}$.
+
+::: {.callout-note title="Why Pink and White to Describe Noise?"}
+
+The names of the noise are named after light color theory. In white light, all light frequencies or wavelengths contribute, whereas in red light, large wavelengths or low frequencies contribute more. For pink noise, there are still higher energy or high frequency contributions, so the "pure red" color tone is "whitened" a bit to produce pink.
+
+:::
+
+# Hearing: Anatomy, Function, and Properties
+
+## Anatomy and Function
+
+### The Middle Ear
+
+**Model 1:** The media in the ear canal and cochlea are air and water respectively. One way of modeling the sound propagation into the cochlea is a simple fluid-fluid interface. From prior experience, we know that sound is not transmitted very well when traveling from low to high impedance media. In this case, $T_{\Pi}=0.0011$, so only $\sim0.1\%$ of the sound energy is transmitted through. The transmission loss is $\operatorname{TL}=29.6$ $\mathrm{dB}$.
+
+**Model 2:** However, this is not physically representative of the human ear anatomy. Since the ossicles are rigid bones that respond to pressure vibrations from sound waves in the ear canal, and directly impact the cochlea to transfer sound, we can model them as a rigid link between the ear canal and cochlea with varying cross-sectional areas.
+
+![A more accurate model of the human ear, with the ear canal and cochlea represented as tubes for sound propagation](../assets/human-ear-model.png){#fig-human-ear-model width=60% .lightbox}
+
+When sound enters the ear canal, there are reflected and transmitted waves. At the interface connected by the rigid link (the ossicles), the particle velocity is the same since particle motion is identical and volume changes.
+
+$$
+\frac {p_i-p_r}{z_1}=\frac {p_t}{z_2}
+$$ {#eq-ear-particle-velocity-continuity}
+
+where $z_1=\rho_{\mathrm{air}}c_{\mathrm{air}}$ and $z_2=\rho_{\mathrm{water}}c_{\mathrm{water}}$. We can also apply Newton's 2^nd^ law to the ossicles and assume mass less link (these bones are the smallest in the human body so their masses are already very small). Let $S_{\mathrm{ED}}$ and $S_{\mathrm{ST}}$ be the cross-sectional area of the ear drum and stapes respectively. The force balance is zero since the ossicles have no mass.
+
+$$
+(p_i+p_r)S_{\mathrm{ED}}-p_tS_{\mathrm{ST}}=0
+$$ {#eq-ear-force-balance}
+
+We compute the transmission coefficient as
+
+$$
+\boxed{\underline T=\frac 2{\frac {z_1}{z_2}+\frac {A_{\mathrm{ST}}}{A_{\mathrm{ED}}}}}
+$$ {#eq-ear-transmission-coefficient}
+
+The power transmission coefficient is
+
+$$
+\boxed{T_{\Pi}=\frac {A_{\mathrm{ST}}|p_t|^2/(2z_2)}{A_{\mathrm{ED}}|p_i|^2/(2z_1)}=\frac {z_1}{z_2}\frac {A_{\mathrm{ST}}}{A_{\mathrm{ED}}}|\underline T|^2}
+$$ {#eq-ear-power-transmission-coefficient}
+
+The transmission loss using @eq-ear-power-transmission-coefficient is
+
+$$
+\boxed{\operatorname{TL}=-10\log_{10} T_{\Pi}=20.5\text{ dB}}
+$$ {#eq-ear-transmission-loss}
+
+From @eq-ear-transmission-loss, we can see that just the cross-sectional area change alone reduces the $\operatorname{TL}$ by $9$ $\mathrm{dB}$ compared to the fluid-fluid interface model.
+
+::: {.callout-important title="Importance of Cross-Sectional Area Change"}
+
+The change in cross-sectional area to a smaller area allows the ear to focus or concentrate sound energy into a smaller space, thereby increasing its intensity. There are indeed other mechanisms at play, but the cross-sectional area change plays an important role allowing us to hear even the smallest sounds!
+
+:::
+
+**Model 3:** The previous model assumed the ossicles were massless. In the human ear anatomy, the ossicle is composed of three separate bones: the malleus (hammer), the incus (anvil), and the stapes (stirrup). A more refined model is to treat these bones as separate linkages. Let $\ell_m$ and $\ell_i$ be the length of the malleus and incus respectively. We have that $\ell_m>\ell_i$. The incus may pivot or rotate about its unfixed end. Define $N$ to be the lever ratio.
+
+$$
+N\equiv\frac {\ell_i}{\ell_m}
+$$ {#eq-lever-ratio-definition}
+
+The incus' pivot point is important as it allows for more concentrated transfer of force or momentum from the ear drum to the cochlea as torque is conserved. Since $\ell_m>\ell_i$, the force from the ear drum (the malleus) is amplified as it is being transferred to the stapes by the incus.
+
+Let $U_i$ and $U_m$ be the linear velocity of the incus and malleus. From torque conservation, we have that
+
+$$
+\frac {U_i}{U_m}=N=\frac {f_m}{f_i}
+$$
+
+where $f_m$ and $f_i$ are the forces imparted by the malleus and incus. We know that $f=pA$ for both the malleus (ear drum) and incus (stapes or cochlea), and that particle velocity is conserved along the malleus and stapes. Therefore
+
+$$
+N=\frac {u_{\mathrm{cochlea}}}{u_{\text{ear canal}}}=\frac {A_{\mathrm{ED}}(p_i+p_r)}{A_{\mathrm{ST}}p_t}
+$$
+
+Use the specific impedance definition of particle velocity to get
+
+$$
+N=\frac {p_t/z_{\mathrm{water}}}{p_i/z_{\mathrm{air}}-p_r/z_{\mathrm{air}}}=\frac {A_{\mathrm{ED}}(p_i+p_r)}{A_{\mathrm{ST}}p_t}
+$$ {#eq-ear-continuity-equations-model-3}
+
+Solving both equations in @eq-ear-continuity-equations-model-3 gives
+
+$$
+\boxed{\underline T=\frac 2{\frac {z_{\mathrm{air}}}{z_{\mathrm{water}}}\frac 1N+\frac {A_{\mathrm{ST}}}{A_{\mathrm{ED}}}N}}
+$$ {#eq-ear-power-transmission-coefficient-model-3}
+
+The transmission loss is
+
+$$
+\boxed{\operatorname{TL}=17.5\text{ dB}}
+$$ {#eq-ear-transmission-loss-model-3}
+
+For a human ear, $N\simeq0.70$. From @eq-ear-transmission-loss-model-3, we see that the ossicle plays a less significant but still critical role in amplifying sound transmission than the cross-sectional area change.
