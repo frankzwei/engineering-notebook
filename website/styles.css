@@ -51,3 +51,20 @@ figcaption, .figure-caption {
 .math.display, .MathJax {
   font-size: 100% !important;
 }
+
+/* Define custom table with left and right borders */
+.closed-table table {
+    border: 1px solid;
+    border-collapse: collapse;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.closed-table td,
+.closed-table th {
+    border: 1px solid;
+    padding: 6px 12px;
+    text-align: center;
+    vertical-align: middle;
+}
