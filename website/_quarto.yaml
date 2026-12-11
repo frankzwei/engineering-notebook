@@ -95,6 +95,8 @@ website:
               href: notes/ae6760/lectures/acoustic-wave-equation.qmd
             - text: Reflection and Transmission
               href: notes/ae6760/lectures/reflection-transmission.qmd
+            - text: Low Frequency Models for Pipes, Ducts, and Filters
+              href: notes/ae6760/lectures/low-frequency-models.qmd
             - text: Spectral Analysis, Noise, and Hearing
               href: notes/ae6760/lectures/spectral-analysis-noise-hearing.qmd
         - section: AE 6765
