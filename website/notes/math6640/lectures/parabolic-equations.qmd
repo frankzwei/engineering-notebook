@@ -1,0 +1,524 @@
+---
+title: Parabolic Partial Differential Equations
+---
+
+# Overview of Parabolic Equations
+
+The simplest parabolic PDE is the heat equation.
+
+$$
+u_t=bu_{xx}
+$$ {#eq-heat-equation}
+
+We require that $b>0$. The unknown is $u(x, t)$. In the context of the heat equation, $u(x, t)$ is the temperature at a point $x$ at time $t$. Similar to hyperbolic equations, the initial value problem includes an initial condition to @eq-heat-equation. For the case of the heat equation, we require the initial temperature distribution $u_0(x)$ to be specified.
+
+$$
+\left\{\begin{aligned}
+u_t & =bu_{uu} \\
+u(x, 0) & =u_0(x)
+\end{aligned}\right.
+$$ {#eq-initial-value-problem}
+
+We can solve @eq-initial-value-problem using Fourier transforms. Just like before, we let $\hat u(\omega, t)$ be the Fourier transform of $u(x, t)$ with respect to $x$.
+
+$$
+\hat u(\omega, t)=\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}u(x, t)e^{-i\omega x}\,\mathrm dx
+$$
+
+Since $u_x=-i\omega u$, we see that the original PDE becomes
+
+$$
+\hat u_t(\omega, t)=-b\omega^2\hat u(\omega, t)
+$$ {#eq-fourier-transform-heat-equation}
+
+The form of @eq-fourier-transform-heat-equation can be viewed as an ODE in time for $\hat u(\omega, t)$ for a constant $\omega$. Solving @eq-fourier-transform-heat-equation gives
+
+$$
+\hat u(\omega, t)=e^{-b\omega^2t}\hat u(\omega, 0)=e^{-b\omega^2}\hat u_0(\omega)
+$$ {#eq-fourier-transform-solved-unknown}
+
+To transform back into the physical domain and recover $u(x, t)$, we perform an inverse Fourier transform of @eq-fourier-transform-solved-unknown.
+
+$$
+u(x, t)=\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}\hat u(\omega, t)e^{i\omega x}\,\mathrm d\omega
+$$
+
+Substitute @eq-fourier-transform-solved-unknown to express in terms of $\hat u_0(\omega)$, the Fourier transform of the initial condition.
+
+$$
+\boxed{u(x, t)=\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-b\omega^2t}\hat u_0(\omega)e^{i\omega x}\,\mathrm d\omega}
+$$ {#eq-parabolic-solution-fourier}
+
+::: {.callout-important title="Behavior of Solutions to Parabolic PDEs"}
+
+If we look closely at the $e^{-b\omega^2t}\hat u_0(\omega)$ term in @eq-parabolic-solution-fourier, we see that like the solution to hyperbolic PDEs, the solution for general time $t$ is evolved from the initial condition $u(x, 0)$. However, there is an extra $e^{-b\omega^2t}$ factor that is responsible for tempering high frequency components of $u(x, 0)$ over time. For $\omega\neq0$, since $b>0$ in @eq-heat-equation, $e^{-b\omega^2t}$ decays to zero exponentially fast as $t\to\infty$. This exponential decay is stronger the larger $\omega$ is. This added term is responsible for capturing real diffusive or dissipative effects as these high frequency terms disappear over time.
+
+:::
+
+::: {#rem-parabolic-pde-solution-behavior}
+
+The general solution $u(x, t)$ is obtained from $u_0(x)$ by [damping]{.underline} the high frequency modes of $u_0$. For this reason, the solution operator
+
+$$
+u_0(\cdot)\mapsto u(\cdot, t)
+$$
+
+is [dissipative]{.underline}.
+
+:::
+
+We can obtain another expression for $u(x, t)$ by convolution.
+
+$$
+\begin{aligned}
+u(x, t) & =\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{i\omega x}e^{-b\omega^2t}\left[\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}u_0(y)e^{-i\omega y}\,\mathrm dy\right]\,\mathrm d\omega \\
+& =\frac 1{\sqrt{4\pi}}\int_{-\infty}^{\infty}\left[\frac 1{\sqrt{\pi}}\int_{-\infty}^{\infty}e^{i\omega(x-y)}e^{-b\omega^2t}\,\mathrm d\omega\right]u_0(y)\,\mathrm dy
+\end{aligned}
+$$
+
+The internal integral in $\mathrm d\omega$ can be evaluated by completing the square and applying Cauchy's integral theorem. The result is
+
+$$
+\boxed{u(x, t)=\frac 1{\sqrt{4\pi bt}}\int_{-\infty}^{\infty}e^{-\frac {|x-y|^2}{4bt}}u_0(y)\,\mathrm dy}
+$$ {#eq-parabolic-solution-convolution}
+
+Now, note how
+
+$$
+\frac 1{\sqrt{4\pi bt}}\int_{-\infty}^{\infty}e^{-\frac {|y|^2}{4bt}}\,\mathrm dy=1
+$$
+
+We may view the integral in @eq-parabolic-solution-convolution as some sort of "weighting" applied to $u_0$. When solving for $u(x, t)$ at some spatial coordinate $x$ and fixed time $t$, we are taking a weighted average of our initial data $u_0$ according to the weight $e^{-|x-y|^2/(4bt)}$.
+
+::: {.callout-important title="Evolution of the Solution from a Weighted Initial Condition Perspective"}
+
+For an arbitrary $x$ coordinate in the $y$ axis, as $y$ deviates from $x$, the exponential term will decay rapidly for $t>0$. As a result, only the values of $y$ close to $x$ will retain their information as their weight will be close to one as dictated by the exponential term. The information far from $x$ will be "lost" as the exponential decays nearly to zero.
+
+For $t\to0^+$, both the coefficient and term in the exponential tend towards infinity. As a result, the plot of $\frac 1{\sqrt{4\pi bt}}e^{-|x-y|^2/(4bt)}$ will become narrower and taller. The area enclosed with the $y$ axis will still equal one, however. The extreme case for smaller and smaller values of $t$ is the Dirac delta function supported at $y=x$. The weighted average of $u_0$ with respect to this delta function is $u_0(x)$. In short, as we approach the initial condition, @eq-parabolic-solution-convolution recovers $u_0(x)$ for a given $x$.
+
+On the other hand, as $t\to\infty$, then information is distributed uniformly everywhere across space, resulting in a constant.
+
+:::
+
+This is a convolution with the [heat kernal]{.underline} $k_t(y)$, defined as $k_t(y)\equiv e^{-|y|^2/(4bt)}$.
+
+$$
+u(x, t)=\int_{-\infty}^{\infty}k_t(x-y)u_0(y)\,\mathrm dy=(k_t\ast u_0)(x)
+$$ {#eq-parabolic-solution-convolution-heat-kernel}
+
+::: {#rem-properties-of-convolution-solution}
+
+Some nice properties of $u(x, t)$ may be deduced from its convolution integral.
+
+1. The solution $u(x, t)$ is an infinitely differentiable function of $x$ and $t$ provided that $t>0$. This holds true **even if** the initial condition $u_0(x)$ is discontinuous.
+
+   The reason for this is simple. Differentiating $u(x, t)$ moves the spatial derivative onto $k_t$ as shown in @eq-parabolic-solution-convolution-heat-kernel; $u_0(y)$ is not a function of $x$, but $k_t(x-y)$ is. Since $k_t(x-y)$ is continuous for $t>0$, $u(x, t)$ is infinitely differentiable. When $t=0$, $k_t$ becomes a delta function. If $u_0$ is not smooth at the given $x$, then $u(x, t)$ is no longer differentiable there.
+
+2. If $u_0(x)$ is non-negative and not identically zero, then $u(x, t)>0$ for all $(x, t)$ with $t>0$.
+
+   This property emphasizes that information propagates infinitely fast across our spatial domain as time progresses. If $u_0(x)\geq0$ with $u_0(x)>0$ at some point $x$, then no matter how small we choose our time $\tau$ where $\tau>0$, $u(x,\tau)>0$ for **all** $x$. Information at point $x$ propagated through our entire spatial domain infinitely fast such that $u(x, \tau)>0$ everywhere even for small $\tau$. This is very different from hyperbolic equations, which have a finite transport speed.
+
+   The reason for this is again due to the heat kernel $k_t$. Since $k_t$ is continuous and defined everywhere for $t>0$, $u$ at time $t$ and spatial coordinate $x$ will feel the effect of $u_0$ at that point where it is positive.
+
+:::
+
+::: {.callout-note title="Proof of Property 1"}
+
+From @eq-parabolic-solution-fourier, differentiate $u(x, t)$ and move the derivative into the integrand.
+
+$$
+\frac {\partial^{m+\ell}u}{\partial x^m\partial t^{\ell}}(x, t)=\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}(i\omega)^me^{i\omega x}\left(-b\omega^2\right)e^{-b\omega^2t}\hat u_0(\omega)\,\mathrm d\omega
+$$
+
+We can bound the derivative terms above by recalling that $|e^{i\omega x}|=1$ for real $\omega$ and $|i|^m=1$.
+
+$$
+\left|\frac {\partial^{m+\ell}u}{\partial x^m\partial t^{\ell}}(x, t)\right|\leq\frac 1{\sqrt{2\pi}}\int_{-\infty}^{\infty}|\omega|^m|b\omega^2|^{\ell}e^{-b\omega^2t}|\hat u_0(\omega)|\,\mathrm d\omega
+$$
+
+The integral form of Cauchy Schwartz gives
+
+$$
+\left|\frac {\partial^{m+\ell}u}{\partial x^m\partial t^{\ell}}(x, t)\right|\leq\frac 1{\sqrt{2\pi}}\left[\int_{-\infty}^{\infty}|\omega|^{2m}b^{2\ell}\omega^{4\ell}e^{-2b\omega^2t}\,\mathrm d\omega\right]^{1/2}\lVert\hat u_0\rVert_{L^2}\leq C_{m,\ell,t}\lVert u_0\rVert_{L^2}
+$$
+
+We require $t>0$ for $e^{-2b\omega^2t}$ to decay faster than $\omega^{2m+4\ell}$ so there is an upper bound on the integral.
+
+:::
+
+# Convection-Diffusion Equation
+
+The canonical form of the convection-diffusion equation is given below.
+
+$$
+u_t+au_x=bu_{xx}
+$$ {#eq-convection-diffusion-equation}
+
+We require $b>0$. This equation combines the dissipative nature of parabolic equations with the finite transport property of hyperbolic equations. Indeed, $b=0$ recovers the general form of a hyperbolic PDE whereas $a=0$ recovers the general form of a parabolic PDE. @eq-convection-diffusion-equation has similarities to both hyperbolic and parabolic equations. To solve this, consider the change of coordinates $y=x-at$. Define $w(y, t)=u(x, t)=u(y+at, t)$. In the $x-t$ plane, this is a characteristic of initial value $(y, 0)$ propagating towards the right with slope $a$. The time derivative is
+
+$$
+w_t(y, t)=u_t(y+at, t)+u_x(y+at, t)a=bu_{xx}(y+at, t)
+$$
+
+We also differentiate with respect to $y$.
+
+$$
+\begin{aligned}
+w_y(y, t) & =u_x(y+at, t) \\
+w_{yy}(y, t) & =u_{xx}(y+at, t)
+\end{aligned}
+$$
+
+Comparing with $w_t(y, t)$, we see that
+
+$$
+w_t(y, t)=bw_{yy}(y, t)
+$$
+
+Under the "moving frame" of $y=x-at$, the solution $u$ to @eq-convection-diffusion-equation is the solution to the heat equation.
+
+# Well-Posedness and Boundary Conditions
+
+::: {#def-parabolic-equation-definition}
+
+# General Form of the Parabolic Equation
+
+A PDE of the form
+
+$$
+u_t=bu_{xx}+au_x+cu+f(x, t)
+$$ {#eq-parabolic-equation}
+
+where $a$, $b$, and $c$ are constants and $f(x, t)$ is a known function (e.g., source term) is called [parabolic]{.underline} if $b>0$.
+
+:::
+
+## Well-Posedness of Parabolic PDEs
+
+::: {#thm-well-posedness-parabolic-equation}
+
+# Parabolic Equation Well-Posedness Criterion
+
+The initial value problem for @eq-parabolic-equation is well-posed if for each $T>0$, there is a constant $C_T>0$ such that
+
+$$
+\int_{-\infty}^{\infty}|u(x, t)|^2\,\mathrm dx+\int_0^t\int_{-\infty}^{\infty}|u_x(x, s)|^2\,\mathrm dx\,\mathrm ds\leq C_T\left(\int_{-\infty}^{\infty}|u_0(x)|^2\,\mathrm dx+\int_0^t\int_{-\infty}^{\infty}|f(x, s)|^2\,\mathrm dx\,\mathrm ds\right)
+$$ {#eq-parabolic-equation-well-posedness}
+
+for any $0\leq t\leq T$.
+
+:::
+
+The well-posedness criterion for parabolic equations is stricter than that of hyperbolic equations. If we neglect the source term $f(x, t)$ in @eq-parabolic-equation, @eq-parabolic-equation-well-posedness essentially states that the $\mathrm L^2$ norm of the initial condition controls, through the constant $C_T$ that depends on terminal time $T$, both the $\mathrm L^2$ norm of the solution at any time $(x, t)$ and the cumulation of the $\mathrm L^2$ norm of the spatial derivative $u_x(x, t)$ for $0\leq t\leq T$. Previously, the well-posedness for hyperbolic equations related the $\mathrm L^2$ norm of $u_0(x)$ to the solution $u(x, t)$ (there was no $\mathrm L^2$ norm of $u_x$ term). But here, we require both $u(x, t)$ and $u_x(x, t)$ $\mathrm L^2$ norms to be restricted by the $\mathrm L^2$ norm of the initial condition.
+
+::: {.proof}
+
+We prove @eq-parabolic-equation-well-posedness assuming $f(x, t)=0$ (i.e., no source terms). Note by Fourier transform on @eq-parabolic-equation, we get
+
+$$
+\hat u_t=\left[(i\omega)^2b+i\omega a+c\right]\hat u=(-\omega^2b+i\omega a+c)\hat u
+$$
+
+Solve this ODE for $\hat u(\omega, t)$.
+
+$$
+\hat u(\omega, t)=\hat u_0(\omega)e^{(-\omega^2b+i\omega a+c)t}
+$$
+
+Take the norm. Since $\omega$ and $a$ are both real numbers, $|e^{i\omega at}|=1$.
+
+$$
+|\hat u(\omega, t)|=e^{(-\omega^2b+c)t}|\hat u_0|
+$$
+
+The left-hand side of @eq-parabolic-equation-well-posedness becomes
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}|\hat u(\omega, t)|^2\,\mathrm d\omega & =\int_{-\infty}^{\infty}e^{2ct}e^{-2\omega^2bt}|\hat u_0(\omega)|^2\,\mathrm d\omega\leq k_t\int_{-\infty}^{\infty}|\hat u_0(\omega)|^2\,\mathrm d\omega
+\end{aligned}
+$$
+
+We use the fact that $e^{-2\omega^2bt}\leq 1$ for $b>0$ and $0\leq t\leq T$, and that $e^{2ct}\leq e^{2|c|T}$ which is a constant. There is no restriction on the sign of $c$, it may be either positive or negative, necessitating the $|c|$ in the exponential.
+
+Now look at the double integral of $u_x(x, t)$.
+
+$$
+\int_0^t\int_{-\infty}^{\infty}|\omega|^2|\hat u(x, s)|^2\,\mathrm d\omega\,\mathrm ds=\int_0^t\int_{-\infty}^{\infty}\omega^2 e^{-2\omega^2bs}e^{2cs}|\hat u_0(\omega)|^2\,\mathrm d\omega\,\mathrm ds\leq\int_0^tB_se^{2cs}\,\mathrm ds\int_{-\infty}^{\infty}|\hat u_0(\omega)|^2\,\mathrm d\omega
+$$
+
+:::
+
+We have defined the upper bound $B_s$ as $\omega^2e^{-2\omega^2bs}\leq B_s$. Combining both equations, we see that the $\mathrm L^2$ norm of our initial condition relates to the $\mathrm L^2$ norm of $u(x, t)$ and $u_x(x, t)$, which completes the proof.
+
+## Boundary Conditions
+
+Without loss of generality, restrict our spatial domain to be $x\in[0, 1]$. Similar to hyperbolic equations, just specifying the initial condition $u_0(x)$ is not enough to properly constrain $u(x, t)$ as there can be multiple $u(x, t)$ solutions to @eq-parabolic-equation that satisfy the same initial condition. To make this problem well-posedness, we must specify how the solution (or its derivative) looks at the boundaries. Since parabolic equations do not have a finite speed of transport (recall the second property of @eq-parabolic-solution-convolution-heat-kernel), we must specify boundary conditions on *both sides*. This is notably different from hyperbolic PDEs, where due to the finite transport speed along a characteristic, specifying boundary conditions on both sides will lead to an overconstrained problem.
+
+::: {#def-dirichlet-boundary-condition}
+
+# Dirichlet Boundary Condition
+
+The exact value of $u(x, t)$ is specified at the boundary $\forall t$.
+
+$$
+u(0, t)=g(t)
+$$
+
+:::
+
+::: {#def-neumann-boundary-condition}
+
+# Neumann Boundary Condition
+
+The spatial derivative of $u(x, t)$ is specified at the boundary $\forall t$.
+
+$$
+\frac {\partial u}{\partial x}(0, t)=g(t)
+$$
+
+It is possible for $g(t)=0$. In this case, the solution near the boundary does not change spatially so $u(x, t)$ is "flat" near the edge of the boundary.
+
+:::
+
+::: {#def-robin-boundary-condition}
+
+# Robin Boundary Condition
+
+A more general case involves the superposition of @def-dirichlet-boundary-condition and @def-neumann-boundary-condition.
+
+$$
+C_1\frac {\partial u}{\partial x}(0, t)+C_2u(0, t)=g(t)
+$$
+
+:::
+
+# Finite Difference Schemes for Parabolic Equations
+
+Start off with @eq-heat-equation. The time derivative can once again be approximated using Forward Euler. Since we have a second spatial derivative term $u_{xx}$, the most natural difference stencil to use is the central scheme. The easiest scheme is forward time central space.
+
+## Forward Time Central Space Scheme
+
+$$
+\frac {v_m^{n+1}-v_m^n}k=b\frac {v_{m+1}^n-2v_m^n+v_{m-1}^n}{h^2}
+$$ {#eq-ftcs-scheme}
+
+Equivalently
+
+$$
+v_m^{n+1}=(1-2b\mu)v_m^n+b\mu(v_{m+1}^n+v_{m-1}^n)
+$$ {#eq-ftcs-scheme-explicit}
+
+where $\mu=\frac k{h^2}$. For parabolic equations, $\mu$ will play a similar role as $\lambda$ with finite difference schemes for hyperbolic equations.
+
+### Order of Accuracy
+
+We can show through Taylor series expansion that @eq-ftcs-scheme is 1^st^ order in time and 2^nd^ order in space.
+
+### Stability
+
+Replace $v_m^n$ with $g^ne^{im\theta}$.
+
+$$
+g=(1-2b\mu)+b\mu(e^{i\theta}+e^{-i\theta})=1-2b\mu(1-\cos\theta)=1-4b\mu\sin^2\frac {\theta}2
+$$ {#eq-ftcs-scheme-stability}
+
+For an explicit scheme to be stable, we require $|g(\theta)|\leq1$ for constant $\mu$. In order for @eq-ftcs-scheme-stability to be bounded by one for all $\theta$, we require $1-4b\mu\geq-1$.
+
+$$
+b\mu\leq\frac 12
+$$ {#eq-ftcs-scheme-stability-criterion}
+
+### Dissipation
+
+The scheme is dissipative of order two if $b\mu<\frac 12$. From @eq-ftcs-scheme-stability, if $b\mu<\frac 12$, then
+
+$$
+|g(\theta)|\leq1-2\sin^2\frac {\theta}2
+$$
+
+This is dissipative of order two. We cannot take $b\mu=\frac 12$ though since $b\mu=\frac 12$ gives $|g(\pi)|=1$ which is not dissipative.
+
+::: {#rem-parabolic-equation-dissipation-favorability}
+
+Unlike for hyperbolic PDEs, numerical dissipation is actually a desirable property to have in finite difference schemes for parabolic PDEs since the numerical solution will become smoother in time, just like the real PDE solution.
+
+:::
+
+::: {#rem-ftcs-scheme-stability}
+
+The stability condition $b\mu\leq\frac 12$ means $k\leq\frac {h^2}{2b}$. Since $k\propto h^2$, reducing the spatial step by $\frac 12$ means the time step must be reduced by $\frac 14$. Progressively refining the spatial grid puts a large burden on the temporal time step required to maintain constant $\mu$. In short, we may practically refine the grid multiple times for a given domain, but the simulation time progression $k$ would decrease quadratically.
+
+:::
+
+::: {#rem-ftcs-scheme-order-of-accuracy}
+
+The order of accuracy of @eq-ftcs-scheme is $(2, 1)$. However, if $\mu=\frac k{h^2}$ is constant, we may express $k=\Lambda(h)=\mu h^2$ so the scheme is 2^nd^ order accurate in space overall.
+
+:::
+
+## Backward Time Central Space Scheme
+
+The remaining schemes will consider the inhomogeneous form of @eq-parabolic-equation, where $f(x, t)\neq0$.
+
+$$
+\frac {v_m^{n+1}-v_m^n}k=b\frac {v_{m-1}^{n+1}-2v_m^{n+1}+v_{m+1}^{n+1}}{h^2}+f_m^{n+1}
+$$ {#eq-btcs-scheme}
+
+This scheme is notably implicit since $v_m^{n+1}$ is defined in terms of $v^{n+1}$, which is not unknown at the time of computation.
+
+### Order of Accuracy
+
+Like @eq-ftcs-scheme, @eq-btcs-scheme has an order of accuracy of $(2, 1)$.
+
+### Stability
+
+The amplification factor is
+
+$$
+g(\theta)=\frac 1{1+4b\mu\sin^2\frac {\theta}2}
+$$ {#eq-btcs-scheme-amplification-factor}
+
+Since $b>0$ and $\mu>0$, $|g(\theta)|\leq1$ for all $\theta$ meaning @eq-btcs-scheme is unconditionally stable.
+
+### Dissipation
+
+The scheme is dissipative of order two if $\mu$ is bounded away from zero, meaning $\mu\geq\mu_0>0$.
+
+::: {.proof}
+
+From @eq-btcs-scheme-amplification-factor
+
+$$
+|g(\theta)|=\frac {1+4b\mu\sin^2\frac {\theta}2-4b\mu\sin^2\frac {\theta}2}{1+4b\mu\sin^2\frac {\theta}2}=1-\frac {4b\mu}{1+4b\mu\sin^2\frac {\theta}2}\sin^2\frac {\theta}2
+$$
+
+Comparing to the definition of dissipation, it is clear that we want the coefficient of $\sin^2\frac {\theta}2$ to be bounded by some constant. Since $\sin^2\frac {\theta}2\leq1$, we have
+
+$$
+|g(\theta)|\leq1-\frac {4b\mu}{1+4b\mu}\sin^2\frac {\theta}2=1-\left(1-\frac 1{1+4b\mu}\right)\sin^2\frac {\theta}2
+$$
+
+We require $\mu>0$ in this case for $C\equiv1-\frac 1{1+4b\mu}>0$ to match our definition of dissipation. Therefore, $\mu$ must be bounded away from zero for @eq-btcs-scheme to be dissipative.
+
+:::
+
+::: {#rem-btcs-scheme-stability-region}
+
+If $\lambda=\frac kh$ is fixed, then $\mu=\frac k{h^2}=\frac {\lambda}h$. If we send $(h, k)\to0$ such that $\lambda$ is constant, then $\mu\to\infty$ and $\mu$ is indeed bounded away from zero. Hence, the scheme is dissipative if $\lambda$ is a constant.
+
+The trade-off is related to the order of accuracy. Since we are now fixing $\lambda$, we have $k=\lambda h$. The original order of accuracy for @eq-btcs-scheme is $(2, 1)$, meaning 2^nd^ order accurate in space and 1^st^ order accurate in time. With constant $\lambda$, this scheme becomes 1^st^ order accurate in *space* so we throw away a bit of accuracy when using constant $\lambda$.
+
+:::
+
+## Crank-Nicolson Scheme
+
+$$
+\frac {v_m^{n+1}-v_m^n}k=\frac 12b\frac {v_{m+1}^{n+1}-2v_m^{n+1}+v_{m-1}^{n+1}}{h^2}+\frac 12b\frac {v_{m+1}^n-2v_m^n+v_{m-1}^n}{h^2}+\frac 12(f_m^{n+1}+f_m^n)
+$$ {#eq-crank-nicolson-scheme}
+
+Recall that we derived Crank-Nicolson by expanding the Taylor series about $\left(x, t+\frac k2\right)$.
+
+### Order of Accuracy
+
+Since the Taylor series were expanded about $\left(x, t+\frac k2\right)$, this scheme is 2^nd^ order accurate in both space and time: $(2, 2)$.
+
+### Stability
+
+Omitting the computation, the amplification factor is
+
+$$
+g(\theta)=\frac {1-2b\mu\sin^2\frac {\theta}2}{1+2b\mu\sin^2\frac {\theta}2}
+$$ {#eq-crank-nicolson-amplification-factor}
+
+This scheme is unconditionally stable since $1+2b\mu\sin^2\frac {\theta}2\geq1-2b\mu\sin^2\frac {\theta}2$, meaning $g(\theta)\leq1$ for all $\theta$.
+
+### Dissipation
+
+For constant $\mu$, @eq-crank-nicolson-scheme is dissipative of order two. Practically however, we prefer fixing $\lambda$ to avoid a quadratically decreasing $k$ when $h$ is decreased. Unfortunately, @eq-crank-nicolson-scheme is **not** dissipative if $\lambda=\frac kh$ is fixed.
+
+## Leap Frog Scheme
+
+Recall that leap frog uses $v_m^{n-1}$ and $v_{m\pm1}^n$ to compute $v_m^{n+1}$.
+
+$$
+\frac {v_m^{n+1}-v_m^{n-1}}{2k}=b\frac {v_{m+1}^n-2v_m^n+v_{m-1}^n}{h^2}+f_m^n
+$$ {#eq-leapfrog-scheme}
+
+### Stability
+
+The two amplification factors are
+
+$$
+g_{\pm}(\theta)=-4b\mu\sin^2\frac {\theta}2\pm\sqrt{1+\left(4b\mu\sin^2\frac {\theta}2\right)^2}
+$$ {#eq-leapfrog-scheme-amplification-factor}
+
+The $g_-(\theta)$ branch specifically is unstable for all $\theta$ since
+
+$$
+|g(\theta)|=\left|-4b\mu\sin^2\frac {\theta}2-\sqrt{1+\left(4b\mu\sin^2\frac {\theta}2\right)^2}\right|>1
+$$
+
+This scheme is **unconditionally unstable**. We can tweak the behavior to render it stable by getting rid of $v_m^n$ and using the neighboring points to compute it. This new scheme is called the **Du Fort-Frankel** scheme.
+
+## Du Fort-Frankel Scheme
+
+$$
+\frac {v_m^{n+1}-v_m^{n-1}}{2k}=b\frac {v_{m+1}^n-\left(v_m^{n+1}+v_m^{n-1}\right)+v_{m-1}^n}{h^2}+f_m^n
+$$ {#eq-du-fort-frankel-scheme}
+
+This scheme is actually explicit since $v_m^{n+1}$ is expressed only in terms of $v_m$ at the $m+1$ time level. Solving explicitly gives
+
+$$
+(1+2b\mu)v_m^{n+1}=2b\mu(v_{m+1}^n+v_{m-1}^n)+(1-2b\mu)v_m^{n-1}+f_m^n
+$$ {#eq-du-fort-frankel-explicit}
+
+### Order of Accuracy
+
+### Stability
+
+The two amplification factors are
+
+$$
+g_{\pm}(\theta)=\frac {2b\mu\cos\theta\pm\sqrt{1-4b^2\mu^2\sin^2\theta}}{1+2b\mu}
+$$ {#eq-du-fort-frankel-scheme-amplification-factor}
+
+We consider different cases depending on whether the expression inside the square root is positive, negative, or zero.
+
+**Case 1:** If $1-4b^2\mu^2\sin^2\theta>0$, then $g_+(\theta)\neq g_-(\theta)$ and we get two distinct amplification factors. By triangle inequality, the magnitude is
+
+$$
+\left|g_{\pm}(\theta)\right|\leq\frac {\left|2b\mu\cos\theta\right|+\sqrt{1-4b^2\mu^2\sin^2\theta}}{1+2b\mu}\leq\frac {2b\mu+1}{1+2b\mu}=1
+$$
+
+**Case 2:** If $1-4b^2\mu^2\sin^2\theta=0$, $g_+(\theta)=g_-(\theta)$.
+
+$$
+\left|g_{\pm}(\theta)\right|=\frac {|2b\mu\cos\theta|}{1+2b\mu}\leq\frac {2b\mu}{1+2b\mu}<1
+$$
+
+**Case 3:** If $1-4b^2\mu^2\sin^2\theta<0$, then $g_+(\theta)\neq g_-(\theta)$ and we must show that the distinct amplification factors are both bounded by one.
+
+$$
+\left|g_{\pm}(\theta)\right|^2=\frac {4b^2\mu^2\cos^2\theta+4b^2\mu^2\sin^2\theta-1}{(1+2b\mu)^2}=\frac {4b^2\mu^2-1}{(1+2b\mu)^2}<1
+$$
+
+Regardless of the case, @eq-du-fort-frankel-scheme is stable meaning it is *unconditionally stable* despite being an explicit scheme! However, we must also satisfy the consistency requirement in order for @eq-du-fort-frankel-scheme to be convergent. We can show that this scheme is consistent only if $\lambda=\frac kh\to0$ as $(h, k)\to0$.
+
+## Dissipation and Smoothness of the Solution
+
+::: {#thm-dissipation-requirement}
+
+A one-step finite difference scheme consistent with $u_t=bu_{xx}$ that is dissipative of order two with $\mu$ constant satisfies the following.
+
+$$
+\lVert v^{n+1}\rVert_h^2+ck\sum\limits_{\sigma=0}^n\lVert\delta_+^{\sigma}v\rVert_h^2\leq\lVert v^0\rVert_h^2
+$$
+
+for all initial data $v^0$ and $n\geq0$. The $\delta_+v$ represents the forward difference operator.
+
+$$
+\delta_+v=\frac {v_{m+1}-v_m}h
+$$
+
+:::
