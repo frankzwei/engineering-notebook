@@ -128,6 +128,8 @@ website:
               href: notes/math6640/lectures/analysis-finite-difference-schemes.qmd
             - text: Parabolic Partial Differential Equations
               href: notes/math6640/lectures/parabolic-equations.qmd
+            - text: Hyperbolic Conservation Laws
+              href: notes/math6640/lectures/hyperbolic-conservation-laws
 
 format:
   html:

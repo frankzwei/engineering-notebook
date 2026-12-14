@@ -1,0 +1,346 @@
+---
+title: Mathematical Theory of Hyperbolic Conservation Laws
+html:
+  toc: true
+  toc-depth: 2
+---
+
+# Derivation of Conservation Laws
+
+Let $u(x, t)$ be the density of a physical quantity at position $x$ and time $t$. Examples of such quantities include mass density, the concentration of a chemical substance, traffic density, etc. The total amount of this quantity contained in an interval $[a, b]$ is the integral of the density.
+
+$$
+M(t)=\int_a^bu(x, t)\,\mathrm dx
+$$
+
+Let $f(u)$ denote the [flux]{.underline}: the amount of conserved quantity passing through a point per unit time. In prescribing $f$ to be a function of $u$, we are really saying that the flux of the quantity is driven by its density at point $x$ and time $t$. This is not true for all applications (e.g., temperature and heat flux). If we assume our physical quantity is conserved, and there are no sources and sinks, then
+
+$$
+\frac {\mathrm d}{\mathrm dt}\int_a^bu(x, t)\,\mathrm dx=f(u(a, t))-f(u(b, t))
+$$ {#eq-conservation-law}
+
+Flux is defined to be positive for quantity entering the interval. Integrate @eq-conservation-law from $t_1\leq t\leq t_2$ to get
+
+$$
+\boxed{\int_a^bu(x, t_2)\,\mathrm dx-\int_a^bu(x, t_1)\,\mathrm dx=\int_{t_1}^{t_2}f(u(a, t))\,\mathrm dt-\int_{t_1}^{t_2}f(u(b, t))\,\mathrm dt}
+$$ {#eq-conservation-law-integral-form}
+
+This is the [integral form]{.underline} of the conservation law. If $u(x, t)$ is *sufficiently smooth* such that it is differentiable, then we may differentiate @eq-conservation-law-integral-form.
+
+$$
+\frac {\mathrm d}{\mathrm dt}\int_a^bu(x, t)\,\mathrm dx=\int_a^b\frac {\partial u}{\partial t}(x, t)\,\mathrm dx=f(u(a, t))-f(u(b, t))=-\int_a^b\left[f(u)\right]_x\,\mathrm dx
+$$
+
+Since $a$ and $b$ are arbitrary endpoints, there is no reason for the integral to symmetrically vanish. Therefore, we require the integrands to be equal.
+
+$$
+\frac {\partial u}{\partial x}(x, t)+\left[f(u)\right]_x=0
+$$ {#eq-conservation-law-differential-form}
+
+This is the [differential form]{.underline} of a scalar conservation law. The simplest example is for mass density, called the **continuity equation**. Instead of $u(x, t)$, we call the scalar quantity $\rho(x, t)$. Let a fluid with density $\rho(x, t)$ have velocity $v(x, t)$. The mass flux is $f=\rho v$. The differential form of the conservation law is
+
+$$
+\rho_t+\left[\rho v\right]_x=0
+$$
+
+If velocity is prescribed as a function of the density, $v=v(\rho)$, then we have a flux that is only a function of density. One example is a simple model of traffic flow along a highway; the velocity should only depend on the local density. The scalar conservation law becomes
+
+$$
+\rho_t+\left[f(\rho)\right]_x=0
+$$
+
+If $v\neq v(\rho)$, then we don't have a [scalar]{.underline} conservation law.
+
+::: {#rem-integral-vs-differential-form}
+
+The integral form is more fundamental than the differential form. The reason for this is because we must assume the scalar quantity is smooth and differentiable when using @eq-conservation-law-differential-form. There are certain quantities that cannot satisfy this smooth requirement, in which case we must defer back to @eq-conservation-law-integral-form.
+
+:::
+
+# Review of Linear Advection Equation
+
+Consider the simplest form of the flux below for $a\in\mathbb R$.
+
+$$
+f(u)=au
+$$
+
+Substituting into @eq-conservation-law-differential-form, we recover the 1D advection equation.
+
+$$
+u_t+\left[f(u)\right]_x=u_t+au_x=0
+$$ {#eq-linear-advection-equation}
+
+We also have the initial condition $u(x, 0)=u_0(x)$. Recall solving @eq-linear-advection-equation requires using the method of characteristics. Let $x(t)$ satisfy $x_t(t)=a$. Along the characteristic curve
+
+$$
+\frac {\mathrm d}{\mathrm dt}\left[u(x(t), t)\right]=u_t(x(t), t)+u_x(x(t), t)x'(t)=u_t+au_x=0
+$$
+
+Along the [straight]{.underline} characteristic curve, $u(x, t)$ is constant.
+
+$$
+x(t)=\xi+at
+$$
+
+From a general point $(x, t)$, we trace $u$ along its characteristic curve and evaluate at the initial condition.
+
+$$
+u(x, t)=u_0(x-at)
+$$ {#eq-linear-advection-equation-solution}
+
+We make note of the following properties of @eq-linear-advection-equation.
+
+1. All characteristics have the same speed of propagation $a$ that is independent of the solution. All characteristics have the same slope in the $x-t$ plane. The speed also does not depend on the initial condition.
+
+2. The initial profile is translated without changing shape because the transport speed is a constant $a$.
+
+3. Non-smooth initial data will remain non-smooth. But smooth initial data do not develop new discontinuities.
+
+## Nonlinear Conservation Laws
+
+Now, we investigate the case of the nonlinear advection equation. If $u(x, t)$ is a smooth solution of @eq-conservation-law-differential-form, then chain rule gives
+
+$$
+u_t+f'(u)u_x=0
+$$ {#eq-conservation-law-chain-rule}
+
+This resembles @eq-linear-advection-equation but with a propagation speed determined by $u(x, t)$. Different values of $u$ will therefore develop different values of $a$, meaning $a$ is not necessarily constant anymore.
+
+$$
+a(u)=f'(u)
+$$
+
+### Characteristics of Nonlinear Conservation Law
+
+If we let $X(t; \xi)$ denote the characteristic starting at $\xi$ with $X(0; \xi)=\xi$, we may define $X(t; \xi)$ through the following ODE.
+
+$$
+\frac {\mathrm dX}{\mathrm dt}=f'(u(X(t; \xi), t))
+$$ {#eq-nonlinear-conservation-law-characteristic-ode}
+
+Like before, we can show that $u(X(t; \xi), t)$ is constant along a characteristic.
+
+$$
+\frac {\mathrm d}{\mathrm dt}\left[u(X(t; \xi), t)\right]=u_t(X(t; \xi), t)+u_X(X(t; \xi), t)f'(u(X(t; \xi), t))=0
+$$
+
+An interesting observation can be made regarding the form of the characteristic curve. If $u$ is truly constant along one, then $f'(u)$ must also be constant as it only depends on the value of $u$. Therefore, $\frac {\mathrm dX}{\mathrm dt}$ is equal to some constant by @eq-nonlinear-conservation-law-characteristic-ode. Even though our form of the PDE is nonlinear, we can conclude that the characteristic curves themselves are *still* linear with constant speeds of propagation along them. However, whereas the characteristics for @eq-linear-advection-equation all had the same slope, the slope will change between characteristics. This value is determined by the initial condition $\xi$. We can solve for $X(t; \xi)$ by integrating with respect to time. Recall that $X(0; \xi)=\xi$.
+
+$$
+X(t;\xi)=\xi+tf'(u_0(\xi))
+$$ {#eq-nonlinear-conservation-law-characteristic}
+
+The solution is given implicitly by
+
+$$
+\boxed{u(X, t)=u(\xi+tf'(u_0(\xi)), t)=u_0(\xi)}
+$$ {#eq-nonlinear-conservation-law-solution}
+
+@eq-nonlinear-conservation-law-solution is valid as long as the map $\xi\mapsto X(t;\xi)$ is invertible. That is, if there is a unique $\xi$ for a given $(x, t)$, then the solution is well defined. This is not always the case as it is possible to construct characteristics that converge to the same $(x, t)$. We will investigate this later.
+
+### Burger's Equation
+
+With $f(u)=\frac 12u^2$, we get Burger's equation.
+
+$$
+u_t+\left(\frac {u^2}2\right)_x=u_t+uu_x=0
+$$ {#eq-burgers-equation}
+
+Since $f'(u)=u$, the equation of the characteristic is, by @eq-nonlinear-conservation-law-characteristic,
+
+$$
+X(t;\xi)=\xi+tu_0(\xi)
+$$ {#eq-burgers-equation-characteristic}
+
+The solution is
+
+$$
+u(X(t; \xi), t)=u_0(\xi)
+$$ {#eq-burgers-equation-solution}
+
+We may distinguish two situations depending on whether the characteristics converge.
+
+**Case 1:** If $u_0$ is increasing, then the propagation speed is increasing and the characteristics spread apart. This solution is well defined and is relatively uninteresting.
+
+**Case 2:** If $u_0$ is decreasing, then the characteristics approach one another and merge together. Even though $u_0$ may be smooth, shocks will form in the solution.
+
+# Shock Formation from Smooth Initial Data
+
+From @eq-burgers-equation, we showed that the equation of the characteristic is @eq-burgers-equation-characteristic. We can differentiate $X(t; \xi)$ with respect to $\xi$ to determine how sensitive the characteristic is to changes in the initial condition.
+
+$$
+\frac {\partial X}{\partial\xi}=1+u_0'(\xi)t
+$$
+
+If this change is positive, meaning as long as $1+u_0'(\xi)t>0$ for all $\xi$, then the map from the initial position $\xi$ to the current position $X(t; \xi)$ remains invertible. That is, there is a one to one mapping between the current position and the initial condition and no shocks may form. We can then differentiate @eq-nonlinear-conservation-law-solution with respect to $\xi$.
+
+$$
+\frac {\mathrm du}{\mathrm d\xi}(X(t; \xi), t)=u_X(X(t; \xi), t)\frac {\partial X}{\partial\xi}=u_0'(\xi)
+$$
+
+Substitute in $\frac {\mathrm dX}{\mathrm d\xi}$ above and solve for $u_X$.
+
+$$
+u_X(X(t; \xi), t)=\frac {u_0'(\xi)}{1+u_0'(\xi)t}
+$$ {#eq-burgers-equation-characteristic-derivative}
+
+We have previously said before that if $u_0'(\xi)<0$, then the speed of propagation for each subsequent characteristic is decreasing and we expect them to merge into each other at some point. Looking at @eq-burgers-equation-characteristic-derivative, we see that $1+u_0'(\xi)t=0$ for some $t>0$ so $u_X$ will be unbounded.
+
+The earliest time at which $u_X$ becomes unbounded occurs at the time $t$ where $1+u_0'(\xi)t=0$ for the most negative initial slope. This is
+
+$$
+\boxed{T_b=-\frac 1{\min\limits_{\xi} u_0'(\xi)}}
+$$ {#eq-nonlinear-equation-earliest-breaking-time}
+
+None of the characteristics cross when $0\leq t<T_b$. We require in @eq-nonlinear-equation-earliest-breaking-time that $\min\limits_{\xi} u_0'(\xi)<0$ for this to be true. At the breaking point, $t=T_b$, the classical solution develops an infinite spatial derivative by @eq-burgers-equation-characteristic-derivative. Beyond this time, the characteristics intersect and the characteristic formula ceases to define a single-valued function.
+
+::: {#exm-breaking-point}
+
+Let $u_0(x)=\sin x$ for @eq-burgers-equation. We know the propagation speed is $a(u)=u=\sin\xi$ so
+
+$$
+x=\xi+t\sin\xi
+$$
+
+By @eq-nonlinear-conservation-law-solution, the general solution is
+
+$$
+u(x, t)=u_0(\xi)=\sin\xi
+$$
+
+Since $u_0'(\xi)=\cos\xi$, the most negative is $\lim\limits_{\xi}u_0'(\xi)=-1$. The breaking point is
+
+$$
+T_b=-\frac 1{\min\limits_{\xi}u_0'(\xi)}=1
+$$
+
+Before $t=T_b=1$, each characteristic retains its unique value based off the initial condition it emanates from. After $t>T_b$, these characteristics intersect and the classical solution breaks down. Indeed, we can confirm this by checking the value of $u_x$ obtained from @eq-burgers-equation-characteristic-derivative.
+
+$$
+u_x(x(t; \xi), t)=u_x(\xi+tu_0(\xi), t)=\frac {u_0'(\xi)}{1+tu_0'(\xi)}=\frac {\cos\xi}{1+t\cos\xi}
+$$
+
+At $\xi=\pi$ when $\cos\xi$ attains its absolute minimum value, $u_x(\pi, t)=-\frac 1{1-t}\to-\infty$ as $t\to1^-$. The solution first breaks at
+
+$$
+(x, t)=(\pi+t\sin\pi, t)\biggr|_{t=1}=(\pi, 1)
+$$
+
+It is important to note that the solution $u(x, t)$ itself is **not** blowing up - in fact, it remains bounded even at the breaking point. Because characteristic curves begin merging at the breaking point, the spatial derivative term begins to blow up.
+
+:::
+
+::: {.callout-note title="Solution Behavior After the Breaking Point"}
+
+ - Beyond $T_b$, the characteristics intersect. Following characteristics formally may assign several values of $u$ to the same point $(x, t)$. This is **not acceptable** since for a function to be well defined, it can only attain a single value at each point.
+
+ - The appropriate solution generally develops a discontinuity called a **shock**. The position and speed of this discontinuity (or shock) as it travels through time and space must be determined separately.
+
+ - One clue comes from adding a small viscosity to the conservation law (e.g., Burger's equation). We can tweak this by adding a small viscosity term $\varepsilon>0$.
+
+   $$
+   u_t+\left(\frac {u^2}2\right)_x=\varepsilon u_{xx}
+   $$ {#eq-viscous-burgers-equation}
+
+   This is called the **viscous Burger's equation**. The viscosity $\varepsilon u_{xx}$ regularizes the solution.
+
+ - For small $\varepsilon$, a steep but smooth transition develops near the shock as $\varepsilon\to0^+$. This transition becomes increasingly sharp.
+
+ - The limiting function if it exists is called the **vanishing viscosity solution**.
+
+   $$
+   u(x, t)=\lim\limits_{\varepsilon\to0^+}u^{\varepsilon}(x, t)
+   $$
+
+:::
+
+# Weak Solutions of Conservation Law
+
+Let's look at the more general form of the conservation law with an initial condition.
+
+$$
+\left\{\begin{aligned}
+ & u_t+f(u)_x=0 \\
+ & u(x, 0)=u_0(x)
+\end{aligned}\right.
+$$ {#eq-conservation-law-ivp}
+
+The motivation here is to define a solution that can take on discontinuities. We have previously seen that classical solutions tend to break down at the breaking point as the derivative $u_x$ is undefined at some point. Instead, we must turn to a "weaker" formulation of the solution, called the weak solution, that still satisfies @eq-conservation-law-ivp while allowing for discontinuities to exist.
+
+Suppose initially that $u(x, t)$ is a smooth solution of @eq-conservation-law-ivp. Let $\varphi(x, t)$ be a smooth test function with compact support in $\mathbb R\times[0, \infty)$. Compact support in this case refers to the property that $\varphi(x, t)$ remain bounded within a certain region. The function may be possibly nonzero at $t=0$ or within a "bounded set", but must vanish outside of this bounded set.
+
+Multiply @eq-conservation-law-ivp by $\varphi(x, t)$ and integrate. The integral of the PDE must vanish since $\varphi$ has compact support.
+
+$$
+\int_0^{\infty}\int_{-\infty}^{\infty}\left[u_t+f(u)_x\right]\varphi\,\mathrm dx\,\mathrm dt=0
+$$
+
+Use integration by parts to move the derivative from $u(x, t)$ onto $\phi(x, t)$. Integration by parts in time gives
+
+$$
+\int_0^{\infty}\int_{-\infty}^{\infty}u_t\varphi\,\mathrm dt=-\int_0^{\infty}u\varphi_t\,\mathrm dx\,\mathrm dt-\int_{-\infty}^{\infty}u_0(x)\varphi(x, 0)\,\mathrm dx
+$$
+
+Similarly, integration by parts in space gives
+
+$$
+\int_0^{\infty}\int_{-\infty}^{\infty}f(u)_x\varphi\,\mathrm dx\,\mathrm dt=-\int_0^{\infty}\int_{-\infty}^{\infty}f(u)\varphi_x\,\mathrm dx\,\mathrm dt
+$$
+
+Combining these identities gives the following.
+
+$$
+\boxed{\int_0^{\infty}\int_{-\infty}^{\infty}\left(u\varphi_t+f(u)\varphi_x\right)\,\mathrm dx\,\mathrm dt+\int_{-\infty}^{\infty}u_0(x)\varphi(x, 0)\,\mathrm dx=0}
+$$ {#eq-weak-solution-criterion}
+
+Since we have moved the derivatives off of $u$ and onto our test function $\varphi$, we no longer require $u$ to be smooth and differentiable!
+
+::: {#def-weak-solution}
+
+# Definition of Weak Solution
+
+A function $u(x, t)$ is called a weak solution of the conservation law for the initial value problem
+
+$$
+\left\{\begin{aligned}
+ & u_t+f(u)_x=0 \\
+ & u(x, 0)=u_0(x)
+\end{aligned}\right.
+$$
+
+if @eq-weak-solution-criterion holds for every smooth and compactly supported test function $\varphi(x, t)$. 
+
+:::
+
+::: {#rem-weak-solution-uniqueness}
+
+Weak solutions are often not unique. The only criterion for $u(x, t)$ to be classified as a weak solution is that it satisfies @eq-weak-solution-criterion for all $\varphi(x, t)$. There are usually many different weak solutions that can satisfy @eq-weak-solution-criterion, however. An additional problem we must resolve is determining which of the many weak solutions is the real or physical solution. This is defined by the vanishing viscosity solution. We will later make use of the entropy condition to determine whether a weak solution can be "upgraded" to become the true solution.
+
+:::
+
+# The Riemann Problem
+
+A conservation law with piecewise constant data having a single discontinuity is called a **Riemann problem**. An example with @eq-burgers-equation is
+
+$$
+u(x, 0)=\begin{cases}
+u_{\ell} & x < 0 \\
+u_r & x > 0
+\end{cases}
+$$
+
+Let's consider the two cases depending on the relative magnitudes of $u_{\ell}$ and $u_r$. Since we require a discontinuity, $u_{\ell}\neq u_r$.
+
+**Case 1:** $u_{\ell}>u_r$
+
+The characteristic should be traveling to the right with slope $u_{\ell}$ if $x<0$ at the initial condition, or to the left with slope $u_r$ if $x>0$. In this case, there is a *unique* weak solution (this is not always the case).
+
+$$
+u(x, t)=\begin{cases}
+u_{\ell} & x < st \\
+u_r & x > st
+\end{cases}
+$$
+
+where $s=\frac 12(u_{\ell}+u_r)$ is the [shock speed]{.underline}.
