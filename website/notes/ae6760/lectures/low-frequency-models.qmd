@@ -1,0 +1,223 @@
+---
+title: "Part F: Low Frequency Models"
+---
+
+# Low Frequency Acoustics of Pipes and Ducts
+
+::: {.callout-important title="Assumption in Low Frequency Acoustics of Pipes and Ducts"}
+
+When deriving the mode shapes and pressure equation for wave guides and rectangular cavities, we saw how higher energy modes above the cut-on frequency tend to be very dispersive when propagating. That is, their propagation speed is a function of frequency and is not equal to the speed of sound of the medium.
+
+For this section, we assume that our frequency is low enough such that the higher modes are all evanescent. Under these conditions, only **plane waves** propagate and we may use the plane wave relations in all of our equations. For example, for a square cross-section of dimension $L\times L$, we require
+
+$$
+\omega<\frac {c\pi}L
+$$
+
+for only plane waves to propagate. The higher modes are evanescent and do not propagate down the length of the duct.
+
+:::
+
+## Resonance and Standing Waves in a Driven Pipe
+
+Consider a pipe with one end attached to a piston oscillating in time. To keep this model general, we say the mechanical impedance at the other end is known and is equal to $\underline Z_{mL}$. Depending on the type of boundary condition present (rigid wall, pressure release, etc.), $\underline Z_{mL}$ will take on a known value. From the definition of mechanical impedance, we have the ratio of fluid force and particle velocity.
+
+$$
+\underline Z_{mL}=\frac {\underline p(L)S}{\underline u(L)}
+$$ {#eq-mechanical-impedance-end}
+
+Let the piston apply a force of $\underline F(t)=F_0e^{j\omega t}$. This driving force only has a single frequency, $f=\frac {\omega}{2\pi}$, and is called a monochromatic wave. We will see in @sec-driven-pipe-non-monochromatic how the response changes for broadband (or a range of frequencies). The piston velocity can be described as a harmonic wave in time.
+
+$$
+\underline U_p(t)=U_0e^{j\omega t}
+$$
+
+The goal here is twofold. We want to
+
+1. Describe the influence of the pipe on the vibration of the piston
+
+2. Determine the acoustic pressure field inside the pipe, $\underline p(x, t)$
+
+We assume the pressure inside the pipe can be represented using
+
+$$
+\underline p(x, t)=Ae^{j(\omega t-k(x-L))}+Be^{j(\omega t+k(x-L))}
+$$ {#eq-piston-pipe-pressure-field-general}
+
+Instead of using the usual form for the phase, we use $\phi_{\pm}=\omega t\pm k(x-L)$ as this will simplify the calculation later on. The boundary conditions are a known particle velocity at the piston interface and a known mechanical impedance at the end of the pipe.
+
+**Piston Particle Velocity:** At $x=0$, $\underline u(0, t)=U_0e^{j\omega t}$ is known. For a plane wave, $u(x, t)=\underline p(x, t)/(\rho_0c)$ so
+
+$$
+\frac {Ae^{jkL}-Be^{-jkl}}{\rho_0c}=U_0
+$$ {#eq-piston-pipe-particle-velocity-bc}
+
+At $x=L$, the mechanical impedance is known.
+
+$$
+\underline Z_{mL}=\frac {\underline p(L)S}{\underline u(L)}=\frac {Ae^{j\omega t}+Be^{j\omega t}}{\frac {Ae^{j\omega t}}{\rho_0c}-\frac {Be^{j\omega t}}{\rho_0c}}S
+$$
+
+Simplifying gives the 2^nd^ boundary condition.
+
+$$
+\underline Z_{mL}=\rho_0cS\frac {A+B}{A-B}
+$$ {#eq-piston-pipe-mechanical-impedance-bc}
+
+Together, @eq-piston-pipe-particle-velocity-bc and @eq-piston-pipe-mechanical-impedance-bc give us two equations to solve $A$ and $B$. Taking @eq-piston-pipe-mechanical-impedance-bc, express $A$ as a function of $B$.
+
+$$
+A=\frac {\frac {\underline Z_{mL}}{\rho_0cS}-1}{\frac {\underline Z_{mL}}{\rho_0cS}-1}B
+$$ {#eq-piston-pipe-pressure-magnitude-relation}
+
+We may use @eq-piston-pipe-pressure-magnitude-relation to compute the input mechanical impedance $\underline Z_{m0}$. From the definition of mechanical impedance, we have
+
+$$
+\underline Z_{m0}=\frac {\underline p(0)S}{\underline u(0)}=\rho_0cS\frac {Ae^{jkL}+Be^{-jkL}}{Ae^{jkL}-Be^{-jkL}}
+$$
+
+Substitute $A$ using @eq-piston-pipe-pressure-magnitude-relation and the $B$ magnitudes cancel out.
+
+$$
+\boxed{\frac {\underline Z_{m0}}{\rho_0cS}=\frac {\frac {\underline Z_{mL}}{\rho_0cS}+j\tan kL}{1+j\frac {\underline Z_{mL}}{\rho_0cS}\tan kL}}
+$$ {#eq-mechanical-impedance-relation-general}
+
+Now, we may consider special cases for $\underline Z_{mL}$.
+
+### Rigid Wall End
+
+With a rigid wall, $|\underline Z_{mL}|\to\infty$ so $\frac {\underline Z_{mL}}{\rho_0cS}\gg1$. Therefore, the $\tan kL$ terms in @eq-mechanical-impedance-relation-general may be neglected. The result is
+
+$$
+\boxed{\frac {\underline Z_{m0}}{\rho_0cS}\simeq -j\cot kL}
+$$ {#eq-piston-pipe-rigid-wall-input-impedance}
+
+In general, we may express mechanical impedance as the sum of a real and imaginary term. The real term is the resistance whereas the imaginary term is the reactance.
+
+$$
+\underline Z_{m0}=R_{m0}+jX_0=R_{m0}+j\left(\omega M_0-\frac {K_0}{\omega}\right)
+$$ {#eq-mechanical-impedance-resistance-reactance}
+
+The reactance is a function of the mass $M_0$ and stiffness $K_0$. If we compare the form of @eq-mechanical-impedance-resistance-reactance to @eq-piston-pipe-rigid-wall-input-impedance, we see that the real part of $\underline Z_{m0}$ is clearly zero. The imaginary part can be either positive, negative, or zero depending on $k$. Since $\operatorname{Re}(\underline Z_{m0})=0$, there is no resistance and $R_{m0}=0$. With the case of reactance, when $X_0>0$, then the mass term dominates as $\omega M_0>\frac {K_0}{\omega}$. Under this condition, the system is *mass dominated*. And when $X_0<0$, the system is *stiffness dominated*. Only when the mass effect is comparable to the stiffness effect do both terms cancel. At this point, we have **resonance**.
+
+::: {.callout-note title="Reason Fluid Resistance is Zero"}
+
+From @eq-piston-pipe-rigid-wall-input-impedance, we see that the input mechanical impedance has no resistance. This occurs since the medium is lossless, so no acoustic energy is lost to the environment. Pressure waves transmitted through the pipe are reflected back by the rigid end. Fluids apply a resistance only if there is energy lost or radiated away from the source. But since the environment is closed with a lossless medium, the fluid offers no resistance.
+
+The stiffness $K_0$ on the otherhand is non-zero since the fluid mass is being compressed and expanded by the piston. This results in a non-zero stiffness as the fluid offers resistance to being compressed and expanded. The mass $M_{m0}$ is also non-zero since fluid particles oscillate immediately adjacent to the piston
+
+:::
+
+#### Resonance Frequencies
+
+Set $\operatorname{Im}(\underline Z_{m0})=0$, which occurs when $\cos kL=0$. The wavenumber must be $k_n=(2n+1)\pi/(2L)$ for $n\geq0$ so the resonant frequency is
+
+$$
+\boxed{\omega_n=\frac {2n+1}2\frac {\pi c}L}
+$$ {#eq-piston-pipe-rigid-wall-resonant-frequency}
+
+#### Pressure Field
+
+From @eq-piston-pipe-pressure-magnitude-relation, since $\frac {\underline Z_{mL}}{\rho_0cS}\gg1$, $A\simeq B$ and the pressure is
+
+$$
+\boxed{p(x, t)=2A\cos\left[k_n(x-L)\right]e^{j\omega_n t}=2A\sin\left(\frac {(2n+1)\pi x}{2L}\right)e^{j\omega_n t}}
+$$ {#eq-piston-pipe-rigid-wall-pressure-field}
+
+::: {.callout-note title="Pressure Nodes and Anti-Nodes for Rigid Wall"}
+
+Since we said $\underline Z_{m0}=0$ with a rigid wall, the acoustic pressure at $x=0$ must be zero and reaches a maximum at the rigid wall. That is, there is a node at the piston and an anti-node at the wall.
+
+:::
+
+#### Response of Combined Piston and Pipe System
+
+The equation of motion comes from Newton's 2^nd^ law. Let $\xi$ be the particle displacement and $M$ the piston mass.
+
+$$
+M\frac {\mathrm d^2\xi}{\mathrm dt^2}=-s\xi-R_m\frac {\mathrm d\xi}{\mathrm dt}+F_0e^{j\omega t}-Sp(0, t)
+$$ {#eq-piston-pipe-rigid-wall-equation-of-motion}
+
+Assuming particle velocity and displacement are both harmonic, we have $\underline u=j\omega\underline{\xi}$. Moreover, from the definition of mechanical impedance, we have $Sp(0, t)=\underline Z_{m0}\underline u(0, t)$. Substitute into @eq-piston-pipe-rigid-wall-equation-of-motion and re-arrange to get
+
+$$
+F_0e^{j\omega t}=\left[Mj\omega+R_m+\frac s{j\omega}\right]\underline ue^{j\omega t}+\underline Z_{m0}\underline ue^{j\omega t}=\underline Z_{md}\underline ue^{j\omega t}+\underline Z_{m0}\underline ue^{j\omega t}
+$$
+
+We define $\underline Z_{md}$ to be the mechanical impedance of the piston driver and can combine with $\underline Z_{m0}$ to obtain the total mechanical impedance $\underline Z_{m,\mathrm{tot}}=\underline Z_{md}+\underline Z_{m0}$.
+
+$$
+\boxed{F_0=(\underline Z_{md}+\underline Z_{m0})\underline u}
+$$ {#eq-piston-pipe-rigid-wall-total-mechanical-impedance}
+
+#### Resonance Frequency of Combined System
+
+For resonance frequency, set the reactance of $\underline Z_{m,\mathrm{tot}}$ equal to zero. The resulting equation is
+
+$$
+\boxed{\frac M{\rho_0SL}kL-\frac {sL}{\rho_0c^2S}\frac 1{kL}=\cot kL}
+$$ {#eq-piston-pipe-rigid-wall-resonance-frequency-combined}
+
+Define $a\equiv\frac M{\rho_0SL}$ and let $b\equiv\frac s{\rho_0c^2S/L}=\frac s{\mathcal BS/L}$. The coefficient $a$ is the non-dimensional mass ratio between the piston mass and fluid mass inside the pipe. The coefficient $b$ is the non-dimensional stiffness ratio between the stiffness of the attachment (or piston) and the effective stiffness of the fluid inside the pipe.
+
+### Open End
+
+Now, consider the case where the end of the pipe is open. There is fluid both inside and outside of the pipe. Assume both fluids have the same properties. Now, sound can radiate freely out of the open end, so $\underline p(L, t)\neq0$. We **do not** have a pressure release. Our goal is to determine the mechanical impedance at the open end, $\underline Z_{mL}$. There are two specific cases to consider.
+
+#### Flanged End
+
+Assume the end of the pipe has an infinitely large flange. The particle velocity in the pipe is uniform throughout the cross-section as the wave propagating is a plane wave. This uniform particle velocity remains so all the way to the end of the pipe due to the flange. This behavior is very similar to the case of a *piston situated in a baffle*. If we maintain the low frequency assumption that $ka\ll1$, then the impedance of the flanged end is
+
+$$
+\underline Z_{mL}=\rho_0cS\left[\frac 12(ka)^2+\frac {8jka}{3\pi}\right]
+$$
+
+We previously derived this result from the section on **Acoustic Radiation**. For simplicty, call the real and imaginary parts of $\underline Z_{mL}$ above $r$ and $x$ respectively. From @eq-mechanical-impedance-relation-general, we substitute $\underline Z_{mL}=r+jx$.
+
+$$
+\boxed{\frac {\underline Z_{m0}}{\rho_0cS}=\frac {r+j(x+\tan kL)}{1-x\tan kL+jr\tan kL}}
+$$ {#eq-piston-pipe-open-end-input-impedance}
+
+##### Resonance Frequencies
+
+For $ka\ll1$ assumption to hold true, we require $x\ll1$ and $r\ll1$. The denominator can be approximated as $1-x\tan kL+jr\tan kL\simeq 1$ for low frequencies and @eq-piston-pipe-open-end-input-impedance becomes
+
+$$
+x+\tan kL=\frac {8ka}{3\pi}+\tan kL=0
+$$
+
+The exact form of the equation must be numerically solved for $k_n$. However, we may "cheat" the equation by reasoning that $\frac {8ka}{3\pi}\simeq\tan\left(\frac {8ka}{3\pi}\right)$ if $ka\ll1$ by a first order Taylor series approximation. Solving for the wavenumber gives, for $n\geq0$
+
+$$
+\boxed{k_n=\frac {\pi n}{L+\frac {8a}{3\pi}}}
+$$ {#eq-piston-pipe-open-end-resonant-frequency}
+
+::: {.callout-important title="Relationship to Pressure Release Boundary"}
+
+An interesting connection can be made by looking at the form of @eq-piston-pipe-open-end-resonant-frequency. If we had assumed the end of the pipe was a **pressure release** boundary with $\underline Z_{mL}=0$ (note this only happens if the pipe is radiating acoustic energy into a vacuum), then the resonant wavenumber is
+
+$$
+k_n=\frac {\pi n}L
+$$
+
+This form is very similar to @eq-piston-pipe-open-end-resonant-frequency, except the length is offset by a factor of $\frac {8a}{3\pi}$. In other words, we can transform our open-ended pipe problem into a pressure release boundary by substituting $L$ with an effective length that is offset by a certain amount.
+
+$$
+L_{\mathrm{eff}}=L+\frac {8a}{3\pi}
+$$ {#eq-effective-length-flanged-end}
+
+:::
+
+#### Unflanged End
+
+Unflanged pipe ends are arguably more ubiquitous than flanged ends (e.g., the exhaust pipe of a car). The effective length is typically determined through numerical simulations and is
+
+$$
+L_{\mathrm{eff}}=L+0.6a
+$$ {#eq-effective-length-unflanged-end}
+
+### Broadband Driving Force {#sec-driven-pipe-non-monochromatic}
+
+Now consider the case where $F(t)\neq F_0e^{j\omega t}$ but is comprised of multiple different frequencies (a range of frequencies). The radiated sound will include all frequencies with peaks at the resonant frequencies and its multiples. Sketching the radiated power as a function of frequency will show convex parabolic-shaped curves between the resonant frequencies $\omega_n$.
+
+## Lumped Acoustic Elements
