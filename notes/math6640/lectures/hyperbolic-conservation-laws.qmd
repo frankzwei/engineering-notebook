@@ -344,3 +344,21 @@ u_r & x > st
 $$
 
 where $s=\frac 12(u_{\ell}+u_r)$ is the [shock speed]{.underline}.
+
+# Importance of Conservative Form
+
+There are two different ways of viewing @eq-conservation-law-chain-rule. For simplicity, we will only consider the Burger's equation @eq-burgers-equation. The original form written in terms of the flux and conserved quantity $u(x, t)$ is
+
+$$
+u_t+\left(\frac {u^2}2\right)_x=0
+$$
+
+As shown before, we may expand the flux term by applying the chain rule on $f(u)=\frac 12u^2$ to get
+
+$$
+u_t+uu_x=0
+$$
+
+This latter form is the differential form.
+
+# 
