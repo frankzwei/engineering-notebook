@@ -47,6 +47,8 @@ website:
                   href: knowledge-base/engineering/acoustics/fundamentals-of-acoustics/6-wave-reflection-transmission.qmd
         - section: CFD
           contents:
+            - text: Classifying the Navier-Stokes Equations
+              href: knowledge-base/engineering/cfd/classifying-navier-stokes-equations.qmd
             - text: Introduction to AUSM Scheme
               href: knowledge-base/engineering/cfd/ausm-flux-splitting-scheme.qmd
             - section: Finite Volume Method for CFD
@@ -129,6 +131,7 @@ format:
       - brand
     css: styles.css
     toc: true
+    toc-depth: 2
     html-math-method: katex
 
 crossref:

@@ -1,0 +1,181 @@
+---
+title: Classifying the Navier-Stokes Partial Differential Equations
+---
+
+# Introduction
+
+All partial differential equations (PDEs) can be classified into different categories depending on their behavior. The Navier-Stokes equations used for fluid dynamics are no different! The three classes of PDEs are: **hyperbolic**, **parabolic**, and **elliptic**. These classifications give some insight into how these PDEs behave; more specifically, how information is propagated throughout the domain and what sort of methods we should use to numerically solve them. This last point is very important, as all numerical CFD solvers at the fundamental level implement some numerical scheme to resolve the flow field. For instance, some schemes will only work for a certain class of PDEs. Naively applying them to other classes will almost certainly result in a nonsensical solution. Other schemes work best for a certain class, but become impossibly stiff or unstable when applied to other classes.
+
+::: {.callout-note title="Example of the Importance of Classifying PDEs"}
+
+If you have ever heard of using "method of characteristics" or "Riemann solvers" for numerically solving a PDE, they only work for *hyperbolic* types. You cannot apply them directly to parabolic or elliptical PDEs from a mathematical standpoint. In practice, you can definitely use either for parabolic and elliptic systems, but mixing the terminology of applying a hyperbolic-only solver to a parabolic or elliptic problem will be met with confusion. 
+
+:::
+
+# Classification of Partial Differential Equations
+
+As mentioned before, PDEs can be divided into three categories depending on their structure. These are **hyperbolic**, **parabolic**, and **elliptic** PDEs. The standard definition you may see in any CFD textbook is something along the lines of
+
+> Hyperbolic PDEs have real and distinct characteristics, while parabolic PDEs have real and duplicated characteristics. Elliptic PDEs only have imaginary characteristics.
+
+Though true, this definition gives little insight into the difference in behavior between hyperbolic, parabolic, and elliptic PDEs.
+
+## Hyperbolic, Parabolic, and Elliptic Definitions for Conic Sections {#sec-conic-sections-classifications}
+
+We can make a useful connection for the three PDE classifications by recalling the three types of conic sections that can be formed by intersecting a cone with a plane. From the general equation of of a conic section, we have
+
+$$
+ax^2+bxy+cy^2+dx+ey+f=0
+$$ {#eq-conic-section}
+
+When dealing with polynomials, we can define an expression called the discriminant whose value tells us the behavior of its roots. Recall that a quadratic of the form $q(x)=ax^2+bx+c$ has a discriminant
+
+$$
+\Delta=b^2-4ac
+$$ {#eq-discriminant}
+
+When $\Delta>0$, there are two distinct roots to $q(x)$ as $\pm\sqrt{\Delta}$ gives two different real-valued results. When $\Delta=0$, the same root is repeated twice (or has multiplicity of two). And lastly, when $\Delta<0$, both distinct solutions are imaginary.
+
+We can extend this same concept to conic sections. Using @eq-discriminant with @eq-conic-section, we have the following cases.
+
+1. If $\Delta>0$, we obtain a **hyperbola**
+
+2. If $\Delta=0$, we obtain a **parabola**
+
+3. If $\Delta<0$, we obtain an **ellipse**
+
+In short, from the general conic section equation, we were able to classify the resulting intersection between the conic section and an arbitrarily oriented plane into three types based off a single expression for $\Delta$ given in @eq-discriminant. We can now investigate how this translates to PDEs.
+
+## Extension of Classifications to Differential Equations {#sec-classifying-second-order-pdes}
+
+For an unknown $\phi$, the general equation of a 2^nd^ order PDE is of the form
+
+$$
+a\frac {\partial^2\phi}{\partial x^2}+b\frac {\partial^2\phi}{\partial x\partial y}+c\frac {\partial^2\phi}{\partial y^2}+d\frac {\partial\phi}{\partial x}+e\frac {\partial\phi}{\partial e}+f\phi+g=0
+$$ {#eq-second-order-pde}
+
+In @eq-second-order-pde, $\phi$ can be any scalar property such as density, velocity component, temperature, pressure, etc. We can rewrite @eq-second-order-pde using short-hand notation to emphasize the connection it has to @eq-conic-section. Define $X^n\equiv\partial^n/\partial x^n$ and $Y^n\equiv\partial^n/\partial y^n$. Based on our definitions for $X^n$ and $Y^n$, we should technically treat them as *operators* on an unknown scalar quantity. In other words, we must write
+
+$$
+\frac {\partial^2\phi}{\partial x^2}=X^2\phi
+$$
+
+if we wanted to be rigorous with our notation. However, to better emphasize the similarity of @eq-second-order-pde to @eq-conic-section, we will drop the $\phi$ with $X^n$ and $Y^n$ and say it is implicitly defined.
+
+$$
+aX^2+bXY+cY^2+dX+eY+f\phi+g=0
+$$ {#eq-second-order-pde-notation}
+
+As shown in @eq-second-order-pde-notation, this form of the PDE is very similar to @eq-conic-section. The only differences lie in the last two terms, but these don't play a role in defining the discriminant, as do $d$ and $e$ as well. From the behavior of @eq-discriminant discussed at the end of @sec-conic-sections-classifications, we have the following classifications.
+
+1. If $\Delta>0$, we obtain a **hyperbolic** PDE
+
+2. If $\Delta=0$, we obtain a **parabolic** PDE
+
+3. If $\Delta<0$, we obtain an **elliptic** PDE
+
+Revising the quadratic in @sec-conic-sections-classifications, we have
+
+1. If $\Delta>0$, $q(x)$ has two distinct and purely real roots
+
+2. If $\Delta=0$, $q(x)$ has a single real root of multiplicity two
+
+3. If $\Delta<0$, $q(x)$ has two distinct imaginary roots
+
+Going back to the textbook definition for PDE classes, we can conclude that hyperbolic PDEs have two distinct characterisics. Characteristics, in this case, refers to two different roots of the discriminant. We must have $\Delta>0$ for the PDE to have two distinct characteristics. Parabolic PDEs have real characteristics of the same value where $\Delta=0$. And elliptic PDEs have two distinct imaginary characteristics with $\Delta<0$.
+
+This is purely a *mathematical* definition for classifying 2^nd^ order PDEs and does little to give us insight into the behavioral differences between the three classes. The next sections are devoted to applying these classifications within the context of fluid dynamics.
+
+# Classifying Equations in the Context of Fluid Dynamics
+
+In order to apply our definitions of different PDE classes within the context of fluid dynamics, we must first construct a governing equation with which to classify. However, within the context of fluid dynamics, there are typically many different governing equations with varying degrees of complexity. Here, governing equation can mean anything from linearized potential flow to the full-form viscous Navier-Stokes equations.
+
+Most resources will only cover classification for simplified equations, such as the linearized potential flow equations. These equations are, at their root, derived from the inviscid Euler equations using small perturbation theory and bear larger resemblance to @eq-second-order-pde-notation than the unsimplified Navier-Stokes forms. For thoroughness, classification of these simpler equations will be covered, but their applicability is very limited when it comes to investigating the full form of the Navier-Stokes equations.
+
+## Classification of Simplified Equations
+
+Most resources opt to showcase classifying PDEs based off the value of the discriminant. To do so, we must express the governing equation in the form of @eq-second-order-pde-notation and compute $\Delta$ using @eq-discriminant. Unfortunately, we cannot directly apply this same methodology to the Navier-Stokes equations due to the nonlinear $(\bm u\cdot\nabla)\bm u$ term. For nearly all CFD applications, the presence of $(\bm u\cdot\nabla)\bm u$ cannot be ignored as it is largely responsible for turbulence, shocks, boundary layers, etc.
+
+What most textbooks and user manuals neglect to say is that classifying PDEs using the value of @eq-discriminant really only works if we consider the steady, adiabatic, irrotational flow of a fluid in two dimensions. There are no time-derivative terms in @eq-second-order-pde, nor is there any nonlinearity or $z$ coordinate term. Regardless, it is still helpful to classify simple PDEs using the method outlined in @sec-classifying-second-order-pdes. Certain equations *can* be classified this way and it is often faster than using a more general method (as we will see later).
+
+### Example with Potential Flow Theory
+
+Consider the potential flow equation
+
+$$
+\left(1-\frac {\boldsymbol{\Phi}_x^2}{a^2}\right)\boldsymbol{\Phi}_{xx}-\frac {2\boldsymbol{\Phi}_x\boldsymbol{\Phi}_y}{a^2}\boldsymbol{\Phi}_{xy}+\left(1-\frac {\boldsymbol{\Phi}_y^2}{a^2}\right)\boldsymbol{\Phi}_{yy}=0
+$$ {#eq-potential-flow}
+
+where $a$ is the speed of sound and $\boldsymbol{\Phi}$ is the velocity potential. There is no direct physical interpretation for $\boldsymbol{\Phi}$ in a fluid, but we can relate the velocity potential to the velocity vector components as
+
+$$
+(u, v)=(\boldsymbol{\Phi}_x, \boldsymbol{\Phi}_y)=\left(\frac {\partial\boldsymbol{\Phi}}{\partial x}, \frac {\partial\boldsymbol{\Phi}}{\partial y}\right)
+$$ {#eq-velocity-potential}
+
+The subscripts in @eq-potential-flow are short-hand notation for denoting derivatives. For instance
+
+$$
+\boldsymbol{\Phi}_{xy}=\frac {\partial^2\boldsymbol{\Phi}}{\partial x\partial y}
+$$
+
+We can rewrite @eq-potential-flow using @eq-velocity-potential where appropriate. This form is perhaps more easily understandable.
+
+$$
+\left(1-\frac {u^2}{a^2}\right)\boldsymbol{\Phi}_{xx}-\frac {2uv}{a^2}\boldsymbol{\Phi}_{xy}+\left(1-\frac {v^2}{a^2}\right)\boldsymbol{\Phi}_{yy}=0
+$$ {#eq-potential-flow-uv}
+
+This form of the equation is similar to @eq-second-order-pde-notation. We can calculate the roots of @eq-potential-flow-uv using @eq-discriminant and check for the sign.
+
+$$
+\Delta=\left(-\frac {2uv}{a^2}\right)^2-4\left(1-\frac {u^2}{a^2}\right)\left(1-\frac {v^2}{a^2}\right)=4\left(\frac {u^2+v^2}{a^2}-1\right)
+$$
+
+In two dimensions, if $u$ and $v$ are the velocity components in the $x$ and $y$ directions, $u^2+v^2$ gives the total velocity magnitude at a specific point. We define the Mach number as $M=\frac ua$ so
+
+$$
+\Delta=4(M^2-1)
+$$ {#eq-potential-flow-discriminant}
+
+From here, it is clear that the sign of $\Delta$ depends on the sign of $M^2-1$. That is, whether the fluid is subsonic, sonic, or supersonic! The three cases are
+
+1. If $M<0$ so the fluid is subsonic, then $\Delta<0$ and the PDE is elliptic
+
+2. If $M=1$ so the fluid is sonic, then $\Delta=0$ and the PDE is parabolic
+
+3. If $M>1$ so the fluid is supersonic, then $\Delta>0$ and the PDE is hyperbolic
+
+### Downsides with Simplified Equation Approach
+
+Arguably, the biggest downside that severely limits the applicability of the procedure described above is that *not all of our governing equations can be expressed in the form of @eq-second-order-pde-notation*. In order to derive @eq-potential-flow-uv, we needed to make some assumptions of the flow, namely steady, adiabatic, irrotational, inviscid, and in two dimensions.
+
+In its most general form, the Navier-Stokes equations do not have those same limitations. In fact, the PDEs themselves are in three dimensions.
+
+$$
+\nabla\cdot\bm u=\frac {\partial u}{\partial x}+\frac {\partial v}{\partial y}+\frac {\partial w}{\partial z}=0
+$$
+
+It is impossible to classify a 3D equation, such as the continuity equation above, with our simplified approach since it is impossible to express in @eq-second-order-pde-notation.
+
+## Classification with the Hellwig-Hoffmann-Chiang Approach
+
+The best approach to classifying PDEs into hyperbolic, parabolic, and elliptic equations is given by Hoffmann and Chiang in *Computational Fluid Dynamics*. It is based on the work of Hellwig in *Partial Differential Equations*.
+
+We only make one simplification to the governing equations, and we will later show that this simplification is, in fact, not a true simplification at all. We limit the scope of our PDEs to only a system of 1^st^ order PDEs by neglecting any 2^nd^ order terms. Though this seems like a severe restriction, Hoffmann and Chiang show that we can extend this procedure to mixed systems of 1^st^ and 2^nd^ order PDEs and arrive at identical conclusions. Thus, this limitation to only considering 1^st^ order PDEs is actually not a limitation at all.
+
+The approach works regardless of dimensionality. That is, the same approach works if the PDE is in 1D, 2D, or 3D. Since 3D is an extension of 2D, and 1D is an overly simple and trivial case, we will first look at classifying PDEs in two dimensions before covering the extension into three dimensions. We must also perform the same classification separately for steady and unsteady flows. The importance of the time derivative term will be more evident later on as we begin to apply the procedure. Since compressible flows are easier to classify than incompressible, we will classify incompressible flows in the example.
+
+### Classifying Steady-State Incompressible Flows
+
+The complete Navier-Stokes equations for an incompressible (constant density) fluid in two dimensions is
+
+$$
+\frac {\partial u}{\partial x}+\frac {\partial v}{\partial y}=0
+$$ {#eq-steady-incompressible-continuity}
+
+$$
+u\frac {\partial u}{\partial x}+v\frac {\partial u}{\partial y}=-\frac 1{\rho}\frac {\partial\rho}{\partial x}+\nu\left(\frac {\partial^2u}{\partial x^2}+\frac {\partial^2u}{\partial y^2}\right)
+$$ {#eq-steady-incompressible-x-momentum}
+
+$$
+u\frac {\partial v}{\partial x}+v\frac {\partial v}{\partial y}=-\frac 1{\rho}\frac {\partial\rho}{\partial y}+\nu\left(\frac {\partial^2v}{\partial x^2}+\frac {\partial^2v}{\partial y^2}\right)
+$$ {#eq-steady-incompressible-y-momentum}
