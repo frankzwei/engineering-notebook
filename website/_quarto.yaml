@@ -57,6 +57,10 @@ website:
       style: floating
       collapse-level: 1
       contents:
+        - section: Algebra
+          contents:
+            - text: Algorithms for Denesting Radicals
+              href: knowledge-base/math/algebra/algorithms-denesting-radicals.qmd
         - section: Differential Equations
           contents:
             - section: Finite Difference Schemes and PDEs

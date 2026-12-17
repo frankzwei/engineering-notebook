@@ -1,0 +1,135 @@
+---
+title: Algorithm for Denesting Radicals
+---
+
+# Introduction
+
+Nested radicals are mathematical expressions where a radical, typically a square root, cube root, fourth root, etc., is contained within another radical. The purpose is to "de-nest" them such that the resulting simplification does not contain a radical within a radical. A classical example is
+
+$$
+\sqrt{3+2\sqrt2}=1+\sqrt2
+$$
+
+This can be easily proven by assuming the right-hand side to denest into $a+b\sqrt 2$ expression and solving for coefficients $a$ and $b$. Since $\sqrt 2$ when raised to any integer power must either be a power of two or include a $\sqrt2$ factor, we can indeed make this assumption and check whether values of $a$ or $b$ satisfy the constraint.
+
+$$
+3+2\sqrt2=(a+b\sqrt2)^2
+$$
+
+Ramanujan in the late 1800s derived multiple nested radical identities often times involving one or more radical. Some examples include
+
+$$
+\begin{gathered}
+\sqrt{\frac {1+\sqrt[5]4}{\sqrt[5]5}}=\sqrt[5]{\frac {16}{125}}+\sqrt[5]{\frac 8{125}}+\sqrt[5]{\frac 2{125}}-\sqrt[5]{\frac 1{125}} \\
+\sqrt[4]{\frac {3+2\sqrt[4]5}{3-2\sqrt[4]5}}=\frac {\sqrt[4]5+1}{\sqrt[4]5-1} \\
+\sqrt[3]{\sqrt[5]{\frac {32}5}-\sqrt[5]{\frac {27}5}}=\sqrt[5]{\frac 1{25}}+\sqrt[5]{\frac 3{25}}+\sqrt[5]{\frac 9{25}} \\
+\sqrt[6]{4\sqrt[3]{\frac 23}-5\sqrt[3]{\frac 13}}=\sqrt[3]{\sqrt[3]2-1}=\sqrt[3]{\frac 19}-\sqrt[3]{\frac 29}+\sqrt[3]{\frac 49}
+\end{gathered}
+$$
+
+This document includes the different strategies for nested radicals beyond the simple example given above for $\sqrt{3+2\sqrt2}$.
+
+## Cube Root Nested Inside Cube Root
+
+A general denesting algorithm may be supplied for the case of a cube root nested inside of another cube root. Consider one of Ramanujan's most famous denesting.
+
+$$
+\sqrt[3]{\sqrt[3]2-1}=\sqrt[3]{\frac 19}-\sqrt[3]{\frac 29}+\sqrt[3]{\frac 49}
+$$ {#eq-cube-root-nested}
+
+An easy way to derive this is to let $x^3=2$. We therefore have
+
+$$
+x^3-1=(x-1)(x^2+x+1)=1
+$$
+
+Normalize both sides to isolate the $x-1$ factor and observe that
+
+$$
+x-1=\frac 1{1+x+x^2}=\frac 3{3+3x+3x^2}=\frac 3{1+3x+3x^2+x^3}=\frac 3{(1+x)^3}
+$$
+
+The conversion to a cubic happens because $x^3=2$ so we may express $1+x^3=3$. Cube rooting both sides and rationalizing the denominator gives this relation
+
+$$
+(x-1)^{1/3}=\frac {3^{1/3}(1-x+x^2)}{1+x^3}
+$$ {#eq-cube-root-nested-derivation}
+
+Substiututing $x=\sqrt[3]2$ proves @eq-cube-root-nested. We can actually extend this procedure beyond just $x^3=2$ into more general cases. We will show this in the next section.
+
+### General Algorithm
+
+The crux of the derivation above for @eq-cube-root-nested is @eq-cube-root-nested-derivation, where we expressed the cube root of an expression involving $x$ and some constant as a power series multiplied by a constant (recall that $x^3$ was an integer).
+
+$$
+x-1=\frac 3{(1+x^3)^3}(1-x+x^2)^3
+$$
+
+We can extend this to larger values of $x^3$ by considering an equation like @eq-cube-root-nested-derivation with $a-x+x^2$ on the right-hand side. Let $x^3=n$ where $n$ is some integer that is not a perfect cube. We investigate the term $a-x+x^2$. For brevity, let $y=x^2-x$ so the goal is to expand $(y+a)^3$ with a carefully chosen $a$ such that we may equate it to only $x^3$, $x$, and a constant.
+
+$$
+(y+a)^3=y^3+3ay^2+3a^2y+a^3=y^3+a^3+3a(y^2+ay)
+$$ {#eq-binomial-expansion}
+
+Our goal now is to express $y^3$ and $y^2+ay$ in terms of $x$. Using $x^3=n$, we have
+
+$$
+y^3=x^3(x-1)^3=x^3(x^3-1-3(x^2-x))=n(n-1)-3ny
+$$
+
+Similarly, we also have
+
+$$
+\begin{aligned}
+y^3+ay=(x^2-x)^2+a(x^2-x) & =x^4-2x^3+x^2+ax^2-ax \\ & =nx-2n+(a+1)x^2-ax \\ & =(a+1)x^2+(n-a)x-2n
+\end{aligned}
+$$
+
+Substitute into @eq-binomial-expansion gives
+
+$$
+\begin{aligned}
+(y+a)^3 & =a^3+n(n-1)-3ny+3a\left[(a+1)x^2+(n-a)x-2n\right] \\
+& =a^3+n(n-1)-6an+3[n+a(n-a)]x+3(a^2+a-n)x^2
+\end{aligned}
+$$
+
+As we can see, if
+
+$$
+\boxed{a^2+a-n=0}
+$$ {#eq-denesting-requirement}
+
+for $a\in\mathbb Z$, then a denesting occurs as the $x^2$ term disappears. In short, we require @eq-denesting-requirement to hold and the following equation will reveal a denesting.
+
+$$
+\boxed{\sqrt[3]{3\left[n(a+1)-a^2\right]x+a^3-(6a+1)n+n^2}=x^2-x+a}
+$$ {#eq-nested-cube-root-algorithm}
+
+### Deriving Identities
+
+We recover @eq-cube-root-nested if we let $x^3=2$ and choose $a=1$ from @eq-denesting-requirement. Note that with the $x^3=2$ case, the same identity is derived if we had also chosen $a=-2$. This seems to be the only case as subsequent values of $a$ and $n$ reveal two different denestings with completely different nested radicals.
+
+Let's consider another case. Let $x^3=20$ so $a=-5$ or $a=4$ from @eq-denesting-requirement. If we consider the $a=4$ case, then @eq-nested-cube-root-algorithm becomes
+
+$$
+\sqrt[3]{4^3-25\cdot20+20^2+3(20\cdot 5-4^2)\sqrt[3]{20}}=\sqrt[3]{252\sqrt[3]{20}-36}=\sqrt[3]{400}-\sqrt[3]{20}+4
+$$
+
+Divide both sides by $\sqrt[3]{36}$ to get another one of Ramanujan's famous denestings.
+
+$$
+\boxed{\sqrt[3]{7\sqrt[3]{20}-1}=\sqrt[3]{\frac {100}9}-\sqrt[3]{\frac 59}+\sqrt[3]{\frac {16}9}}
+$$ {#eq-nested-cube-root-1}
+
+When $a=-5$, @eq-nested-cube-root-algorithm gives
+
+$$
+\sqrt[3]{-5^3+20\cdot29+20^2-3(20\cdot 4+25)\sqrt[3]{20}}=\sqrt[3]{855-315\sqrt[3]{20}}=\sqrt[3]{400}-\sqrt[3]{20}+5
+$$
+
+Now, we divide both sides by $-\sqrt[3]{45}$ to get
+
+$$
+\boxed{\sqrt[3]{7\sqrt[3]{20}-19}=\sqrt[3]{\frac {25}9}-\sqrt[3]{\frac {80}9}+\sqrt[3]{\frac 49}}
+$$ {#eq-nested-cube-root-2}
