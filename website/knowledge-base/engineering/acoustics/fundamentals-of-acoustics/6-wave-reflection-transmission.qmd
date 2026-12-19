@@ -4,7 +4,7 @@ format:
   html:
     other-links:
       - text: Kinsler et. al. (2000)
-        href: "$FILES_BASE_URL/knowledge-base/engineering/acoustics/fundamentals-of-acoustics/files/2000_Kinsler-et-al_Fundamentals-of-Acoustics_Wiley_4th-Edition.pdf"
+        href: "resource:kinsler-2000"
         icon: file-pdf
 ---
 

@@ -6,7 +6,7 @@ format:
     toc-location: right
     other-links:
       - text: Liou and Steffen (1993)
-        href: "$FILES_BASE_URL/knowledge-base/engineering/cfd/files/1993_Liou_AUSM-Scheme_JCP-107.pdf"
+        href: "resource:liou-steffen-1993"
         icon: file-pdf
 ---
 

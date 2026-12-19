@@ -6,7 +6,7 @@ format:
     toc-location: right
     other-links:
       - text: Moukalled and Mangani (2015)
-        href: "$FILES_BASE_URL/knowledge-base/engineering/cfd/finite-volume-method-cfd/files/2015_Moukalled-Mangani_The-Finite-Volume-Method-CFD_1st-Ed_Springer.pdf"
+        href: "resource:moukalled-mangani-2015"
         icon: file-pdf
 ---
 
@@ -44,9 +44,9 @@ PDEs are integrated over each element. The set of algebraic equations are linked
 
 ::: {layout-ncol=2}
 
-![Element connectivity]($ASSETS_BASE_URL/knowledge-base/engineering/cfd/finite-volume-method-cfd/assets/4-element-connectivity-example.png){#fig-element-connectivity .lightbox}
+![Element connectivity](assets/4-element-connectivity-example.png){#fig-element-connectivity .lightbox}
 
-![Face connectivity]($ASSETS_BASE_URL/knowledge-base/engineering/cfd/finite-volume-method-cfd/assets/4-face-connectivity-example.png){#fig-face-connectivity .lightbox}
+![Face connectivity](assets/4-face-connectivity-example.png){#fig-face-connectivity .lightbox}
 
 :::
 

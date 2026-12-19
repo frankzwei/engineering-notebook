@@ -1,9 +1,8 @@
 project:
   type: website
-  output-dir: ../build/_site
-  post-render: "uv run update_base_urls --mode local --output-dir ../build/_site"
+  output-dir: ../build/_preview
+  post-render: _resources.ts
   resources:
-    - "**/files/**/*"
     - "**/assets/**/*"
 
 website:

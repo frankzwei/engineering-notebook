@@ -6,6 +6,6 @@ format:
     toc-location: right
     other-links:
       - text: Juniper and Yoko (2022)
-        href: "$FILES_BASE_URL/knowledge-base/engineering/modeling/files/2022_Juniper-Yoko_Modeling-Rijke-Tube-with-Bayesian-Inference_JSV-535.pdf"
+        href: "resource:juniper-yoko-2022"
         icon: file-pdf
 ---

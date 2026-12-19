@@ -4,7 +4,7 @@ format:
   html:
     other-links:
       - text: Strikwerda (2007)
-        href: "$FILES_BASE_URL/knowledge-base/math/differential-equations/finite-difference-schemes-pdes/files/2007_Strikwerda_Finite-Difference-Schemes-and-PDEs_2nd-Edition.pdf"
+        href: "resource:strikwerda-2007"
         icon: file-pdf
 ---
 
@@ -20,7 +20,7 @@ A convergent scheme is one where the numerical solution (as computed by the sche
 
 Consistency is not the only property required to ensure a scheme converges. If a scheme is truly convergent, then as $v_m^n$ converges to $u(t, x)$, then this means $v_m^n$ is bounded. For any given scheme, we may draw a stability region $\Lambda$ that restricts the possible values of $h$ and $k$ that guarantee stability. A stability region is a bounded and nonempty region in the first quadrant of $\mathbb R^2$. The origin $(0, 0)$ must be included in $\Lambda$ as it serves as the accumulation point for $(h, k)$. What this means is for a sequence of $(h_i, i_i)$ pairs, each successive pair must converge to $(0, 0)$ as $i\to\infty$.
 
-![An example of a stability region]($ASSETS_BASE_URL/knowledge-base/math/differential-equations/finite-difference-schemes-pdes/assets/1-stability-region-example.png){#fig-stability-region-example width=40% .lightbox}
+![An example of a stability region](assets/1-stability-region-example.png){#fig-stability-region-example width=40% .lightbox}
 
 ::: {.callout-important title="Stability Definition for Finite Difference Schemes"}
 
@@ -130,7 +130,7 @@ where $\lambda=\frac kh$ is held constant, a necessary condition for stability i
 
 We first consider the case of a single equation and then extend it to a system. If we assume that $|a\lambda|>1$, then if we consider the point $(t, x)=(1, 0)$, we see that the solution to the PDE depends on the values of $u_0(x)$ at $x=-a$ by following the characteristic curve connecting $(t, x)=(1, 0)$ to the $x$ axis.
 
-![The 2D grid for an unstable scheme]($ASSETS_BASE_URL/knowledge-base/math/differential-equations/finite-difference-schemes-pdes/assets/1-cfl-condition-proof.png){#fig-cfl-condition-proof width=40% .lightbox}
+![The 2D grid for an unstable scheme](assets/1-cfl-condition-proof.png){#fig-cfl-condition-proof width=40% .lightbox}
 
 :::
 
