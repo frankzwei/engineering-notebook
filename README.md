@@ -32,16 +32,21 @@ format:
 ```
 
 To use a book already on your computer, create **`website/_resources.local.yaml`**. Git ignores
-this file. List only the paths you want to override, using absolute paths or paths relative to
-`website/`. Single quotes keep Windows backslashes literal.
+this file. List only the paths you want to override. Single quotes keep Windows backslashes literal.
 
 ```yaml
 kinsler-2000: 'D:\Books\Acoustics\Kinsler 4th edition.pdf'
 strikwerda-2007: '../files/Strikwerda.pdf'
 ```
 
+For both private overrides and shared `local` entries, preview resolves a relative path from the
+directory containing the chapter's `.qmd` first. It then checks the same path from `website/` for
+backward compatibility. Absolute paths work directly. For example, `local: files/resource.pdf`
+in the catalog for `liou-steffen-1993` lets `knowledge-base/engineering/cfd/ausm-flux-splitting-scheme.qmd`
+use `knowledge-base/engineering/cfd/files/resource.pdf`.
+
 An explicit override must point to a file. A typo reports an error so you can fix it immediately.
-Without an override, the preview uses the shared `local` path if that file exists, then the R2 URL.
+Without an override, the preview falls back to the R2 URL if the local file is missing.
 Keep private files outside the repository or in a Git-ignored `files/` directory.
 
 ### Add a resource or move it in R2
@@ -56,7 +61,7 @@ kinsler-2000:
 ```
 
 - Use lowercase letters, digits, hyphens and underscores for IDs. Start with a letter or digit.
-- `local` is optional. Its path starts at `website/` and is independent of the chapter's location.
+- `local` is optional. Chapters in one folder can share a single copy in the adjacent `files/` folder.
 - `r2` is the object key under `base-url`. Enter the raw key with forward slashes, including
   any spaces, without a leading slash. The build encodes each segment. To link directly to a
   PDF page, use `href: "resource:kinsler-2000#page=42"`.
@@ -70,7 +75,9 @@ Use ordinary relative paths such as `![Diagram](assets/diagram.png)` for images 
 
 Quarto runs [website/_resources.ts](website/_resources.ts) with its bundled TypeScript runtime.
 The script resolves links only in pages Quarto just rendered. It copies each referenced local
-file once per render into `build/_preview/references/` so the preview server can serve it.
+file into `build/_preview/references/` so the preview server can serve it. It uses the folder
+structure Quarto preserves under the output directory to find each chapter's source directory.
+This keeps local copies in different chapter folders separate, even if they use the same ID.
 Production ignores private overrides. Cloudflare publishes only `build/_site/`.
 The deployment script installs and verifies the pinned Quarto release and starts with a clean
 publication directory.

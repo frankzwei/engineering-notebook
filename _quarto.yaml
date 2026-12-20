@@ -1,9 +1,15 @@
 project:
   type: website
-  output-dir: ../build/_preview
-  post-render: _resources.ts
+  output-dir: build/_preview
+  post-render: scripts/resources.ts
+  render:
+    - "**/*.qmd"
+    - "!build/**"
+    - "!**/files/**"
   resources:
     - "**/assets/**/*"
+    - "!build/**"
+    - "!**/files/**"
 
 website:
   title: Frank's Engineering Notebook

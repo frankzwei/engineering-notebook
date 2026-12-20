@@ -1,5 +1,3 @@
-// Quarto builds other-links after Pandoc filters run. Resolve only the link
-// destinations in this render, including when preview rebuilds a single page.
 import { existsSync } from "stdlib/fs";
 import { dirname, extname, join, relative, SEPARATOR } from "stdlib/path";
 import { parse } from "stdlib/yaml";
@@ -29,45 +27,76 @@ function r2Url(id: string, key?: string): string {
   if (base.protocol !== "https:" || base.search || base.hash) {
     throw new Error("_resources.yaml: base-url must be an HTTPS URL without a query or fragment.");
   }
+
   if (typeof key !== "string" || key.split("/").some((part) => !part || part === "." || part === "..")) {
     throw new Error(`Set a valid R2 object key for "${id}" in _resources.yaml.`);
   }
+
   return `${base.href.replace(/\/+$/, "")}/${key.split("/").map(encodeURIComponent).join("/")}`;
 }
 
-function destination(id: string, page: string): string {
+function findLocalFile(path: string | undefined, chapterDir: string) {
+  if (!path) {
+    return;
+  }
+
+  // Absolute paths (including Windows drives and UNC paths) bypass the chapter.
+  if (chapterDir && !/^(?:[\\/]|[a-z]:)/i.test(path)) {
+    const source = join(chapterDir, path);
+    if (existsSync(source, { isFile: true })) {
+      // The same ID can refer to different local copies in different folders.
+      return { source, dir: join(previewDir, chapterDir) };
+    }
+  }
+
+  // Keep existing website-relative paths and personal overrides working.
+  if (existsSync(path, { isFile: true })) return { source: path, dir: previewDir };
+}
+
+function destination(id: string, page: string, chapterDir: string): string {
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(id) || !Object.hasOwn(catalog.files, id)) {
     throw new Error(`${page}: unknown resource "${id}". Check _resources.yaml.`);
   }
+
   const file = catalog.files[id];
-  if (production) return r2Url(id, file.r2);
+  if (production) {
+    return r2Url(id, file.r2);
+  }
 
   // A browser cannot open a file:// URL from the preview server. Serve just
   // the requested files under stable names, even for sources outside the repo.
   const overridden = Object.hasOwn(localPaths, id);
-  const source = overridden ? localPaths[id] : file.local;
-  if (!source || !existsSync(source, { isFile: true })) {
+  const path = overridden ? localPaths[id] : file.local;
+  const local = findLocalFile(path, chapterDir);
+  if (!local) {
     if (overridden) {
-      throw new Error(`${overrides}: cannot find "${source}" for ${id}.`);
+      throw new Error(`${overrides}: cannot find "${path}" for ${id} on ${page}.`);
     }
+
     return r2Url(id, file.r2);
   }
-  const target = join(previewDir, id + extname(source));
-  if (!copied.has(id)) {
-    Deno.mkdirSync(previewDir, { recursive: true });
-    Deno.copyFileSync(source, target);
-    copied.add(id);
+  const target = join(local.dir, id + extname(local.source));
+  if (!copied.has(target)) {
+    Deno.mkdirSync(local.dir, { recursive: true });
+    Deno.copyFileSync(local.source, target);
+    copied.add(target);
   }
+
   return relative(dirname(page), target).split(SEPARATOR).map(encodeURIComponent).join("/");
 }
 
 for (const page of pages.split(/\r?\n/)) {
   if (!page.endsWith(".html")) continue;
+  // Quarto mirrors each .qmd's directory below the website output directory.
+  const chapterDir = relative(output, dirname(page));
   const html = Deno.readTextFileSync(page);
   // Leave query strings and fragments (e.g. #page=42) in place.
   const updated = html.replace(
     /(<a\b[^>]*?\shref=")resource:([^"?#]*)/g,
-    (_, prefix, id) => prefix + destination(id, page),
+    (_, prefix, id) => prefix + destination(id, page, chapterDir),
   );
-  if (updated !== html) Deno.writeTextFileSync(page, updated);
+
+  if (updated !== html) {
+    Deno.writeTextFileSync(page, updated);
+  }
 }

@@ -1,16 +1,15 @@
 # Local reference files
-**/files/*
-/website/_resources.local.yaml
+**/files/
+_resources.local.yaml
 
 # Build files
 _site/
 _preview/
 tools/
 
-# Local development
-.venv/
-**/__pycache__/*
+# Quarto output and working files
+/build/
 /.quarto/
 **/*.quarto_ipynb
 
-/.luarc.json
+# Editor settings

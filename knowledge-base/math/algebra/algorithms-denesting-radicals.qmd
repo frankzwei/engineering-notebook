@@ -22,14 +22,14 @@ $$
 \begin{gathered}
 \sqrt{\frac {1+\sqrt[5]4}{\sqrt[5]5}}=\sqrt[5]{\frac {16}{125}}+\sqrt[5]{\frac 8{125}}+\sqrt[5]{\frac 2{125}}-\sqrt[5]{\frac 1{125}} \\
 \sqrt[4]{\frac {3+2\sqrt[4]5}{3-2\sqrt[4]5}}=\frac {\sqrt[4]5+1}{\sqrt[4]5-1} \\
-\sqrt[3]{\sqrt[5]{\frac {32}5}-\sqrt[5]{\frac {27}5}}=\sqrt[5]{\frac 1{25}}+\sqrt[5]{\frac 3{25}}+\sqrt[5]{\frac 9{25}} \\
+\sqrt[3]{\sqrt[5]{\frac {32}5}-\sqrt[5]{\frac {27}5}}=\sqrt[5]{\frac 1{25}}+\sqrt[5]{\frac 3{25}}-\sqrt[5]{\frac 9{25}} \\
 \sqrt[6]{4\sqrt[3]{\frac 23}-5\sqrt[3]{\frac 13}}=\sqrt[3]{\sqrt[3]2-1}=\sqrt[3]{\frac 19}-\sqrt[3]{\frac 29}+\sqrt[3]{\frac 49}
 \end{gathered}
 $$
 
 This document includes the different strategies for nested radicals beyond the simple example given above for $\sqrt{3+2\sqrt2}$.
 
-## Cube Root Nested Inside Cube Root
+# Nested Cube Roots
 
 A general denesting algorithm may be supplied for the case of a cube root nested inside of another cube root. Consider one of Ramanujan's most famous denesting.
 
@@ -57,7 +57,7 @@ $$ {#eq-cube-root-nested-derivation}
 
 Substiututing $x=\sqrt[3]2$ proves @eq-cube-root-nested. We can actually extend this procedure beyond just $x^3=2$ into more general cases. We will show this in the next section.
 
-### General Algorithm
+## General Algorithm
 
 The crux of the derivation above for @eq-cube-root-nested is @eq-cube-root-nested-derivation, where we expressed the cube root of an expression involving $x$ and some constant as a power series multiplied by a constant (recall that $x^3$ was an integer).
 
@@ -81,7 +81,7 @@ Similarly, we also have
 
 $$
 \begin{aligned}
-y^3+ay=(x^2-x)^2+a(x^2-x) & =x^4-2x^3+x^2+ax^2-ax \\ & =nx-2n+(a+1)x^2-ax \\ & =(a+1)x^2+(n-a)x-2n
+y^2+ay=(x^2-x)^2+a(x^2-x) & =x^4-2x^3+x^2+ax^2-ax \\ & =nx-2n+(a+1)x^2-ax \\ & =(a+1)x^2+(n-a)x-2n
 \end{aligned}
 $$
 
@@ -106,7 +106,7 @@ $$
 \boxed{\sqrt[3]{3\left[n(a+1)-a^2\right]x+a^3-(6a+1)n+n^2}=x^2-x+a}
 $$ {#eq-nested-cube-root-algorithm}
 
-### Deriving Identities
+## Deriving Identities
 
 We recover @eq-cube-root-nested if we let $x^3=2$ and choose $a=1$ from @eq-denesting-requirement. Note that with the $x^3=2$ case, the same identity is derived if we had also chosen $a=-2$. This seems to be the only case as subsequent values of $a$ and $n$ reveal two different denestings with completely different nested radicals.
 
