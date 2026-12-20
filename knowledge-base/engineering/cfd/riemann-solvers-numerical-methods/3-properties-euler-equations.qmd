@@ -1,0 +1,165 @@
+---
+title: Properties of Euler Equations
+format:
+  html:
+    other-links:
+      - text: Toro (2009)
+        href: "resource:toro-2009"
+        icon: file-pdf
+---
+
+# One-Dimensional Euler Equations
+
+We first focus on the one-dimensional, time-dependent Euler equation for an ideal fluid.
+
+## Conservative Formulation
+
+In differential form, the conservative form of the Euler equation is
+
+$$
+\bm U_t+\bm F(\bm U)_x=0
+$$ {#eq-euler-equation-1d-conservative}
+
+where $\bm U$ and $\bm F(\bm U)$ are the vectors of the conserved variables and fluxes respectively. The conserved variable vector is defined as
+
+$$
+\bm U=\begin{bmatrix}
+u_1 \\
+u_2 \\
+u_3
+\end{bmatrix}=\begin{bmatrix}
+\rho \\
+\rho u \\
+E
+\end{bmatrix}
+$$ {#eq-conserved-variables}
+
+and the flux is defined as
+
+$$
+\bm F(\bm U)=\begin{bmatrix}
+f_1 \\
+f_2 \\
+f_3
+\end{bmatrix}=\begin{bmatrix}
+\rho u \\
+\rho u^2+p \\
+u(E+p)
+\end{bmatrix}
+$$ {#eq-fluxes}
+
+Here, $\rho$ is the density, $p$ is the pressure, $u$ is the velocity, and $E$ is the total energy per unit volume. For a simple compressible substance, the total energy is composed of the internal energy $e$ and the bulk kinetic energy.
+
+$$
+E=\rho\left(\frac 12u^2+e\right)
+$$ {#eq-total-energy}
+
+The internal energy in this case is the *specific* internal energy. For a thermally and calorically perfect fluid, we can relate $e$ with the state equation for a thermally perfect fluid to get
+
+$$
+e=e(\rho, p)=\frac p{(\gamma-1)\rho}
+$$ {#eq-internal-energy-cpg}
+
+::: {.callout-note title="Proof of Internal Energy for Calorically Perfect Gas" collapse=true}
+
+To prove @eq-internal-energy-cpg, start off with $e=c_v T$ and substitute in the state relation.
+
+$$
+e=c_vT=\frac {pc_v}{\rho R}
+$$
+
+Using $\frac {c_v}R=\frac 1{\gamma-1}$ completes the proof of @eq-internal-energy-cpg.
+
+:::
+
+For a thermally perfect gas, the speed of sound is
+
+$$
+a=\sqrt{\frac {\gamma p}{\rho}}=\sqrt{\gamma RT}
+$$ {#eq-speed-of-sound-cpg}
+
+By chain rule, we can rewrite @eq-euler-equation-1d-conservative in quasi-linear form as
+
+$$
+\bm U_t+\mathbf A(\bm U)\bm U_x=0
+$$ {#eq-euler-equation-1d-quasi-linear}
+
+The coefficient $\mathbf A(\bm U)$ is the Jacobian matrix defined as
+
+$$
+\mathbf A(\bm U)=\frac {\partial\bm F}{\partial\bm U}=\frac {\partial f_i}{\partial u_j}=\begin{bmatrix}
+\partial f_1/\partial u_1 & \partial f_1/\partial u_2 & \partial f_1/\partial u_3 \\
+\partial f_2/\partial u_1 & \partial f_2/\partial u_2 & \partial f_2/\partial u_3 \\
+\partial f_3/\partial u_1 & \partial f_3/\partial u_2 & \partial f_3/\partial u_3
+\end{bmatrix}
+$$ {#eq-jacobian-matrix}
+
+::: {#prp-jacobian-cpg}
+
+# Jacobian Matrix of Calorically Perfect Gas
+
+For a thermally and calorically perfect gas, @eq-jacobian-matrix becomes
+
+$$
+\mathbf A(\bm U)=\begin{bmatrix}
+0 & 1 & 0 \\
+-\frac 12(\gamma-3)\left(\frac {u_2}{u_1}\right)^2 & (3-\gamma)\frac {u_2}{u_1} & \gamma-1 \\
+-\gamma\frac {u_2u_3}{u_1^2}+(\gamma-1)\left(\frac {u_2}{u_1}\right)^3 & \gamma\frac {u_3}{u_1}-\frac 32(\gamma-1)\left(\frac {u_2}{u_1}\right)^2 & \gamma\frac {u_2}{u_1}
+\end{bmatrix}
+$$ {#eq-jacobian-matrix-cpg}
+
+:::
+
+::: {.proof}
+
+We must express each component of $\bm F$ in terms of $u_i$. The first component, $f_1=\rho u$, is easy as $f_1=u_2$. The last two components require expressing pressure in terms of the conserved variables. From substituting @eq-internal-energy-cpg into @eq-total-energy, we can show that
+
+$$
+p=(\gamma-1)\left(u_3-\frac {u_2^2}{2u_1}\right)
+$$ {#eq-pressure-conserved-variables}
+
+We can substitute into $f_2=\rho u^2+p$ to get
+
+$$
+\begin{aligned}
+f_2=\rho u^2+p & =\frac {u_2^2}{u_1}+(\gamma-1)\left(u_3-\frac {u_2^2}{2u_1}\right) \\
+& =\left(1-\frac {\gamma-1}2\right)\frac {u_2^2}{u_1}+(\gamma-1)u_3 \\
+& =\frac 12(3-\gamma)\frac {u_2^2}{u_1}+(\gamma-1)u_3
+\end{aligned}
+$$
+
+For $f_3=u(E+p)$, we make use of the fact that $u=\frac {u_2}{u_1}$ and @eq-pressure-conserved-variables to get
+
+$$
+\begin{aligned}
+f_3=u(E+p) & =\frac {u_2}{u_1}\left[u_3+(\gamma-1)\left(u_3-\frac {u_2^2}{2u_1}\right)\right] \\
+& =\frac {u_2u_3}{u_1}+(\gamma-1)\frac {u_2u_3}{u_1}-(\gamma-1)\frac {u_2^3}{2u_1^2} \\
+& =\gamma\frac {u_2u_3}{u_1}-\frac 12(\gamma-1)\frac {u_2^3}{u_1^2}
+\end{aligned}
+$$
+
+Putting everything together, @eq-fluxes becomes
+
+$$
+\bm F(\bm U)=\begin{bmatrix}
+u_2 \\
+\frac 12(3-\gamma)\frac {u_2^2}{u_1}+(\gamma-1)u_3 \\
+\gamma\frac {u_2u_3}{u_1}-\frac 12(\gamma-1)\frac {u_2^3}{u_1^2}
+\end{bmatrix}
+$$
+
+From the definition in @eq-jacobian-matrix, differentiate $f_i$ with $u_j$ for $1\leq i\leq 3$ and $1\leq j\leq 3$ to prove the result. The differentiation step is omitted as the difficult part is expressing $f_i$ to be purely in terms of $u_i$.
+
+:::
+
+::: {#prp-jacobian-cpg-eigenvalues}
+
+# Eigenvalues of Jacobian Matrix of Calorically Perfect Gas
+
+The eigenvalues of @eq-jacobian-matrix-cpg are
+
+$$
+\lambda_1=u-a\qquad\qquad\lambda_2=u\qquad\qquad\lambda_3=u+a
+$$ {#eq-jacobian-matrix-cpg-eigenvalues}
+
+:::

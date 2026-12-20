@@ -8,7 +8,6 @@ format:
         icon: file-pdf
 ---
 
-
 # Derivation {#sec-derivation}
 
 Consider the two dimensional system of Euler equations for an ideal gas.

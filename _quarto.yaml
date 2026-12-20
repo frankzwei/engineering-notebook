@@ -58,6 +58,10 @@ website:
               contents:
                 - text: Chapter 4. The Discretization Process
                   href: knowledge-base/engineering/cfd/finite-volume-method-cfd/4-discretization-process.qmd
+            - section: Riemann Solvers and Numerical Methods for Fluid Dynamics
+              contents:
+                - text: Chapter 3. Properties of the Euler Equations
+                  href: knowledge-base/engineering/cfd/riemann-solvers-numerical-methods/3-properties-euler-equations.qmd
     - id: math
       style: floating
       collapse-level: 1

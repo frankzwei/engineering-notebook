@@ -17,3 +17,5 @@ files:
   strikwerda-2007-1:
     local: files/2007_Strikwerda_Finite-Difference-Schemes-and-PDEs_SIAM_2nd-Edition_Chapter-1.pdf
     r2: knowledge-base/math/differential-equations/finite-difference-schemes-pdes/2007_Strikwerda_Finite-Difference-Schemes-and-PDEs_SIAM_2nd-Edition_Chapter-1.pdf
+  toro-2009:
+    r2: knowledge-base/engineering/cfd/2009_Toro_Riemann-Solvers-and-Numerical-Methods-Fluid-Dynamics_Springer_3rd-Edition.pdf
