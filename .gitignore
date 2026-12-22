@@ -13,3 +13,4 @@ tools/
 **/*.quarto_ipynb
 
 # Editor settings
+/.luarc.json

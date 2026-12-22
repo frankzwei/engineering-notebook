@@ -140,6 +140,10 @@ format:
     toc: true
     html-math-method: katex
 
+filters:
+    - quarto
+    - collapsible-proofs.lua
+
 crossref:
   eq-prefix: Eq.
   fig-prefix: Fig.

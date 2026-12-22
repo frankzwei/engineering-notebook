@@ -68,3 +68,16 @@ figcaption, .figure-caption {
     text-align: center;
     vertical-align: middle;
 }
+
+/* Add custom expandable proof blocks */
+.proof > details > summary {
+  color: inherit;
+  font: inherit;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.proof > details[open] > summary {
+  float: inline-start;
+  white-space: pre-wrap;
+}

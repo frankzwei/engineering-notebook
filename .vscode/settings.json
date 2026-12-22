@@ -4,7 +4,7 @@
         "editor.unicodeHighlight.invisibleCharacters": false,
         "diffEditor.ignoreTrimWhitespace": false,
         "editor.wordWrap": "bounded",
-        "editor.wordWrapColumn": 120,
+        "editor.wordWrapColumn": 160,
         "editor.quickSuggestions": {
             "comments": "off",
             "strings": "off",
@@ -13,7 +13,7 @@
     },
     "[quarto]": {
         "editor.wordWrap": "bounded",
-        "editor.wordWrapColumn": 120,
+        "editor.wordWrapColumn": 160,
         "editor.quickSuggestions": {
             "comments": "on",
             "other": "on",

@@ -17,13 +17,13 @@ We first focus on the one-dimensional, time-dependent Euler equation for an idea
 In differential form, the conservative form of the Euler equation is
 
 $$
-\bm U_t+\bm F(\bm U)_x=0
+\mathbf U_t+\mathbf F(\mathbf U)_x=0
 $$ {#eq-euler-equation-1d-conservative}
 
-where $\bm U$ and $\bm F(\bm U)$ are the vectors of the conserved variables and fluxes respectively. The conserved variable vector is defined as
+where $\mathbf U$ and $\mathbf F(\mathbf U)$ are the vectors of the conserved variables and fluxes respectively. The conserved variable vector is defined as
 
 $$
-\bm U=\begin{bmatrix}
+\mathbf U=\begin{bmatrix}
 u_1 \\
 u_2 \\
 u_3
@@ -32,12 +32,12 @@ u_3
 \rho u \\
 E
 \end{bmatrix}
-$$ {#eq-conserved-variables}
+$$ {#eq-conserved-variables-1d}
 
 and the flux is defined as
 
 $$
-\bm F(\bm U)=\begin{bmatrix}
+\mathbf F(\mathbf U)=\begin{bmatrix}
 f_1 \\
 f_2 \\
 f_3
@@ -46,13 +46,13 @@ f_3
 \rho u^2+p \\
 u(E+p)
 \end{bmatrix}
-$$ {#eq-fluxes}
+$$ {#eq-fluxes-1d}
 
 Here, $\rho$ is the density, $p$ is the pressure, $u$ is the velocity, and $E$ is the total energy per unit volume. For a simple compressible substance, the total energy is composed of the internal energy $e$ and the bulk kinetic energy.
 
 $$
 E=\rho\left(\frac 12u^2+e\right)
-$$ {#eq-total-energy}
+$$ {#eq-total-energy-1d}
 
 The internal energy in this case is the *specific* internal energy. For a thermally and calorically perfect fluid, we can relate $e$ with the state equation for a thermally perfect fluid to get
 
@@ -60,15 +60,19 @@ $$
 e=e(\rho, p)=\frac p{(\gamma-1)\rho}
 $$ {#eq-internal-energy-cpg}
 
-::: {.callout-note title="Proof of Internal Energy for Calorically Perfect Gas" collapse=true}
+::: {.proof}
 
-To prove @eq-internal-energy-cpg, start off with $e=c_v T$ and substitute in the state relation.
+To prove @eq-internal-energy-cpg, start off with $e=c_vT$, valid for a calorically perfect gas, and replace $T$ with the state relation for a thermally perfect gas.
 
 $$
-e=c_vT=\frac {pc_v}{\rho R}
+e=c_vT=\frac {pc_v}{\rho R}=\frac p{(\gamma-1)R}
 $$
 
-Using $\frac {c_v}R=\frac 1{\gamma-1}$ completes the proof of @eq-internal-energy-cpg.
+The last step comes from recalling that
+
+$$
+c_v=\frac R{\gamma-1}
+$$
 
 :::
 
@@ -81,38 +85,38 @@ $$ {#eq-speed-of-sound-cpg}
 By chain rule, we can rewrite @eq-euler-equation-1d-conservative in quasi-linear form as
 
 $$
-\bm U_t+\mathbf A(\bm U)\bm U_x=0
+\mathbf U_t+\mathbf A(\mathbf U)\mathbf U_x=0
 $$ {#eq-euler-equation-1d-quasi-linear}
 
-The coefficient $\mathbf A(\bm U)$ is the Jacobian matrix defined as
+The coefficient $\mathbf A(\mathbf U)$ is the Jacobian matrix defined as
 
 $$
-\mathbf A(\bm U)=\frac {\partial\bm F}{\partial\bm U}=\frac {\partial f_i}{\partial u_j}=\begin{bmatrix}
-\partial f_1/\partial u_1 & \partial f_1/\partial u_2 & \partial f_1/\partial u_3 \\
-\partial f_2/\partial u_1 & \partial f_2/\partial u_2 & \partial f_2/\partial u_3 \\
-\partial f_3/\partial u_1 & \partial f_3/\partial u_2 & \partial f_3/\partial u_3
+\mathbf A(\mathbf U)=\frac {\partial\mathbf F}{\partial\mathbf U}=\frac {\partial f_i}{\partial u_j}=\begin{bmatrix}
+\dfrac {\partial f_1}{\partial u_1} & \dfrac {\partial f_1}{\partial u_2} & \dfrac {\partial f_1}{\partial u_3} \\[1em]
+\dfrac {\partial f_2}{\partial u_1} & \dfrac {\partial f_2}{\partial u_2} & \dfrac {\partial f_2}{\partial u_3} \\[1em]
+\dfrac {\partial f_3}{\partial u_1} & \dfrac {\partial f_3}{\partial u_2} & \dfrac {\partial f_3}{\partial u_3}
 \end{bmatrix}
-$$ {#eq-jacobian-matrix}
+$$ {#eq-jacobian-matrix-conservative}
 
 ::: {#prp-jacobian-cpg}
 
-# Jacobian Matrix of Calorically Perfect Gas
+# Jacobian Matrix for Calorically Perfect Gas
 
-For a thermally and calorically perfect gas, @eq-jacobian-matrix becomes
+For a thermally and calorically perfect gas, @eq-jacobian-matrix-conservative becomes
 
 $$
-\mathbf A(\bm U)=\begin{bmatrix}
+\mathbf A(\mathbf U)=\begin{bmatrix}
 0 & 1 & 0 \\
--\frac 12(\gamma-3)\left(\frac {u_2}{u_1}\right)^2 & (3-\gamma)\frac {u_2}{u_1} & \gamma-1 \\
+\frac 12(\gamma-3)\left(\frac {u_2}{u_1}\right)^2 & (3-\gamma)\frac {u_2}{u_1} & \gamma-1 \\
 -\gamma\frac {u_2u_3}{u_1^2}+(\gamma-1)\left(\frac {u_2}{u_1}\right)^3 & \gamma\frac {u_3}{u_1}-\frac 32(\gamma-1)\left(\frac {u_2}{u_1}\right)^2 & \gamma\frac {u_2}{u_1}
 \end{bmatrix}
-$$ {#eq-jacobian-matrix-cpg}
+$$ {#eq-jacobian-matrix-conservative-cpg}
 
 :::
 
 ::: {.proof}
 
-We must express each component of $\bm F$ in terms of $u_i$. The first component, $f_1=\rho u$, is easy as $f_1=u_2$. The last two components require expressing pressure in terms of the conserved variables. From substituting @eq-internal-energy-cpg into @eq-total-energy, we can show that
+We must express each component of $\mathbf F$ in terms of $u_i$. The first component, $f_1=\rho u$, is easy as $f_1=u_2$. The last two components require expressing pressure in terms of the conserved variables. From substituting @eq-internal-energy-cpg into @eq-total-energy-1d, we can show that
 
 $$
 p=(\gamma-1)\left(u_3-\frac {u_2^2}{2u_1}\right)
@@ -138,28 +142,483 @@ f_3=u(E+p) & =\frac {u_2}{u_1}\left[u_3+(\gamma-1)\left(u_3-\frac {u_2^2}{2u_1}\
 \end{aligned}
 $$
 
-Putting everything together, @eq-fluxes becomes
+Putting everything together, @eq-fluxes-1d becomes
 
 $$
-\bm F(\bm U)=\begin{bmatrix}
+\mathbf F(\mathbf U)=\begin{bmatrix}
 u_2 \\
 \frac 12(3-\gamma)\frac {u_2^2}{u_1}+(\gamma-1)u_3 \\
 \gamma\frac {u_2u_3}{u_1}-\frac 12(\gamma-1)\frac {u_2^3}{u_1^2}
 \end{bmatrix}
 $$
 
-From the definition in @eq-jacobian-matrix, differentiate $f_i$ with $u_j$ for $1\leq i\leq 3$ and $1\leq j\leq 3$ to prove the result. The differentiation step is omitted as the difficult part is expressing $f_i$ to be purely in terms of $u_i$.
+From the definition in @eq-jacobian-matrix-conservative, differentiate $f_i$ with $u_j$ for $1\leq i\leq 3$ and $1\leq j\leq 3$ to prove the result. The differentiation step is omitted as the difficult part is expressing $f_i$ to be purely in terms of $u_i$.
 
 :::
+
+::: {#prp-jacobian-cpg-speed-of-sound}
+
+# Jacobian Matrix for Calorically Perfect Gas
+
+A more convenient form of @eq-jacobian-matrix-conservative-cpg is in terms of fluid velocity and speed of sound, rather than the conserved quantities $u_i$. In doing so, @eq-jacobian-matrix-conservative-cpg becomes
+
+$$
+\mathbf A(\mathbf U)=\begin{bmatrix}
+0 & 1 & 0 \\
+\frac 12(\gamma-1)u^2 & (3-\gamma)u & \gamma-1 \\
+\frac 12(\gamma-2)u^3-\frac {a^2u}{\gamma-1} & \frac 12(3-2\gamma)u^2+\frac {a^2}{\gamma-1} & \gamma u
+\end{bmatrix}
+$$ {#eq-jacobian-matrix-conservative-cpg-speed-of-sound}
+
+:::
+
+::: {.proof}
+
+We first express the relevant ratio of conserved quantities in terms of the fluid velocity, $u$, and speed of sound, $a$. Across all nine elements, the only ratios we see are $\frac {u_2}{u_1}$ and $\frac {u_3}{u_1}$. The first ratio is simple: substitute $u_2=\rho u$ and $u_1=\rho$ before canceling the density.
+
+$$
+\frac {u_2}{u_1}=\frac {\rho u}{\rho}=u
+$$
+
+The last term is more complicated. Since $u_3=E$, we combine @eq-total-energy-1d and @eq-internal-energy-cpg to express in terms of state properties.
+
+$$
+\frac {u_3}{u_1}=\frac E{\rho}=\frac 12u^2+e=\frac 12u^2+\frac p{(\gamma-1)\rho}
+$$
+
+From @eq-speed-of-sound-cpg, we see that $\frac p{\rho}=\frac {a^2}{\gamma}$, so the total energy becomes
+
+$$
+\frac {u_3}{u_1}=\frac E{\rho}=\frac 12u^2+\frac {a^2}{\gamma(\gamma-1)}
+$$ {#eq-total-energy-speed-of-sound}
+
+Substitute $\frac {u_2}{u_1}$ and $\frac {u_3}{u_1}$ ratios above into each element in @eq-jacobian-matrix-conservative-cpg and simplify to obtain @eq-jacobian-matrix-conservative-cpg-speed-of-sound.
+
+:::
+
+Sometimes, it is convenient to express @eq-jacobian-matrix-conservative-cpg in terms of the total specific enthalpy $H$, which is related to the specific enthalpy $h$. The term "total" here is synonymous with "stagnation".
+
+$$
+H=h+\frac 12u^2=\frac E{\rho}+\frac p{\rho}
+$$
+
+The Jacobian can also be expressed in terms of energy.
+
+$$
+\mathbf A(\mathbf U)=\begin{bmatrix}
+0 & 1 & 0 \\
+\frac 12(\gamma-3)u^2 & (3-\gamma)u & \gamma-1 \\
+(\gamma-1)u^3-\frac {\gamma uE}{\rho} & \frac {\gamma E}{\rho}-\frac 32(\gamma-1)u^2 & \gamma u
+\end{bmatrix}
+$$ {#eq-jacobian-matrix-conservative-cpg-total-energy}
 
 ::: {#prp-jacobian-cpg-eigenvalues}
 
-# Eigenvalues of Jacobian Matrix of Calorically Perfect Gas
+# Eigenvalues of Jacobian Matrix for Calorically Perfect Gas
 
-The eigenvalues of @eq-jacobian-matrix-cpg are
+The eigenvalues of @eq-jacobian-matrix-conservative-cpg are
 
 $$
 \lambda_1=u-a\qquad\qquad\lambda_2=u\qquad\qquad\lambda_3=u+a
-$$ {#eq-jacobian-matrix-cpg-eigenvalues}
+$$ {#eq-eigenvalues-jacobian-conservative}
+
+Their corresponding right eigenvectors are
+
+$$
+\mathbf K^{(1)}=\begin{bmatrix}
+1 \\
+u-a \\
+H-ua
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(2)}=\begin{bmatrix}
+1 \\
+u \\
+\frac 12u^2
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(3)}=\begin{bmatrix}
+1 \\
+u+a \\
+H+ua
+\end{bmatrix}
+$$
 
 :::
+
+::: {.proof}
+
+Subtract $\lambda$ from the diagonal of @eq-jacobian-matrix-conservative-cpg-speed-of-sound and compute the characteristic polynomial.
+
+$$
+\det(\mathbf A-\lambda\mathbf I)=0
+$$
+
+Simplification gives
+
+$$
+(\lambda-u)(\gamma u-\lambda)(2u-\gamma u-\lambda)+(\gamma-u)\left[-a^2-(\gamma-1)u^2+(\gamma-1)\gamma u^2\right]+\Delta=0
+$$
+
+where $\Delta$ is the polynomial
+
+$$
+\Delta=\frac 12(\gamma u-\lambda)(1-\gamma)u^2-\frac 12(\gamma-1)u^2\left[(1-2\gamma)\lambda+\gamma u\right]
+$$
+
+By inspection, $\lambda=u$ is a solution to $\Delta$. Therefore, we may take a common factor of $\lambda-u$ from each term. After cancelling, the remaining terms simplify to
+
+$$
+\lambda^2-2u\lambda+u^2-a^2=(\lambda-u+a)(\lambda-u-a)=0
+$$
+
+Therefore, the three eigenvalues are $\lambda_{1,3}=u\pm a$ and $\lambda_2=u$. The ordering of the $\lambda_i$ is done by convention.
+
+:::
+
+Since $\lambda_i\in\mathbb R$ and are all distinct for $1\leq i\leq 3$, the time-dependent and one-dimensional Euler equations are *hyperbolic* partial differential equations. By @eq-speed-of-sound-cpg, we require $a>0$ for the speed of sound of a fluid to be well defined.
+
+## Non-Conservative Formulations
+
+The Euler equations can be expressed in their non-conservative forms by applying the chain rule to @eq-euler-equation-1d-conservative. For smooth solutions, using the non-conservative form will give identical results to the conservative form. However, as soon as a shock forms, the spatial derivative becomes as characteristics intersect with one another. Using the non-conservative form will produce an incorrect solution that does not satisfy an entropy condition. Despite this, certain schemes use the non-conservative formulation of @eq-euler-equation-1d-conservative so it is still beneficial to review them.
+
+### Primitive Variable Formulations
+
+Choose the vector $\mathbf W=\begin{bmatrix}\rho & u & p\end{bmatrix}^{\top}$ containing only primitive quantities. The pressure $p$ can be computed from the state relation of the fluid. From continuity, we have
+
+$$
+\rho_t+\nabla\cdot(\rho u)=\rho_t+\rho_xu+\rho u_x=0
+$$ {#eq-continuity-equation-primitive}
+
+Using @eq-continuity-equation-primitive gives
+
+$$
+u_t+uu_x+\frac 1{\rho}p_x=0
+$$
+
+In a similar manner, we can derive the energy equation from @eq-euler-equation-1d-conservative by expanding the derivative to get
+
+$$
+p_t+\rho a^2u_x+up_x=0
+$$
+
+In quasi-linear form, we have
+
+$$
+\mathbf W_t+\mathbf A(\mathbf W)\mathbf W_x=0
+$$ {#eq-euler-equation-1d-non-conservative}
+
+where $\mathbf A(\mathbf W)$ is the Jacobian matrix for the non-conservative formulation.
+
+$$
+\mathbf A(\mathbf U)=\begin{bmatrix}
+u & \rho & 0 \\
+0 & u & 1/\rho \\
+0 & \rho a^2 & u
+\end{bmatrix}
+$$ {#eq-jacobian-matrix-non-conservative}
+
+::: {#prp-eigenvalues-non-conservative}
+
+# Eigenvalues of Non-Conservative Formulation
+
+The eigenvalues of @eq-euler-equation-1d-non-conservative are
+
+$$
+\lambda_1=u-a\qquad\qquad\lambda_2=u\qquad\qquad\lambda_3=u+a
+$$ {#eq-eigenvalues-jacobian-non-conservative}
+
+The corresponding right eigenvectors are
+
+$$
+\mathbf K^{(1)}=\alpha_1\begin{bmatrix}
+1 \\
+-a/\rho \\
+a^2
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(2)}=\alpha_2\begin{bmatrix}
+1 \\
+0 \\
+0
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(3)}=\alpha_3\begin{bmatrix}
+1 \\
+a/\rho \\
+a^2
+\end{bmatrix}
+$$ {#eq-right-eigenvectors-non-conservative}
+
+where $\alpha_1$, $\alpha_2$, and $\alpha_3$ are scaling factors. The left eigenvectors are
+
+$$
+\begin{aligned}
+\mathbf L^{(1)} & =\beta_1\begin{bmatrix}0 & 1 & -\frac 1{\rho a}\end{bmatrix} \\
+\mathbf L^{(2)} & =\beta_2\begin{bmatrix}1 & 0 & -\frac 1{a^2}\end{bmatrix} \\
+\mathbf L^{(3)} & =\beta_3\begin{bmatrix}0 & 1 & \frac 1{\rho a}\end{bmatrix}
+\end{aligned}
+$$ {#eq-left-eigenvectors-non-conservative}
+
+:::
+
+### Characteristic Equations
+
+The eigenvalues in @eq-eigenvalues-jacobian-non-conservative define directions along which the characteristics of @eq-euler-equation-1d-non-conservative propagate in. For the 1D case in the $x-t$ plane, characteristics propagate along the $\frac {\mathrm dx}{\mathrm dt}=\lambda_i$ direction for $i=1,2,3$. For the set of partial differential equations given by @eq-euler-equation-1d-non-conservative, a property of the left eigenvectors and variable vector $\mathbf W$ is that
+
+$$
+\mathbf L^{(i)}\cdot\mathrm d\mathbf W=\mathbf L^{(i)}\cdot\begin{bmatrix}
+\mathrm d\rho \\
+\mathrm du \\
+\mathrm dp
+\end{bmatrix}=0
+$$
+
+# Multi-Dimensional Euler Equations
+
+The extension to three dimensions is simple. The differential conservative form of the Euler equations is
+
+$$
+\mathbf U_t+\mathbf F(\mathbf U)_x+\mathbf G(\mathbf U)_y+\mathbf H(\mathbf U)_z=0
+$$ {#eq-euler-equation-3d-conservative}
+
+The 3D extensions of @eq-conserved-variables-1d is
+
+$$
+\mathbf U=\begin{bmatrix}
+\rho \\
+\rho u \\
+\rho v \\
+\rho w \\
+E
+\end{bmatrix}
+$$ {#eq-conserved-variables-3d}
+
+And the inviscid fluxes $\mathbf F$, $\mathbf G$, and $\mathbf H$ are
+
+$$
+\mathbf F=\begin{bmatrix}\rho u \\ \rho u^2+p \\ \rho uv \\ \rho uw \\ u(E+p)\end{bmatrix}\qquad\qquad
+\mathbf G=\begin{bmatrix}\rho v \\ \rho uv \\ \rho v^2+p \\ \rho vw \\ v(E+p)\end{bmatrix}\qquad\qquad
+\mathbf H=\begin{bmatrix}\rho w \\ \rho uw \\ \rho vw \\ \rho w^2+p \\ w(E+p)\end{bmatrix}
+$$ {#eq-fluxes-3d}
+
+The total energy $E$ is defined in terms of the velocity vector $\mathbf V=\begin{bmatrix}u & v & w\end{bmatrix}^{\top}$ as
+
+$$
+E=\rho\left(\frac 12\mathbf V^2+e\right)=\frac 12\rho(u^2+v^2+w^2)+\rho e
+$$ {#eq-total-energy-3d}
+
+The definition for $e$ is the same as @eq-internal-energy-cpg for both thermally and calorically perfect gases. We may integrate both sides of @eq-euler-equation-3d-conservative to obtain
+
+$$
+\frac {\mathrm d}{\mathrm dt}\iiint_V\mathbf U\,\mathrm dV+\iint_A \mathcal H\cdot\mathbf n\,\mathrm dA=0
+$$ {#eq-integral-euler-equation-3d}
+
+The tensor $\mathcal H=\begin{bmatrix}\mathbf F & \mathbf G & \mathbf H\end{bmatrix}$ contains the inviscid fluxes in the $x$, $y$, and $z$ component. The vector $\mathbf n$ is the outward unit normal vector of the boundary $A$ of the control volume $V$. Therefore, $\mathrm dA$ is an area element in $A$ and $\mathcal H\cdot\mathbf n\,\mathrm dA$ is the component of the flux normal to that local area element.
+
+::: {.callout-important title="Physical Interpretation of the Conservation Law"}
+
+The conservation laws in @eq-integral-euler-equation-3d state that the time rate of change of the internal quantities of $\mathbf U$ are related to the *total* flux through the boundary $A$. More $\mathbf U$ being convected into the control volume than out will increase the amount of $\mathbf U$ over time, unless the same increase in $\mathbf U$ is expelled. This conservation within a finite volume is the groundwork for all CFD applications.
+
+:::
+
+Since the 3D form of @eq-euler-equation-3d-conservative is really an extension of the Euler equations in two dimensions, the subsequent sections will focus on 2D.
+
+## Two-Dimensional Equations in Conservative Form
+
+The 2D form of the Euler equations is nearly identical to @eq-euler-equation-3d-conservative, with the $\mathbf H$ flux ignored.
+
+$$
+\mathbf U_t+\mathbf F(\mathbf U)_x+\mathbf G(\mathbf U)_y=0
+$$ {#eq-euler-equation-2d-conservative}
+
+The same inviscid fluxes defined in @eq-fluxes-3d, except ignore the $\mathbf H$ definition.
+
+### Eigenstructure
+
+Similar to @eq-jacobian-matrix-conservative, we can define the Jacobian for a thermally and calorically perfect gas.
+
+::: {#prp-jacobian-cpg-3d}
+
+# Eigenstructure for Calorically Perfect Gas
+
+The Jacobian matrix $\mathbf A(\mathbf U)$ for the $\mathbf F(\mathbf U)$ flux is
+
+$$
+\mathbf A(\mathbf U)=\begin{bmatrix}
+0 & 1 & 0 & 0 \\
+-u^2+\frac 12(\gamma-1)\mathbf V^2 & (3-\gamma)u & -(\gamma-1)v & \gamma-1 \\
+-uv & v & u & 0 \\
+\frac 12(\gamma-1)u\mathbf V^2-Hu & H-(\gamma-1)u^2 & -(\gamma-1)uv & \gamma u
+\end{bmatrix}
+$$ {#eq-jacobian-2d-f-flux}
+
+The eigenvalues of $\mathbf A$ are
+
+$$
+\lambda_1=u-a\qquad\qquad\lambda_2=\lambda_3=u\qquad\qquad\lambda_4=u+a
+$$ {#eq-eigenvalues-jacobian-2d-f-flux}
+
+The corresponding right eigenvalues are
+
+$$
+\begin{aligned}
+\mathbf K^{(1)} & =\begin{bmatrix}
+1 \\
+u-a \\
+v \\
+H-au
+\end{bmatrix}
+&
+\mathbf K^{(2)} & =\begin{bmatrix}
+1 \\
+u \\
+v \\
+\frac 12\mathbf V^2
+\end{bmatrix} \\[1em]
+\mathbf K^{(3)} & =\begin{bmatrix}
+0 \\
+0 \\
+1 \\
+v
+\end{bmatrix}
+&
+\mathbf K^{(4)} & =\begin{bmatrix}
+1 \\
+u+a \\
+v \\
+H+ua
+\end{bmatrix}
+\end{aligned}
+$$ {#eq-right-eigenvectors-jacobian-2d-f-flux}
+
+:::
+
+::: {.proof}
+
+Exercise
+
+:::
+
+### Rotational Invariance
+
+For a suitably chosen coordinate system, we can compute the cell states to the "left" and "right" of any cell face and solve the local Riemann problem there. However, in multiple dimensions, the cell face may not be aligned to our global (or lab) coordinate system. In those cases, we can use the property of **rotational invariance** to show that even for 2D or 3D flux calculations, we may treat the Riemann problem there locally as 1D! For the 2D case, note the outward unit direction of surface $A$ is
+
+$$
+\mathbf n\equiv\begin{bmatrix}n_1 \\ n_2\end{bmatrix}=\begin{bmatrix}\cos\theta \\ \sin\theta\end{bmatrix}
+$$ {#eq-outward-normal-vector-2d}
+
+where $\theta$ is the angle formed between $\mathbf n$ and the $x$-axis in the counter-clockwise direction. We only consider $\theta\in[0, 2\pi]$. The integrand of the surface integral in @eq-integral-euler-equation-3d becomes
+
+$$
+\mathcal H\cdot\mathbf n\,\mathrm dA=\cos\theta\,\mathbf F(\mathbf U)+\sin\theta\,\mathbf G(\mathbf U)
+$$
+
+::: {#prp-rotational-invariance}
+
+# Rotational Invariance
+
+The two-dimensional Euler equations in @eq-euler-equation-2d-conservative satisfy the rotational invariance property $\forall\theta$ and $\forall\mathbf U$.
+
+$$
+\mathcal H\cdot\mathbf n\,\mathrm dA=\mathbf T^{-1}\mathbf F(\mathbf T\mathbf U)
+$$ {#eq-rotational-invariance}
+
+The rotation matrix and its inverse are defined as
+
+$$
+\mathbf T(\theta)=\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \cos\theta & \sin\theta & 0 \\
+0 & -\sin\theta & \cos\theta & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}\qquad\qquad
+\mathbf T^{-1}(\theta)=\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \cos\theta & -\sin\theta & 0 \\
+0 & \sin\theta & \cos\theta & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$ {#eq-rotation-matrix}
+
+:::
+
+::: {.proof}
+
+We can calculate $\hat{\mathbf U}=\mathbf T\mathbf U$ and show that when multiplied by $\mathbf T^{-1}$, we get the left-hand side of @eq-rotational-invariance. The hat notation denotes rotated quantities.
+
+$$
+\hat{\mathbf U}=\mathbf T\mathbf U=\begin{bmatrix}\rho & \rho\hat u & \rho\hat v & E\end{bmatrix}^{\top}
+$$
+
+where $\hat u=u\cos\theta+v\sin\theta$ and $\hat v=-u\sin\theta+v\cos\theta$. Next, compute $\hat{\mathbf F}=\mathbf F(\hat{\mathbf U})$.
+
+$$
+\hat{\mathbf F}=\begin{bmatrix}\rho\hat u & \rho\hat u^2+p & \rho\hat u\hat v & \hat u(E+p)\end{bmatrix}^{\top}
+$$
+
+Apply $\mathbf T^{-1}$ and show
+
+$$
+\mathbf T^{-1}\hat{\mathbf F}=\begin{bmatrix}
+\rho\hat u \\
+\cos\theta(\rho\hat u^2+p)-\sin\theta(\rho\hat u\hat v) \\
+\sin\theta(\rho\hat u^2+p)+\cos\theta(\rho\hat u\hat v) \\
+\hat u(E+p)
+\end{bmatrix}=\cos\theta\,\mathbf F+\sin\theta\mathbf G
+$$
+
+:::
+
+### Hyperbolicity in Time
+
+The unsteady form of the Euler equations are *hyperbolic* PDEs in time. This can be proved using @prp-rotational-invariance.
+
+::: {#def-hyperbolicity-in-time}
+
+For the Euler equations in @eq-euler-equation-2d-conservative to be hyperbolic $\forall\mathbf U$ and $\forall\theta$, the matrix
+
+$$
+\mathbf A(\mathbf U,\theta)\equiv\cos\theta\,\mathbf A(\mathbf U)+\sin\theta\,\mathbf B(\mathbf U)
+$$
+
+must be diagonalizable. The matrices $\mathbf A(\mathbf U)$ and $\mathbf B(\mathbf U)$ are Jacobians for the inviscid fluxes $\mathbf F(\mathbf U)$ and $\mathbf G(\mathbf U)$ respectively in @eq-euler-equation-2d-conservative.
+
+:::
+
+::: {#prp-euler-hyperbolicity-in-time}
+
+The 2D form of the unsteady Euler equations are hyperbolic in time.
+
+:::
+
+::: {.proof}
+
+By @def-hyperbolicity-in-time, we must show that $\mathbf A(\mathbf U,\theta)$ is diagonalizable. To prove this, we must show that for any $\mathbf A(\mathbf U, \theta)$, there exists a diagonal matrix $\mathbf{\Lambda}(\mathbf U, \theta)$ and a non-singular matrix $\mathbf K(\mathbf U, \theta)$ such that
+
+$$
+\mathbf A(\mathbf U, \theta)=\mathbf K(\mathbf U, \theta)\mathbf{\Lambda}(\mathbf U, \theta)\mathbf K^{-1}(\mathbf U, \theta)
+$$
+
+Differentiating @eq-rotational-invariance with respect to $\mathbf U$ gives
+
+$$
+\mathbf A(\mathbf U, \theta)=\cos\theta\,\mathbf A(\mathbf U)+\sin\theta\,\mathbf B(\mathbf U)=\mathbf T^{-1}(\theta)\mathbf A(\mathbf T(\theta)\mathbf U)\mathbf T(\theta)
+$$ {#eq-rotational-invariance-derivative}
+
+Since $\mathbf A(\mathbf U)$ has four linearly independent eigenvectors in @eq-right-eigenvectors-jacobian-2d-f-flux, we can write $\mathbf A(\mathbf U)$ as
+
+$$
+\mathbf A(\mathbf U)=\mathbf K(\mathbf U)\mathbf{\Lambda}(\mathbf U)\mathbf K^{-1}(\mathbf U)
+$$
+
+where $\mathbf K(\mathbf U)$ is the non-singular matrix of the columns of the right eigenvectors in @eq-right-eigenvectors-jacobian-2d-f-flux and $\mathbf{\Lambda}(\mathbf U)$ is a diagonal matrix of the four eigenvalues in @eq-eigenvalues-jacobian-2d-f-flux. The eigendecomposition of $\mathbf A(\mathbf T(\theta)\mathbf U)$ in @eq-rotational-invariance-derivative gives
+
+$$
+\begin{aligned}
+\mathbf A(\mathbf U, \theta) & =\mathbf T^{-1}(\theta)\left[\mathbf K(\mathbf T(\theta)\mathbf U)\mathbf{\Lambda}(\mathbf T(\theta)\mathbf U)\mathbf K^{-1}(\mathbf T(\theta)\mathbf U)\right]\mathbf T(\theta) \\ & =\left[\mathbf T^{-1}(\theta)\mathbf K(\mathbf T(\theta)\mathbf U)\right]\mathbf{\Lambda}(\mathbf T(\theta)\mathbf U)\left[\mathbf T^{-1}(\theta)\mathbf K(\mathbf T(\theta)\mathbf U)\right]^{-1} \\ & =\mathbf K(\mathbf U, \theta)\mathbf{\Lambda}(\mathbf T(\theta)\mathbf U)\mathbf K^{-1}(\mathbf U, \theta)
+\end{aligned}
+$$
+
+We have sufficiently satisfied the condition required for hyperbolicity per @def-hyperbolicity-in-time and can conclude the 2D unsteady Euler equations are hyperbolic. $\square$
+
+:::
+
+### Characteristic Fields
+
