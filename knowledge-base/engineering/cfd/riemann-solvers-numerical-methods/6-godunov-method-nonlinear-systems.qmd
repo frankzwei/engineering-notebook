@@ -1,0 +1,47 @@
+---
+title: Godunov's Method for Nonlinear Systems
+format:
+  html:
+    other-links:
+      - text: Toro (2009)
+        href: "resource:toro-2009#page=235"
+        icon: file-pdf
+---
+
+# The Godunov Scheme
+
+There are two versions of Godunov's method that vary on implementation. In practice, the second version is implemented as we will see why later on. For completeness, the first version of the Godunov scheme is included. This version computes the cell average value of the conservative quantity vector, $\mathbf U_i^{n+1}$, at the next time step $t^{n+1}=t^n+\Delta t$ using
+
+$$
+\mathbf U_i^{n+1}=\frac 1{\Delta x}\int_{x-\frac 12}^{x+\frac 12}\tilde{\mathbf U}(x, t^{n+1})\,\mathrm dx
+$$ {#eq-godunov-scheme-first-version}
+
+across each interval $I_i=\left[x_{i-\frac 12}, x_{i+\frac 12}\right]$ that defines the cell. The center of the cell is centered at $x_i$ and each cell boundary is positioned $\pm\frac 12$ away.
+
+In order for us to use @eq-godunov-scheme-first-version and perform the averaging, we require that the characteristic fields do not intersect and become multi-valued. In other words, there cannot be any wave interactions that take place within our time step $\Delta t$ inside $I_i$. This is satisifed by imposing a small enough $\Delta t$ such that
+
+$$
+\Delta t\leq\frac {\Delta x}{2S_{\mathrm{max}}^n}
+$$ {#eq-godunov-scheme-time-step-restriction}
+
+where $S_{\mathrm{max}}^n$ denotes the maximum *wave velocity* present throughout the domain at time $t^n$. If @eq-godunov-scheme-time-step-restriction is satisfied, then only the two Riemann problem solutions at the $x_{i\pm\frac 12}$ boundary affect the solution in $I_i$. This can be seen graphically in @fig-godunov-scheme-riemann-problems.
+
+![The Godunov scheme applied to cell $I_i$ with local Riemann problem solutions at the $x_{i\pm\frac 12}$ boundaries for a single $\Delta t$](assets/godunov-scheme-riemann-problems.png){#fig-godunov-scheme-riemann-problems width=40% .lightbox}
+
+Since only the right and left-traveling waves of $\mathbf U_{i-\frac 12}(x/t)$ and $\mathbf U_{i+\frac 12}(x/t)$ respectively affect $\tilde{\mathbf U}(x, t^{n+1})$, the integral in @eq-godunov-scheme-first-version becomes
+
+$$
+\mathbf U_i^{n+1}=\frac 1{\Delta x}\int_0^{\frac 12\Delta x}\mathbf U_{i-\frac 12}\left(\frac x{\Delta t}\right)\,\mathrm dx+\frac 1{\Delta x}\int_{-\frac 12\Delta x}^0\mathbf U_{i+\frac 12}\left(\frac x{\Delta t}\right)\,\mathrm dx
+$$ {#eq-godunov-scheme-first-version-integral}
+
+::: {.callout-important title="Practicality of the First Version of the Godunov Scheme"}
+
+There are two main drawbacks with @eq-godunov-scheme-first-version-integral.
+
+1. The CFL-like condition in @eq-godunov-scheme-time-step-restriction for limiting the maximum $\Delta t$ allowed can be computationally restrictive and result in very small time steps. This prolongs both computation time and effort needed to resolve the fluxes across each cell interface.
+
+2. Numerically evaluating the integrals in @eq-godunov-scheme-first-version-integral is certainly possible, but can be incredibly tedious depending on the type of problem present. Moreover, depending on the type of wave present, such as a rarefaction wave, the scheme may grow in complexity.
+
+For these two reasons, engineers typically resort to the second version of Godunov's scheme for implementation.
+
+:::

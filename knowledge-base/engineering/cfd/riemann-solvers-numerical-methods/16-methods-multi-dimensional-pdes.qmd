@@ -1,0 +1,168 @@
+---
+title: Methods for Multi-Dimensional PDEs
+format:
+  html:
+    other-links:
+      - text: Toro (2009)
+        href: "resource:toro-2009#page=560"
+        icon: file-pdf
+---
+
+## The Finite Volume Method in Non-Cartesian Domains
+
+With the finite volume method, we express the governing conservation laws in integral form and discretize the physical space into a series of grid elements or cells. The conservation laws themselves are resolved and satisfied by determing the appropriate flux through each cell face such that the overall quantity is conserved and the appropriate boundary conditions are satisfied. The integral form of the 3D conservation law is re-stated for completeness.
+
+$$
+\frac {\mathrm d}{\mathrm dt}\iiint\limits_V \mathbf U\,\mathrm dV+\iint\limits_A \mathcal H\cdot\mathbf n\,\mathrm dA=0
+$$ {#eq-integral-conservation-law}
+
+where $\mathcal H=\begin{bmatrix}\mathbf F & \mathbf G & \mathbf H\end{bmatrix}$ is a tensor of the inviscid fluxes and $\mathbf n$ is the outward unit vector normal to the surface $A$ enclosing the control volume $V$.
+
+### The Two-Dimensional Case
+
+Assume our domain occupies two dimensions in $x-y$ space and has already been discretized into a number of finite cells (or control volumes). To simplify the math, let's consider a structured mesh where all grid lines used to form these cells are continuous and non-intersecting. Such meshes are simple to work with since they are *indexable*, meaning they can be identified by $i$ and $j$ indices similar to how elements in an array are indexed. For any closed cell, we may interpret it as a control volume with volume $V$ enclosed by a series of straight lines that make up the boundary $A$. If the $(x_s, y_s)$ coordinates of each of the vertices $A_s$ are known, for $1\leq s\leq N$, then the cell boundary $A$ is defined as the set of segments $A_sA_{s+1}$.
+
+$$
+A=\bigcup\limits_{s=1}^NA_sA_{s+1}=A_1A_2\cup A_2A_3\cup\cdots\cup A_NA_{N+1}
+$$
+
+We must have $A_{N+1}=A_1$ since $V$ is closed. An arbitrary structured quadrilateral is shown in @fig-example-finite-volume-cell.
+
+::: {#fig-example-finite-volume-cell layout-ncol=2}
+
+![Example of a 2D structured cell within a discretized domain](assets/structured-mesh-cell-2d.png){#fig-structured-mesh-cell-2d width=80% .lightbox}
+
+![Example of a 2D quadrilateral finite volume cell with vertices and edges labeled in counter-clockwise direction](assets/quadrilateral-finite-volume-cell-2d.png){#fig-quadrilateral-cell-2d width=82% .lightbox}
+
+Arbitrary structured quadrilateral finite volume cell with vertices and edges numbered in the counter-clockwise direction
+
+:::
+
+For quadrilaterals, there are $N=4$ vertices and edges. By convention, the vertices are labeled in the counter-clockwise direction. With the $(x_s, y_s)$ coordinates of each $A_s$ vertex known, the total flux through the boundaries in @eq-integral-conservation-law can be written as a discrete sum along each straight segment $A_sA_{s+1}$.
+
+$$
+\iint\limits_A \mathcal H\cdot\mathbf n\,\mathrm dA=\sum\limits_{s=1}^N\int_{A_s}^{A_{s+1}}\mathcal H\cdot\mathbf n\,\mathrm dA
+$$ {#eq-integral-law-total-flux-discretized}
+
+Traversing along the counter-clockwise direction is important as it enforces a consistent setup along the boundary where the interior cell state always lies on the left side of the segment. For any intercell boundary $s$ as shown in @fig-general-intercell-boundary, let $L$ and $R$ denote the interior and exterior cell states adjacent to $s$.
+
+![General 2D intercell boundary $s$ of a finite volume $V$](assets/general-cell-boundary-2d.png){#fig-general-intercell-boundary width=40% .lightbox}
+
+The boundary is angled along an arbitrary direction, given by the unit normal $\mathbf n_s$. This normal vector must be oriented such that it always points *outwards*. In practice, we choose the $x$ direction as the *reference direction* and evaluate all orientation angles $\theta_s$ with respect to this reference. The $\hat x$ and $\hat y$ directions are defined to be parallel and perpendicular respectively to the intercell boundary surface normal. The outward unit normal is
+
+$$
+\mathbf n_s=\begin{bmatrix}\cos\theta_s \\ \sin\theta_s\end{bmatrix}
+$$
+
+The total flux in @eq-integral-law-total-flux-discretized is
+
+$$
+\sum\limits_{s=1}^N\int_{A_s}^{A_{s+1}}\mathcal H\cdot\mathbf n_s\,\mathrm dA=\sum\limits_{s=1}^N\int_{A_s}^{A_{s+1}}\cos\theta_s\mathbf F(\mathbf U)+\sin\theta_s\mathbf G(\mathbf U)\,\mathrm dA
+$$
+
+If we make the assumption that $\mathbf U$ is constant across each cell, then the volumetric integral in @eq-integral-conservation-law can be rewritten as
+
+$$
+\frac {\mathrm d}{\mathrm dt}\iiint\limits_V \mathbf U\,\mathrm dV=|V|\frac {\mathrm d\mathbf U}{\mathrm dt}
+$$
+
+where $|V|$ denotes the volume of the cell. In 2D, the area is considered the "volume". Substituting into @eq-integral-conservation-law gives
+
+$$
+\frac {\mathrm d\mathbf U}{\mathrm dt}=-\frac 1{|V|}\sum\limits_{s=1}^N\int_{A_s}^{A_{s+1}}\cos\theta_s\mathbf F(\mathbf U)+\sin\theta_s\mathbf G(\mathbf U)\,\mathrm dA
+$$ {#eq-integral-conservation-law-discretized}
+
+We have managed to successfully discretize @eq-integral-conservation-law for use on a finite grid. The only issue lies in how $\mathbf F(\mathbf U)$ and $\mathbf G(\mathbf U)$ are to be calculated. There are many different schemes available that can be used to compute $\mathbf F(\mathbf U)$ and $\mathbf G(\mathbf U)$. In general though, to achieve a highly accurate numerical simulation, the values of $\mathbf U$ at the cell interfaces must be calculated in a more specific manner. That is, one cannot simply assume the cell interface $\mathbf U$ is the same as the cell center $\mathbf U$.
+
+::: {.callout-important title="Cell Centered Finite Volume Method"}
+
+We assume that the discrete values of $\mathbf U$ are cell averages that are constant across each time step. For most finite volume applications, we assign this averaged value of $\mathbf U$ to the center of each cell. This method is called the *cell centered* finite volume method.
+
+:::
+
+An issue with the way @eq-integral-conservation-law-discretized is defined is in the choice of coordinate system. So far, we have assumed the intercell boundary is oriented perfectly to a global Cartesian coordinate system. However, this may not always be the case, as the choice of definition for a coordinate system is arbitrary. We can circumvent this by applying the property of *rotational invariance* of the governing equation to show that X. Recall that from the property of rotational invarnace, we concluded that
+
+$$
+\cos\theta_s\,\mathbf F(\mathbf U)+\sin\theta_s\,\mathbf G(\mathbf U)=\mathbf T_s^{-1}\mathbf F(\mathbf T_s\mathbf U)
+$$ {#eq-rotational-invariance-property}
+
+where $\mathbf T_s\equiv\mathbf T(\theta_s)$ is the rotation matrix and $\mathbf T_s^{-1}$ is its inverse.
+
+$$
+\mathbf T_s=\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \cos\theta_s & \sin\theta_s & 0 \\
+0 & -\sin\theta_s & \cos\theta_s & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}\qquad\qquad
+\mathbf T_s^{-1}=\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \cos\theta_s & -\sin\theta_s & 0 \\
+0 & \sin\theta_s & \cos\theta_s & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$ {#eq-rotation-matrix-inverse}
+
+We once again define $\hat{\mathbf U}\equiv\mathbf T_s\mathbf U$ to be the vector of *rotated* conserved variables obtained by multiplying $\mathbf U$ by the rotation matrix $\mathbf T_s$. This results in the new transformed coordinate system $\hat x-\hat y$ as shown in @fig-general-intercell-boundary. The coordinate $\hat x$ is parallel to the intercell boundary normal and $\hat y$ is lies in the plane of the boundary. Using @eq-rotational-invariance-property, @eq-integral-conservation-law-discretized now becomes
+
+$$
+\frac {\mathrm d\mathbf U}{\mathrm dt}=-\frac 1{|V|}\sum\limits_{s=1}^N\int_{A_s}^{A_{s+1}}\mathbf T_s^{-1}\mathbf F(\mathbf T_s\mathbf U)\,\mathrm dA
+$$ {#eq-integral-conservation-law-discretized-rotational-invariance}
+
+Apart from what was assumed in @eq-integral-conservation-law-discretized, where the cell state $\mathbf U$ is the average and constant across $V$, no additional numerical approximations or assumptions have been made. The form of @eq-integral-conservation-law-discretized-rotational-invariance is convenient as in the rotated frame $\hat x-\hat y$, the problem is effectively one-dimensional.
+
+$$
+\hat{\mathbf U}_t+\hat{\mathbf F}_{\hat x}=0
+$$
+
+where $\hat{\mathbf F}=\mathbf F(\hat{\mathbf U})$ is the augmented flux in the $\hat x$ direction. This augmented 1D system is identical to the split multi-dimensional systems in Cartesian coordinates discussed in Chapter 3 and we may apply the 1D numerical flux schemes shown in the previous chapters to compute $\hat{\mathbf F}$.
+
+With the unknown fluxes resolved, we can approximate the quantity as being constant across the entire length of $s$. That is, the integral across $A_sA_{s+1}$ now becomes
+
+$$
+\int_{A_s}^{A_{s+1}}\mathbf T_s^{-1}\mathbf F(\mathbf T_s\mathbf U)\,\mathrm dA\approx\mathcal L_s\mathbf T_s^{-1}\hat{\mathbf F}_s
+$$
+
+where $\mathcal L_s$ is the length of the segment $A_sA_{s+1}$. Our discretized conservation law from @eq-integral-conservation-law-discretized-rotational-invariance is now
+
+$$
+\frac {\mathrm d\mathbf U}{\mathbf dt}=-\frac 1{|V|}\sum\limits_{s=1}^N\mathcal L_s\mathbf T_s^{-1}\hat{\mathbf F}_s
+$$ {#eq-integral-conservation-law-discretized-final-spatial}
+
+The time derivative $\frac {\mathrm d\mathbf U}{\mathbf dt}$ can be approximated with the simple forward Euler approximation. For a 2D domain like that of @fig-structured-mesh-cell-2d, the volume $V$ is a cell labeled $I_{i,j}$ with area $|I_{i,j}|$. Therefore, the fully discrete scheme for a structured mesh is
+
+$$
+\boxed{\mathbf U_{i,j}^{n+1}=\mathbf U_{i,j}^n-\frac {\Delta t}{|I_{i,j}|}\sum\limits_{s=1}^N\mathcal L_s\mathbf T_s^{-1}\hat{\mathbf F}_s}
+$$ {#eq-integral-conservation-law-discretized-final-form}
+
+### Computing Lengths, Normals, and Areas
+
+The lengths, outward unit normal components, and areas of each finite volume cell must still be computed in @eq-integral-conservation-law-discretized-final-form. From the diagram of the quadrilateral $V$ in @fig-quadrilateral-cell-2d, if we assume the coordinates of vertex $A_s$ are $(x_s, y_s)$ and known, then define the change in $x$ and $y$ as
+
+$$
+\begin{aligned}
+\Delta x_s & =x_{s+1}-x_s \\
+\Delta y_s & =y_{s+1}-y_s
+\end{aligned}
+$$
+
+The length of side $s$ is then given by the Pythagorean theorem.
+
+$$
+\mathcal L_s=\sqrt{\Delta x_s^2+\Delta y_s^2}
+$$ {#eq-side-length-2d}
+
+The components of the outward unit normal vector $\mathbf n_s$ can be computed as well from $\Delta x_s$, $\Delta y_s$, and $\mathcal L_s$.
+
+$$
+\begin{aligned}
+\cos\theta_s & =\frac {\Delta y_s}{\mathcal L_s} \\
+\sin\theta_s & =-\frac {\Delta x_s}{\mathcal L_s}
+\end{aligned}
+$$ {#eq-outward-unit-normal-components-2d}
+
+By the shoelace formula, the area of the quadrilateral $V$ in @fig-quadrilateral-cell-2d is
+
+$$
+|V|=\frac 12\left|(x_3-x_1)(y_4-y_2)-(y_3-y_1)(x_4-x_2)\right|
+$$ {#eq-cell-volume-2d}

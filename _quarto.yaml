@@ -62,6 +62,10 @@ website:
               contents:
                 - text: Chapter 3. Properties of the Euler Equations
                   href: knowledge-base/engineering/cfd/riemann-solvers-numerical-methods/3-properties-euler-equations.qmd
+                - text: Chapter 6. Godunov's Method for Nonlinear Systems
+                  href: knowledge-base/engineering/cfd/riemann-solvers-numerical-methods/6-godunov-method-nonlinear-systems.qmd
+                - text: Chapter 16. Methods for Multi-Dimensional PDEs
+                  href: knowledge-base/engineering/cfd/riemann-solvers-numerical-methods/16-methods-multi-dimensional-pdes.qmd
     - id: math
       style: floating
       collapse-level: 1

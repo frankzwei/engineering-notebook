@@ -4,7 +4,7 @@ format:
   html:
     other-links:
       - text: Toro (2009)
-        href: "resource:toro-2009"
+        href: "resource:toro-2009#page=109"
         icon: file-pdf
 ---
 
@@ -622,3 +622,37 @@ We have sufficiently satisfied the condition required for hyperbolicity per @def
 
 ### Characteristic Fields
 
+With the eigenstructure of @eq-euler-equation-2d-conservative known, we can analyze the characteristic field. The directions that these characteristics propagate along are given by the eigenvalues in @eq-eigenvalues-jacobian-2d-f-flux; that is, $\frac {\mathrm dx}{\mathrm dt}=\lambda_i$. Depending on the values the characteristics take, they may be rarefaction waves, shock waves, or contact discontinuities.
+
+::: {#prp-types-of-characteristic-fields}
+
+For $i=1$ and $i=4$, the $\mathbf K^{(i)}(\mathbf U)$ characteristic fields are genuinely nonlinear, whereas for $i=2$ and $i=3$, they are linearly degenerate.
+
+:::
+
+::: {.proof}
+
+For $i=2$ and $i=3$, we can show $\mathbf K^{(i)}(\mathbf U)$ is linearly degenerate by showing X. Since
+
+$$
+\nabla\lambda_2=\nabla\lambda_3=\begin{bmatrix}-\frac u{\rho} & \frac 1{\rho} & 0 & 0\end{bmatrix}
+$$
+
+then
+
+$$
+\nabla\lambda_2\cdot\mathbf K^{(2)}(\mathbf U)=\nabla\lambda_3\cdot\mathbf K^{(3)}(\mathbf U)=0
+$$
+
+and therefore, the $2$ and $3$ characteristic fields are linearly degenerate. For the $i=1$ and $i=4$ fields, we can prove that they are genuinely nonlinear by showing that
+
+$$
+\begin{aligned}
+\nabla\lambda_1\cdot\mathbf K^{(1)}(\mathbf U) & =-\frac {(\gamma+1)a}{2\rho}\neq0 \\
+\nabla\lambda_4\cdot\mathbf K^{(4)}(\mathbf U) & =\frac {(\gamma+1)a}{2\rho}\neq0
+\end{aligned}
+$$
+
+:::
+
+For the Riemann problem, we can show that the genuinely nonlinear characteristic fields of $1$ and $4$ will either be *rarefaction* or *shock* waves, the $2$ characteristic field is a contact discontinuity, and the $3$ field is a shear wave. Across both the $2$ and $3$ waves, both pressure $p$ and normal velocity component $u$ are constant. Since the $2$ field is associated with a contact discontinuity, density is discontinuous across it. And since the $3$ field is associated with a shear wave, tangential velocity component is discontinuous across it.
