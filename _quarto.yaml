@@ -143,6 +143,7 @@ format:
     css: styles.css
     toc: true
     html-math-method: katex
+    tbl-cap-location: bottom
 
 filters:
     - quarto

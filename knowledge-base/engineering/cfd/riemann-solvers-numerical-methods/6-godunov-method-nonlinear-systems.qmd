@@ -8,6 +8,75 @@ format:
         icon: file-pdf
 ---
 
+# Basis of Godunov's Method
+
+Consider the initial boundary value problem for a nonlinear hyperbolic system across the spatial domain $x\in[0, L]$.
+
+$$
+\begin{cases}
+\mathbf U_t+\mathbf F(\mathbf U)_x=0 \\
+\mathbf U(x, 0)=\mathbf U^{(0)}(x) \\
+\mathbf U(0, t)=\mathbf U_l(t),\,\mathbf U(L, t)=\mathbf U_r(t)
+\end{cases}
+$$ {#eq-nonlinear-hyperbolic-ibvp}
+
+Here, $\mathbf U(x, t)$ is a vector of conserved variables, $\mathbf F(\mathbf U)$ is a vector of inviscid fluxes, and $\mathbf U^{(0)}(x)$ is the initial condition. To make the problem is well defined, we assume the solution to @eq-nonlinear-hyperbolic-ibvp exists. Since solutions to hyperbolic PDEs may produce shocks, where spatial derivatives are undefined, we use the integral form of the conservation law.
+
+$$
+\int_{x_1}^{x_2}\mathbf U(x, t_2)\,\mathrm dx=\int_{x_1}^{x_2}\mathbf U(x, t_1)\,\mathrm dx+\int_{t_1}^{t_2}\mathbf F(\mathbf U(x_1, t))\,\mathrm dt-\int_{t_1}^{t_2}\mathbf F(\mathbf U(x_2, t))\,\mathrm dt
+$$ {#eq-integral-conservation-law}
+
+The control volume is defined to be $[x_1, x_2]\times[t_1, t_2]$. Discretize this control volume into $M$ finite volumes or intervals, $I_i=\left[x_{i-\frac 12}, x_{i+\frac 12}\right]$ of constant size $\Delta x=x_{i+\frac 12}-x_{i-\frac 12}=\frac LM$ for $1\leq i\leq M$. The $\Delta x$ is our spatial discretization step. For an arbitrary cell $I_i$, the location of the cell center is
+
+$$
+x_i=\left(i-\frac 12\right)\Delta x
+$$
+
+and the intercell boundaries are
+
+$$
+\begin{aligned}
+x_{i-\frac 12} & =(i-1)\Delta x \\
+x_{i+\frac 12} & =i\Delta x
+\end{aligned}
+$$
+
+Discretizing the time interval is usually done in time steps $\Delta t$ up until some finite end time $T$ where we are interested in seeing how $\mathbf U(x, t)$ evolves between $0\leq t\leq T$. Godunov's method treats the solution at the $n$th time level as the initial condition and solves @eq-nonlinear-hyperbolic-ibvp to evolve $\mathbf U_i^n(x, t)$ into the $n+1$ time level.
+
+![Constant piecewise reconstruction of the distribution of data at the $n$th time level for a single component of the conserved quantity vector $\mathbf U$](assets/godunov-method-piecewise-reconstruction.png){#fig-godunov-method-piecewise-reconstruction width=50% .lightbox}
+
+Given the general initial data $\tilde{\mathbf U}(x, t^n)$, Godunov's method reconstructs the continuous distribution using data that is piecewise constant throughout the respective cell. The constant value within each cell is determined by computing the integral average of $\tilde{\mathbf U}(x, t^n)$ within $I_i=\left[x_{i-\frac 12}, x_{i+\frac 12}\right]$.
+
+$$
+\mathbf U_i^n=\frac 1{\Delta x}\int_{x_{i-\frac 12}}^{x_{i+\frac 12}}\tilde{\mathbf U}(x, t^n)\,\mathrm dx
+$$ {#eq-constant-cell-average}
+
+For each cell, the desired piecewise constant distribution $\mathbf U(x, t^n)$ is
+
+$$
+\mathbf U(x, t^n)=\mathbf U_i^n
+$$ {#eq-modified-data-distribution}
+
+After establishing the piecewise constant distribution of data, we solve @eq-nonlinear-hyperbolic-ibvp with the modified initial data given in @eq-modified-data-distribution. This generates local Riemann problems at each cell interface. If we define $x=0$ to be the local $x_{i+\frac 12}$ cell interface, then the Riemann problem becomes $\operatorname{RP}(\mathbf U_i^n, \mathbf U_{i+1}^n)$. As derived in Chapter 4, the solution to the Riemann problem with the Euler equations is a similarity solution that depends on the local coordinates $(\overline x, \overline t)$. Denote $\mathbf U_{i+\frac 12}(\overline x/\overline t)$ to be the solution to the local Riemann problem. Since there are two cell interfaces, there are two Riemann problems that must be solved for each cell: $\operatorname{RP}(\mathbf U_{i-1}^n, \mathbf U_i^n)$ and $\operatorname{RP}(\mathbf U_i^n, \mathbf U_{i+1}^n)$.
+
+![The typical wave patterns that emerge from solutions to the local Riemann problem at intercell boundaries $i\pm\frac 12$. There are three characteristic waves corresponding to the three eigenvalues. The left and right waves will either be shock waves or rarefaction waves; the middle wave will always be a contact discontinuity.](assets/godunov-scheme-riemann-problems.png){#fig-godunov-scheme-riemann-problem width=50% .lightbox}
+
+We require the waves from the left and right boundaries to not interact. This is restricted by choosing a sufficiently small time step $\Delta t$ where characteristics from each boundary remain single-valued. The global solution in $0\leq x\leq L$ and $t^n\leq t\leq t^{n+1}$ is defined as
+
+$$
+\tilde{\mathbf U}(x, t)=\mathbf U_{i+\frac 12}\left(\frac {\overline x}{\overline t}\right)\qquad\qquad\qquad x\in\left[x_i, x_{i+1}\right]
+$$
+
+The change between local and global coordinates is given by
+
+$$
+\begin{aligned}
+\overline x & =x-x_{i+\frac 12} &&& \overline t & =t-t^n \\
+x & \in\left[x_i, x_{i+1}\right] &&& t & \in\left[t^n, t^{n+1}\right] \\
+\overline x & \in\left[-\frac {\Delta x}2, \frac {\Delta x}2\right] &&& \overline t & \in\left[0, \Delta t\right]
+\end{aligned}
+$$ {#eq-local-global-coordinates-conversion}
+
 # The Godunov Scheme
 
 There are two versions of Godunov's method that vary on implementation. In practice, the second version is implemented as we will see why later on. For completeness, the first version of the Godunov scheme is included. This version computes the cell average value of the conservative quantity vector, $\mathbf U_i^{n+1}$, at the next time step $t^{n+1}=t^n+\Delta t$ using
@@ -22,9 +91,9 @@ In order for us to use @eq-godunov-scheme-first-version and perform the averagin
 
 $$
 \Delta t\leq\frac {\Delta x}{2S_{\mathrm{max}}^n}
-$$ {#eq-godunov-scheme-time-step-restriction}
+$$ {#eq-godunov-scheme-first-version-dt-restriction}
 
-where $S_{\mathrm{max}}^n$ denotes the maximum *wave velocity* present throughout the domain at time $t^n$. If @eq-godunov-scheme-time-step-restriction is satisfied, then only the two Riemann problem solutions at the $x_{i\pm\frac 12}$ boundary affect the solution in $I_i$. This can be seen graphically in @fig-godunov-scheme-riemann-problems.
+where $S_{\mathrm{max}}^n$ denotes the maximum *wave velocity* present throughout the domain at time $t^n$. If @eq-godunov-scheme-first-version-dt-restriction is satisfied, then only the two Riemann problem solutions at the $x_{i\pm\frac 12}$ boundary affect the solution in $I_i$. This can be seen graphically in @fig-godunov-scheme-riemann-problems.
 
 ![The Godunov scheme applied to cell $I_i$ with local Riemann problem solutions at the $x_{i\pm\frac 12}$ boundaries for a single $\Delta t$](assets/godunov-scheme-riemann-problems.png){#fig-godunov-scheme-riemann-problems width=40% .lightbox}
 
@@ -34,14 +103,141 @@ $$
 \mathbf U_i^{n+1}=\frac 1{\Delta x}\int_0^{\frac 12\Delta x}\mathbf U_{i-\frac 12}\left(\frac x{\Delta t}\right)\,\mathrm dx+\frac 1{\Delta x}\int_{-\frac 12\Delta x}^0\mathbf U_{i+\frac 12}\left(\frac x{\Delta t}\right)\,\mathrm dx
 $$ {#eq-godunov-scheme-first-version-integral}
 
-::: {.callout-important title="Practicality of the First Version of the Godunov Scheme"}
+::: {.callout-important title="Practicality of the 1^st^ Version of the Godunov Method"}
 
 There are two main drawbacks with @eq-godunov-scheme-first-version-integral.
 
-1. The CFL-like condition in @eq-godunov-scheme-time-step-restriction for limiting the maximum $\Delta t$ allowed can be computationally restrictive and result in very small time steps. This prolongs both computation time and effort needed to resolve the fluxes across each cell interface.
+1. The CFL-like condition in @eq-godunov-scheme-first-version-dt-restriction for limiting the maximum $\Delta t$ allowed can be computationally restrictive and result in very small time steps. This prolongs both computation time and effort needed to resolve the fluxes across each cell interface.
 
 2. Numerically evaluating the integrals in @eq-godunov-scheme-first-version-integral is certainly possible, but can be incredibly tedious depending on the type of problem present. Moreover, depending on the type of wave present, such as a rarefaction wave, the scheme may grow in complexity.
 
-For these two reasons, engineers typically resort to the second version of Godunov's scheme for implementation.
+For these two reasons, in practice, the second version of the Godunov method is more attractive for implementation.
 
 :::
+
+::: {#prp-godunov-scheme-second-version}
+
+The second version of the Godunov method in conservative form is
+
+$$
+\mathbf U_i^{n+1}=\mathbf U_i^n+\frac {\Delta t}{\Delta x}\left(\mathbf F_{i-\frac 12}-\mathbf F_{i+\frac 12}\right)
+$$ {#eq-godunov-scheme-second-version}
+
+The numerical flux at the intercell boundary is given by
+
+$$
+\mathbf F_{i+\frac 12}=\mathbf F\left(\mathbf U_{i+\frac 12}(0)\right)
+$$ {#eq-intercell-boundary-numerical-flux}
+
+We require $\Delta t$ to satisfy the CFL-like condition
+
+$$
+\Delta t\leq\frac {\Delta x}{S_{\mathrm{max}}^n}
+$$ {#eq-godunov-scheme-second-version-dt-restriction}
+
+:::
+
+::: {.proof}
+
+Apply the integral form of the conservation law to the control volume $[x_1, x_2]\times[t_1, t_2]$ where $x_1=x_{i-\frac 12}$, $x_2=x_{i+\frac 12}$, $t_1=t^n$, and $t_2=t^{n+1}$.
+
+$$
+\int_{x-\frac 12}^{x_{i+\frac 12}}\tilde{\mathbf U}(x, t^{n+1})\,\mathrm dx=\int_{x-\frac 12}^{x_{i+\frac 12}}\tilde{\mathbf U}(x, t^n)\,\mathrm dx+\int_{t^n}^{t^{n+1}}\mathbf F\left(\tilde{\mathbf U}\left(x_{i-\frac 12}, t\right)\right)\,\mathrm dt-\int_{t^n}^{t^{n+1}}\mathbf F\left(\tilde{\mathbf U}\left(x_{i+\frac 12}, t\right)\right)\,\mathrm dt
+$$ {#eq-integral-conservation-law-applied}
+
+:::
+
+::: {.callout-important title="Practicality of the 2^nd^ Version of the Godunov Method"}
+
+- The CFL condition in @eq-godunov-scheme-second-version-dt-restriction for restricting the maximum allowed $\Delta t$ is more geneous than @eq-godunov-scheme-first-version-dt-restriction. We have effectively doubled the maximum allowed $\Delta t$ between the two methods! A larger time step results in a more efficient time-marching scheme and reduced numerical effort. A wave is allowed to propagate a complete cell length, $\Delta x$, at max within a time $\Delta t$.
+
+- The time step condition in @eq-godunov-scheme-second-version-dt-restriction is valid even if the waves intersect within $I_i$ as we assume no wave acceleration takes place from interacting waves. This is a kind of linearity assumption.
+
+In terms of implementation, @prp-godunov-scheme-second-version is preferred.
+
+:::
+
+# Godunov's Method for the Euler Equations
+
+Within the context of the unsteady 1D Euler equations, the goal is to compute $\mathbf F_{i\pm\frac 12}$ in @eq-godunov-scheme-second-version to march the data $\mathbf U_i^n$ in time to compute $\mathbf U_i$ at the next time level.
+
+## Evaluating the Intercell Fluxes
+
+Consider the general cell interface $x_{i+\frac 12}$. To compute $\mathbf F_{i+\frac 12}$ using @eq-intercell-boundary-numerical-flux, we must solve the Riemann problem with $\mathbf U_i^n$ and $\mathbf U_i^{n+1}$ as the left and right cell states respectively. This gives $\mathbf U_{i+\frac 12}(x/t)$, which we can then evaluate at $S=x/t=0$ to determine $\mathbf U_{i+\frac 12}(0)$. In practice though, we solve the Riemann problem using the vector of primitive quantities $\mathbf W_{i+\frac 12}$ instead of conserved quantities $\mathbf U_{i+\frac 12}$, but conversion between the two is straightforward. Evaluating $\mathbf W_{i+\frac 12}(x/t)$ at $S=x/t$, called *sampling*, requires identifying which of the ten possible wave patterns occur at the intercell boundary. There is, unfortunately, no short cut that can be used to determine this pre-emptively; we must investigate all ten wave patterns.
+
+The difficulty lies in determining the possible wave structures for each characteristic. As mentioned in Chapter 3, the $1$ and $3$ waves can either be a rarefaction wave or shock wave. Only the $2$ wave is known before any calculations, as it must be a contact discontinuity in the 1D case. The possible wave patterns are shown in @fig-godunov-method-euler-equations-wave-patterns below.
+
+![All possible wave patterns of the Euler equations when evaluating the intercell flux. The $(a)$ figures show a positive particle speed between the $u\pm a$ characteristic fields, whereas the $b$ figures show a negative one.](assets/godunov-method-euler-equations-wave-patterns.png){#fig-godunov-method-euler-equations-wave-patterns width=40% .lightbox}
+
+By convention, a single thick ray identifies a shock, a dashed line identifies a contact discontinuity, a fan of solid lines indicates a rarefaction wave, and a pair of solid lines indicates a wave of unknown character. Only the $1$ or $3$ waves can potentially be represented by a pair of solid lines; the $2$ wave will *always* be a dashed line. There are two general cases to consider, as shown in @fig-godunov-method-euler-equations-wave-patterns. Case $(a)$ corresponds to a positive particle speed in the star region, $u_*\geq0$, and $(b)$ is for a negative particle speed, $u_*\geq0$. The term **star region** refers to the region between the $1$ and $3$ waves.
+
+As an example, let's consider the case where $u_*\geq0$. To compute $\mathbf W_{i+\frac 12}(0)$, we must identify the character of the left wave. This can be a shock wave, as shown in $(a1)$ and $(a2)$; or a rarefaction wave, as shown in $(a3)$, $(a4)$, and $(a5)$. If the left wave is a shock, we must compute $\mathbf W_{*\mathrm L}$ between the left wave and the contact discontinuity using the appropriate shock relations mentioned in Chapter 4. Then we can compute the shock speed $S_{\mathrm L}$ using the Rankine-Hugoniot condition and determine whether the flow is supersonic or subsonic. Since the left wave corresponds to $\lambda_1=u-a$, if $S_{\mathrm L}>0$, then $u>a$ and the flow must be *supersonic*. And if $S_{\mathrm L}<0$, the flow must be *subsonic*.
+
+$$
+\mathbf W_{i+\frac 12}(0)=\begin{cases}
+\mathbf W_{\mathrm L} & \qquad S_{\mathrm L}\geq0 \\
+\mathbf W_{*\mathrm L} & \qquad S_{\mathrm L}\leq0
+\end{cases}
+$$
+
+The remaining cases for Case A and Case B can be determined in a similar manner. @tbl-godunov-flux-wave-patterns summarizes the value of $\mathbf W_{i+\frac 12}(0)$ for evaluating the Godunov flux.
+
+::: {#tbl-godunov-flux-wave-patterns .list-table .closed-table header-rows=1 aligns="c,c,c"}
+
+The value of $\mathbf W_{i+\frac 12}(0)$ required for evaluating the Godunov flux for all ten possible wave patterns in the solution to the Riemann problem.
+
+- - Case
+  - $u_*>0$
+  - $u_*<0$
+
+- - $1$
+  - $\mathbf W_{\mathrm L}$
+  - $\mathbf W_{\mathrm R}$
+
+- - $2$
+  - $\mathbf W_{*\mathrm L}$
+  - $\mathbf W_{*\mathrm R}$
+
+- - $3$
+  - $\mathbf W_{\mathrm L}$
+  - $\mathbf W_{\mathrm R}$
+
+- - $4$
+  - $\mathbf W_{*\mathrm L}$
+  - $\mathbf W_{*\mathrm R}$
+
+- - $5$
+  - $\mathbf W_{\mathrm{Lfan}}$
+  - $\mathbf W_{\mathrm{Rfan}}$
+
+:::
+
+With $\mathbf W_{i+\frac 12}(0)$ known, @eq-intercell-boundary-numerical-flux becomes
+
+$$
+\mathbf F_{i+\frac 12}=\mathbf F\left(\mathbf W_{i+\frac 12}(0)\right)
+$$
+
+## Time Step Size
+
+So far, we have determined how to compute the intercell flux using @eq-intercell-boundary-numerical-flux. With the inviscid fluxes known, we can compute $\mathbf U_i^{n+1}$ using the discretized form of the conservation law. However, in addition to the fluxes, @eq-godunov-scheme-second-version also depends on $\Delta x$ and $\Delta t$. The spatial discretization step is chosen to achieve a desired accuracy or is restricted by available computing. The time step size is determined from @eq-godunov-scheme-second-version-dt-restriction. For additional stability, we apply the CFL coefficient
+
+$$
+\Delta t=\frac {C_{\mathrm{cfl}}\Delta x}{S_{\mathrm{max}}^n}
+$$ {#eq-godunov-scheme-second-version-dt-restriction-cfl}
+
+and require $0< C_{\mathrm{cfl}}\leq1$. The closer $C_{\mathrm{cfl}}$ is to one, the more efficient the time marching. Since $S_{\mathrm{max}}^n$ is the maximum wave speed present throughout the entire domain at the $n$th time level, there is no wave in the domain that travels a distance greater than $\Delta x$ within time $\Delta t$. There are many different ways of estimating $S_{\mathrm{max}}^n$ as shown in Chapter 5. For the unsteady 1D Euler equations, a good approximation is
+
+$$
+S_{\mathrm{max}}^n=\max\limits_i\left\{\left|S_{i+\frac 12}^{\mathrm L}\right|, \left|S_{i+\frac 12}^{\mathrm R}\right|\right\}
+$$ {#eq-s-max-1d}
+
+for $0\leq i\leq M$. In @eq-s-max-1d, $S_{i+\frac 12}^{\mathrm L}$ and $S_{i+\frac 12}^{\mathrm R}$ are the two wave speeds of the left and right nonlinear waves present in the solution to the Riemann problem $\operatorname{RP}(\mathbf U_i^n, \mathbf U_{i+1}^n)$. The fastest waves in the solution to the Riemann problems are the nonlinear left and right waves, which can be either shocks or rarefaction waves. If $S_{i+\frac 12}$ is a rarefaction wave, use the speed of the head. If it is a shock, then use the shock speed per the Rankine-Hugoniot condition. Note that in choosing the wave speeds, if the cell occurs at the boundary, those wave speeds must also be included as they may generate large wave speeds. For higher dimensions, @eq-s-max-1d should not be used. Instead, prefer @eq-s-max-multi-dimensional.
+
+$$
+S_{\mathrm{max}}^n=\max\limits_i\left\{\left|u_i^n\right|+a_i^n\right\}
+$$ {#eq-s-max-multi-dimensional}
+
+Only the local fluid velocity $u_i^n$ and speed of sound $a_i^n$ are needed for @eq-s-max-multi-dimensional. In some cases, however, @eq-s-max-multi-dimensional may underestimate $S_{\mathrm{max}}^n$. For example, in a shock tube with stationary flow as the initial condition, $u_i^0=0$ and the only contribution to $S_{\mathrm{max}}^n$ is $a_i^n$. This is problematic since underestimating $S_{\mathrm{max}}^n$ may result in a choice of $\Delta t$ that is too large per @eq-godunov-scheme-second-version-dt-restriction-cfl. Instabilities may develop from this erroneous choice of $\Delta t$ that can prolong convergence or result in divergence.
+
+One solution to circumvent this is to carefully choose $C_{\mathrm{cfl}}$ in @eq-s-max-1d. If $S_{\mathrm{max}}^n$ can be computed with confidence, then $C_{\mathrm{cfl}}=1$. For most practical applications, choose $C_{\mathrm{cfl}}=0.90$. If using @eq-s-max-multi-dimensional, for instance, use a more conservative value of $C_{\mathrm{cfl}}$.

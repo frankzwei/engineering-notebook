@@ -196,7 +196,7 @@ Substitute $\frac {u_2}{u_1}$ and $\frac {u_3}{u_1}$ ratios above into each elem
 
 :::
 
-Sometimes, it is convenient to express @eq-jacobian-matrix-conservative-cpg in terms of the total specific enthalpy $H$, which is related to the specific enthalpy $h$. The term "total" here is synonymous with "stagnation".
+Sometimes, it is convenient to express @eq-jacobian-matrix-conservative-cpg in terms of the total enthalpy per unit volume $H$, which is related to the specific enthalpy $h$. The term "total" here is synonymous with "stagnation".
 
 $$
 H=h+\frac 12u^2=\frac E{\rho}+\frac p{\rho}
@@ -458,34 +458,30 @@ $$ {#eq-eigenvalues-jacobian-2d-f-flux}
 The corresponding right eigenvalues are
 
 $$
-\begin{aligned}
-\mathbf K^{(1)} & =\begin{bmatrix}
+\mathbf K^{(1)}=\begin{bmatrix}
 1 \\
 u-a \\
 v \\
 H-au
-\end{bmatrix}
-&
-\mathbf K^{(2)} & =\begin{bmatrix}
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(2)}=\begin{bmatrix}
 1 \\
 u \\
 v \\
 \frac 12\mathbf V^2
-\end{bmatrix} \\[1em]
-\mathbf K^{(3)} & =\begin{bmatrix}
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(3)}=\begin{bmatrix}
 0 \\
 0 \\
 1 \\
 v
-\end{bmatrix}
-&
-\mathbf K^{(4)} & =\begin{bmatrix}
+\end{bmatrix}\qquad\qquad
+\mathbf K^{(4)}=\begin{bmatrix}
 1 \\
 u+a \\
 v \\
 H+ua
 \end{bmatrix}
-\end{aligned}
 $$ {#eq-right-eigenvectors-jacobian-2d-f-flux}
 
 :::
