@@ -1,0 +1,277 @@
+---
+title: HLL and HLLC Riemann Solvers
+format:
+  html:
+    other-links:
+      - text: Toro (2009)
+        href: "resource:toro-2009#pages=334"
+        icon: file-pdf
+---
+
+# The Riemann Problem
+
+To set the stage, it is helpful to give a quick recap of the Riemann problem and how HLL or HLLC Riemann solvers are used. Recall that at a fundamental level, the goal is to numerically solve the general initial boundary value problem (IBVP) within the domain $x\in[0, L]$.
+
+$$
+\begin{cases}
+\mathbf U_t+\mathbf F(\mathbf U)_x=0 \\
+\mathbf U(x, 0)=\mathbf U^{(0)}(x) \\
+\mathbf U(0, t)=\mathbf U_l(t),\,\mathbf U(L, t)=\mathbf U_r(t)
+\end{cases}
+$$ {#eq-general-ibvp-problem}
+
+Here, we specify Dirichlet boundary conditions where $\mathbf U$ at the end points is known. We can also apply Neumann or Robin boundary conditions (or even a combination of them) instead. In most cases though, the value of $\mathbf U$ is known at the boundary, so a Dirichlet boundary condition is used. In practice, we use the 2^nd^ version of Godunov's method; see Chapter 6 to see why.
+
+$$
+\mathbf U_i^{n+1}=\mathbf U_i^n-\frac {\Delta t}{\Delta x}\left(\mathbf F_{i-\frac 12}-\mathbf F_{i+\frac 12}\right)
+$$ {#eq-godunov-method}
+
+The numerical flux $\mathbf F_{i+\frac 12}$ is yet to be determined.
+
+## The Godunov Flux
+
+The inviscid flux $\mathbf F_{i+\frac 12}$ is defined as the Godunov intercell numerical flux.
+
+$$
+\mathbf F_{i+\frac 12}=\mathbf F\left(\mathbf U_{i+\frac 12}(0)\right)
+$$ {#eq-godunov-intercell-flux}
+
+The vector $\mathbf U_{i+\frac 12}(0)$ is the exact similarity solution $\mathbf U_{i+\frac 12}(x/t)$ of the Riemann problem evaluated at $S=x/t=0$.
+
+$$
+\begin{aligned}
+& \mathbf U_t+\mathbf F(\mathbf U)_x=0 \\
+& \mathbf U(x, 0)=\begin{cases}
+\mathbf U_{\mathrm L} & x<0 \\
+\mathbf U_{\mathrm R} & x>0
+\end{cases}
+\end{aligned}
+$$ {#eq-local-riemann-problem-setup}
+
+For the time-dependent 3D form of the Euler equations, @fig-riemann-problem-solution-structure shows the structure of the exact solutions to @eq-local-riemann-problem-setup for only the $x$ direction.
+
+::: {layout-ncol=2}
+
+![The structure of the exact similarity solution to the Riemann problem for the unsteady 3D Euler equations. There are five wave families corresponding to the five eigenvalues: $\lambda_1=u-a$, $\lambda_{2,3,4}=u$, and $\lambda_5=u+a$](assets/riemann-problem-solution-structure.png){#fig-riemann-problem-solution-structure width=90% .lightbox}
+
+![The Riemann problem solution structure in a control volume of size $[x_{\mathrm L}, x_{\mathrm R}]\times[0, T]$ in the $x-t$ plane. The wave speeds $S_{\mathrm L}$ and $S_{\mathrm R}$ are the two fastest wave velocities in the solution](assets/riemann-problem-solution-control-volume.png){#fig-riemann-problem-solution-control-volume width=90% .lightbox}
+
+:::
+
+The vectors of conserved quantities and inviscid fluxes are
+
+$$
+\mathbf U=\begin{bmatrix}
+\rho \\ \rho u \\ \rho v \\ \rho w \\ E
+\end{bmatrix}\qquad\qquad
+\mathbf F=\begin{bmatrix}
+\rho u \\ \rho u^2+p \\ \rho uv \\ \rho uw \\ u(E+p)
+\end{bmatrix}
+$$ {#eq-riemann-problem-vectors-x-split}
+
+The piecewise constant initial data, $\mathbf U_{\mathrm L}$ and $\mathbf U_{\mathrm R}$, written in terms of primitive variables is
+
+$$
+\mathbf W_{\mathrm L}=\begin{bmatrix}
+\rho_{\mathrm L} \\ u_{\mathrm L} \\ v_{\mathrm L} \\ w_{\mathrm L} \\ p_{\mathrm L}
+\end{bmatrix}\qquad\qquad
+\mathbf W_{\mathrm R}=\begin{bmatrix}
+\rho_{\mathrm R} \\ u_{\mathrm R} \\ v_{\mathrm R} \\ w_{\mathrm R} \\ p_{\mathrm R}
+\end{bmatrix}
+$$ {#eq-piecewise-initial-data-primitive}
+
+Chapter 9 covered different ways of approximating $\mathbf U_{i+\frac 12}(x/t)$, which was then used to compute $\mathbf F_{i+\frac 12}$ using @eq-godunov-intercell-flux and derive an approximation for the Godunov method. In this chapter, we introduce ways to *directly approximate* $\mathbf F_{i+\frac 12}$ without necessarily computing $\mathbf U_{i+\frac 12}(x/t)$. This approach was first proposed by Harten, Lax, and van Leer in 1983.
+
+## Integral Relations
+
+Consider @fig-riemann-problem-solution-control-volume above where the solution wave structure is placed within the context of a control volume with size $[x_{\mathrm L}, x_{\mathrm R}]\times[0, T]$. Assume this control volume is sufficiently large such that
+
+$$
+x_{\mathrm L}\leq TS_{\mathrm L}\qquad\qquad x_{\mathrm R}\geq TS_{\mathrm R}
+$$ {#eq-control-volume-large-constraint}
+
+where $S_{\mathrm L}$ and $S_{\mathrm R}$ are the fastest signal velocities perturbing from the initial data states $\mathbf U_{\mathrm L}$ and $\mathbf U_{\mathrm R}$ respectively. We also require a finite end time such that $T>0$. The inequalities in @eq-control-volume-large-constraint essentially mean the the wave structure is contained within the bounds of the control volume and do not interfere with neighboring wave structures. Integrate the PDE in @eq-local-riemann-problem-setup across $x_{\mathrm L}\leq x\leq x_{\mathrm R}$ and $0\leq t\leq T$. A slight re-arranging to isolate $\mathbf U(x, T)$ results in
+
+$$
+\int_{x_{\mathrm L}}^{x_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx=\int_{x_{\mathrm L}}^{x_{\mathrm R}}\mathbf U(x, 0)\,\mathrm dx+\int_0^T\mathbf F(\mathbf U(x_{\mathrm L}, t))\,\mathrm dt-\int_0^T\mathbf F(\mathbf U(x_R, t))\,\mathrm dt
+$$ {#eq-integral-conservation-law-control-volume}
+
+Evaluate the right-hand side of @eq-integral-conservation-law-control-volume by recalling that $\mathbf F(\mathbf U)$ is constant across the vertical sides of the control volume.
+
+$$
+\int_{x_{\mathrm L}}^{x_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx=x_{\mathbf R}\mathbf U_{\mathrm R}-x_{\mathrm L}\mathbf U_{\mathrm L}+T\left(\mathbf F_{\mathrm L}-\mathbf F_{\mathrm R}\right)
+$$ {#eq-consistency-condition}
+
+We denote $\mathbf F_{\mathrm K}=\mathbf F(\mathbf U_{\mathrm K})$ where $\mathrm K=\mathrm L$ or $\mathrm K=\mathrm R$. The integral relation in @eq-consistency-condition is called the **consistency condition**.
+
+As shown in @fig-riemann-problem-solution-control-volume, there are three "regions" when traversing the $x$ direction. They are $x\in[x_{\mathrm L}, TS_{\mathrm L}]$, $x\in[TS_{\mathrm L}, TS_{\mathrm R}]$, and $x\in[TS_{\mathrm R}, x_{\mathrm R}]$. We can further simplify the left-hand side of @eq-consistency-condition by splitting up the integral into three separate ones and evaluate the first and last integrals separately.
+
+$$
+\begin{aligned}
+\int_{x_{\mathrm L}}^{x_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx & =\int_{x_{\mathrm L}}^{TS_{\mathrm L}}\mathbf U(x, T)\,\mathrm dx+\int_{TS_{\mathrm L}}^{TS_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx+\int_{TS_{\mathrm R}}^{x_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx \\
+& =(TS_{\mathrm L}-x_{\mathrm L})\mathbf U_{\mathrm L}+\int_{TS_{\mathrm L}}^{TS_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx+(x_{\mathrm R}-TS_{\mathrm R})\mathbf U_{\mathrm R}
+\end{aligned}
+$$ {#eq-conserved-vector-spatial-integral}
+
+Comparing @eq-conserved-vector-spatial-integral and @eq-consistency-condition, the integral average of the exact solution to the Riemann problem between the fastest signals at time $T$ is a constant, assuming $S_{\mathrm L}$ and $S_{\mathrm R}$ are known.
+
+$$
+\frac 1{T(S_{\mathrm R}-S_{\mathrm L})}\int_{x_{\mathrm L}}^{x_{\mathrm R}}\mathbf U(x, T)\,\mathrm dx=\frac {S_{\mathrm R}\mathbf U_{\mathrm R}-S_{\mathrm L}\mathbf U_{\mathrm L}+F_{\mathrm L}-F_{\mathrm R}}{S_{\mathrm R}-S_{\mathrm L}}
+$$ {#eq-average-solution-fastest-signals}
+
+The factor of $T(S_{\mathrm R}-S_{\mathrm L})$ is the spatial width covered by the fastest signals at time $T$ (see @fig-riemann-problem-solution-control-volume). This normalization is required for the integral in @eq-average-solution-fastest-signals to truly be an average. Since the right-hand side of @eq-average-solution-fastest-signals is a constant, we denote it by
+
+$$
+\mathbf U^{\mathrm{hll}}\equiv\frac {S_{\mathrm R}\mathbf U_{\mathrm R}-S_{\mathrm L}\mathbf U_{\mathrm L}+F_{\mathrm L}-F_{\mathrm R}}{S_{\mathrm R}-S_{\mathrm L}}
+$$ {#eq-hll-conserved-vector}
+
+We will see later how @eq-hll-conserved-vector comes into play when computing $\mathbf F_{i+\frac 12}$. Now, apply the integral form of the conservation law to the left half of the cell in @fig-riemann-problem-solution-control-volume, $[x_{\mathrm L}, 0]\times[0, T]$. Solving for the flux $\mathbf F(\mathbf U)$ along the $t$ axis, denoted as $\mathbf F_{0\mathrm L}$, we get
+
+$$
+\mathbf F_{0\mathrm L}=\mathbf F_{\mathrm L}-S_{\mathrm L}\mathbf U_{\mathrm L}-\frac 1T\int_{TS_{\mathrm L}}^0\mathbf U(x, T)\,\mathrm dx
+$$ {#eq-flux-origin-left-half}
+
+::: {.proof}
+
+Starting with the integral form of the 1D hyperbolic conservation law, $\mathbf U_t+\mathbf F(\mathbf U)_x=0$ on the rectangular control volume $[x_{\mathrm L}, 0]\times[0, T]$, we get
+
+$$
+\int_{x_{\mathrm L}}^0\mathbf U(x, T)-\mathbf U_{\mathrm L}\,\mathrm dx=\int_0^T\mathbf F(\mathbf U(x_{\mathrm L}, t))-\mathbf F(\mathbf U(0, t))\,\mathrm dt=T(\mathbf F_{\mathrm L}-\mathbf F_{0\mathrm L})
+$$
+
+Since $\mathbf U(x, t)=\mathbf U_{\mathrm L}$ in the region of $x_{\mathrm L}\leq x\leq TS_{\mathrm L}$, we can rewrite the bounds of the integral in the left-hand side to be between $TS_{\mathrm L}\leq x\leq0$. This is because any region that is unaffected by the propagation of the left wave retains its initial value of $\mathbf U(x, 0)=\mathbf U_{\mathrm L}$. Expanding the integral gives
+
+$$
+\int_{TS_{\mathrm L}}^0\mathbf U(x, T)-\mathbf U_{\mathrm L}\,\mathrm dx=\int_{TS_{\mathrm L}}^0\mathbf U(x, T)\,\mathrm dx+TS_{\mathrm L}\mathbf U_{\mathrm L}=T(\mathbf F_{\mathrm L}-\mathbf F_{0\mathrm L})
+$$
+
+Solve for $\mathbf F_{0\mathrm L}$ to obtain @eq-flux-origin-left-half.
+
+:::
+
+We can also repeat the derivation on the right half of the control volume, $[0, x_{\mathrm R}]\times[0, T]$.
+
+$$
+\mathbf F_{0\mathrm R}=\mathbf F_{\mathrm R}-S_{\mathrm R}\mathbf U_{\mathrm R}-\frac 1T\int_{TS_{\mathrm R}}^0\mathbf U(x, T)\,\mathrm dx
+$$ {#eq-flux-origin-right-half}
+
+Together, @eq-flux-origin-left-half and @eq-flux-origin-right-half will be crucial in establishing the correct flux to use when computing $\mathbf F_{i+\frac 12}$ in the general case. We can also verify that if $\mathbf F_{0\mathrm L}=\mathbf F_{0\mathrm R}$, then we can re-derive the consistency condition stated in @eq-consistency-condition.
+
+::: {.callout-important title="Accuracy of the Derived Relations"}
+
+As a general reminder, so far, we have made no assumptions regarding the solution or value of $\mathbf U$ while deriving the relations above. As such, all relations given in @eq-consistency-condition, @eq-average-solution-fastest-signals @eq-flux-origin-left-half, and @eq-flux-origin-right-half are exact.
+
+:::
+
+# Summary of the HLLC Fluxes
+
+To compute the HLLC inviscid flux, perform the following series of steps.
+
+::: {.callout-note title="Left and Right Notation Abbreviation"}
+
+To simplify the notation and number of equations written, the subscript $\mathrm K$ is used to denote either $\mathrm L$ or $\mathrm R$ properties. For a given equation written in terms of $\mathrm K$, substitute $\mathrm K=\mathrm L$ or $\mathrm K=\mathrm R$ to recover the left and right side respective equations.
+
+:::
+
+1. **Estimate Pressure:** Compute the estimate for $p_{\ast}$ in the star region using
+
+   $$
+   p_{\ast}=\max\left(0, p_{\mathrm{pvrs}}\right)
+   $$
+
+   where
+
+   $$
+   p_{\mathrm{pvrs}}=\frac 12(p_{\mathrm L}+p_{\mathrm R})-\frac 12\overline{\rho}\overline a(u_{\mathrm R}-u_{\mathrm L})
+   $$
+
+   The average density and speed of sound is defined as
+
+   $$
+   \begin{aligned}
+   \overline{\rho} & =\frac 12(\rho_{\mathrm L}+\rho_{\mathrm R}) \\
+   \overline a & =\frac 12(a_{\mathrm L}+a_{\mathrm R})
+   \end{aligned}
+   $$
+
+2. **Estimate Wave Speeds:** We now need to estimate $S_{\mathrm L}$ and $S_{\mathrm R}$ as
+
+   $$
+   \begin{aligned}
+   S_{\mathrm L} & =u_{\mathrm L}-a_{\mathrm L}q_{\mathrm L} \\
+   S_{\mathrm R} & =u_{\mathrm R}+a_{\mathrm R}q_{\mathrm R}
+   \end{aligned}
+   $$
+
+   where $q_{\mathrm L}$ and $q_{\mathrm R}$ are defined using
+
+   $$
+   q_{\mathrm K}=\begin{cases}
+   1 & p_{\ast}\leq p_{\mathrm K} \\
+   \left[1+\frac {\gamma+1}{2\gamma}\frac {p_{\ast}}{p_{\mathrm K}-1}\right]^{1/2} & p_{\ast}>p_{\mathrm K}
+   \end{cases}
+   $$
+
+   Use $\mathrm K=\mathrm L$ and $\mathrm K=\mathrm R$ in the equation above. We can then compute the intermediate speed $S_{\ast}$ in terms of $S_{\mathrm K}$ as
+
+   $$
+   S_{\ast}=\frac {p_{\mathrm R}-p_{\mathrm L}+\rho_{\mathrm L}u_{\mathrm L}(S_{\mathrm L}-u_{\mathrm L})-\rho_{\mathrm R}u_{\mathrm R}(S_{\mathrm R}-u_{\mathrm R})}{\rho_{\mathrm L}(S_{\mathrm L}-u_{\mathrm L})-\rho_{\mathrm R}(S_{\mathrm R}-u_{\mathrm R})}
+   $$
+
+3. **HLLC Flux:** The inviscid flux is
+
+   $$
+   \mathbf F_{i+\frac 12}^{\mathrm{hllc}}=\begin{cases}
+   \mathbf F_{\mathrm L} & 0\leq S_{\mathrm L} \\
+   \mathbf F_{\ast\mathrm L} & S_{\mathrm L}\leq 0\leq S_{\ast} \\
+   \mathbf F_{\ast\mathrm R} & S_{\ast}\leq 0\leq S_{\mathrm R} \\
+   \mathbf F_{\mathrm R} & 0\geq S_{\mathrm R}
+   \end{cases}
+   $$ {#eq-hllc-flux-final}
+
+   The starred flux quantities should be computed from
+
+   $$
+   \mathbf F_{\ast\mathrm K}=\mathbf F_{\mathrm K}+S_{\mathrm K}(\mathbf U_{\ast\mathrm K}-\mathbf U_{\mathrm K})
+   $$ {#eq-flux-star-base}
+
+   and $\mathbf U_{\ast\mathrm K}$ is
+
+   $$
+   \mathbf U_{\ast\mathrm K}=\rho_{\mathrm K}\frac {S_{\mathrm K}-u_{\mathrm K}}{S_{\mathrm K}-S_{\ast}}\begin{bmatrix}
+   1 \\
+   S_{\ast} \\
+   v_{\mathrm K} \\
+   w_{\mathrm K} \\
+   \frac {E_{\mathrm K}}{\rho_{\mathrm K}}+(S_{\ast}-u_{\mathrm K})\left[S_{\ast}+\frac {p_{\mathrm K}}{\rho_{\mathrm K}(S_{\mathrm K}-u_{\mathrm K})}\right]
+   \end{bmatrix}
+   $$
+
+   There are actually two other variations for computing $\mathbf F_{\ast\mathrm K}$ that can be used instead of @eq-flux-star-base.
+    1. **HLLC Flux, Variation $1$:** Define
+
+       $$
+       D_{\ast}=\begin{bmatrix}0 & 1 & 0 & 0 & S_{\ast}\end{bmatrix}^{\top}
+       $$ {#eq-hllc-flux-d-constant}
+
+       The numerical flux in the starred region is
+
+       $$
+       \mathbf F_{\ast\mathrm K}=\frac {S_{\ast}(S_{\mathrm K}\mathbf U_{\mathrm K}-\mathbf F_{\mathrm K})+S_{\mathrm K}[p_{\mathrm K}+\rho_{\mathrm L}(S_{\mathrm K}-u_{\mathrm K})(S_{\ast}-u_{\mathrm K})]\mathbf D_{\ast}}{S_{\mathrm K}-S_{\ast}}
+       $$ {#eq-flux-star-variant-1}
+
+       The final value for $\mathbf F_{i+\frac 12}$ should be determined from @eq-hllc-flux-final.
+
+    2. **HLLC Flux, Variation $2$:** Using the same definition of $\mathbf D_{\ast}$ given in @eq-hllc-flux-d-constant, another way to compute $F_{\ast\mathrm K}$ is
+
+       $$
+       \mathbf F_{\ast\mathrm K}=\frac {S_{\ast}(S_{\mathrm K}\mathbf U_{\mathrm K}-\mathbf F_{\mathrm K})+S_{\mathrm K}P_{\mathrm{LR}}\mathbf D_{\ast}}{S_{\mathrm K}-S_{\ast}}
+       $$ {#eq-flux-star-variant-2}
+
+       where $P_{\mathrm{LR}}$ is defined as
+
+       $$
+       P_{\mathrm{LR}}=\frac 12\left[p_{\mathrm L}+p_{\mathrm R}+\rho_{\mathrm L}(S_{\mathrm L}-u_{\mathrm L})(S_{\ast}-u_{\mathrm L})+\rho_{\mathrm R}(S_{\mathrm R}-u_{\mathrm R})(S_{\ast}-u_{\mathrm R})\right]
+       $$
+
+       The final value for $\mathbf F_{i+\frac 12}$ should be determined from @eq-hllc-flux-final.
